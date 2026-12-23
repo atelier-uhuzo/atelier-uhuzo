@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Uhuzo — Boubous &amp; Pantalons Traditionnels | Moroni, Magoudjou</title>
+    <meta name="description" content="Atelier Uhuzo à Moroni (Magoudjou) : boubous et pantalons traditionnels, abayas, qamis, hidjabs et accessoires. Commandez en ligne, payez via Holo, retrait à l'atelier ou livraison.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Atelier Uhuzo — Boubous &amp; Pantalons Traditionnels | Moroni, Magoudjou">
+    <meta property="og:description" content="Boubous et pantalons traditionnels, abayas, qamis, hidjabs et accessoires à Moroni (Magoudjou). Commande en ligne et paiement Holo.">
+    <meta property="og:image" content="https://atelier-uhuzo.github.io/atelier-uhuzo/images/yikoyi-grandes.webp">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (logo) + Plus Jakarta Sans (interface) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#161616',
+                        cream: '#FBF8F1',
+                        logo: '#FFF8D1',
+                        emeraldbrand: {
+                            DEFAULT: '#177245',
+                            dark: '#0F5132',
+                            light: '#E7F1EC'
+                        },
+                        sandgold: {
+                            DEFAULT: '#D9A05B',
+                            dark: '#BA823E',
+                            light: '#F7EFE2'
+                        }
+                    },
+                    fontFamily: {
+                        logo: ['"Fredoka"', 'system-ui', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FBF8F1;
+            color: #161616;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cartes et boutons néo-brutalistes doux avec ombres nettes sans flou */
+        .uhuzo-card {
+            border: 1.5px solid #161616;
+            box-shadow: 3px 3px 0px #161616;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .uhuzo-card-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px #161616;
+        }
+        .uhuzo-btn {
+            border: 1.5px solid #161616;
+            box-shadow: 3px 3px 0px #161616;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+        }
+        .uhuzo-btn:hover {
+            transform: translate(-1.5px, -1.5px);
+            box-shadow: 4.5px 4.5px 0px #161616;
+        }
+        .uhuzo-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0px #161616;
+        }
+
+        /* Motifs subtils de fond */
+        .dot-grid {
+            background-image: radial-gradient(rgba(22, 22, 22, 0.09) 1.2px, transparent 1.2px);
+            background-size: 16px 16px;
+        }
+        .dot-grid-light {
+            background-image: radial-gradient(rgba(255, 248, 209, 0.16) 1.2px, transparent 1.2px);
+            background-size: 16px 16px;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateY(14px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: toastIn 0.2s ease forwards;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FBF8F1; }
+        ::-webkit-scrollbar-thumb { background: #161616; }
+
+        /* ===== Adaptation mobile (téléphone, testé mentalement à 360px) ===== */
+        html { overflow-x: hidden; }
+        img { max-width: 100%; }
+        @media (max-width: 640px) {
+            /* En-tête : logo réduit pour laisser la place devise + panier + menu */
+            header svg { height: 2.25rem; }
+            /* Sélecteur KMF/€ : même taille de texte que la navigation (text-sm = 14px) */
+            #currency-switcher { padding: 1px; border-radius: 6px; box-shadow: 1px 1px 0 #161616; font-size: 14px; }
+            #currency-switcher button { min-height: 30px; height: 30px; padding: 0 7px; font-size: 14px; line-height: 1; border-radius: 5px; }
+            /* Zones tactiles au pouce : 44px minimum (hors sélecteur de devise, aligné sur la navigation) */
+            button, .cat-btn { min-height: 44px; }
+            #cart-items button { min-width: 44px; min-height: 44px; }
+            /* Boutique mobile petit format (option 3) : 2 colonnes de petites cartes */
+            #products-grid { gap: 0.65rem; }
+            #products-grid article { box-shadow: 2px 2px 0 #161616; }
+            #products-grid article > div:first-child { padding: 0.45rem; }
+            #products-grid article > div:last-child { padding: 0.6rem; gap: 0.45rem; }
+            #products-grid .product-category, #products-grid .product-desc { display: none; }
+            #products-grid h3 { font-size: 13px; line-height: 1.25; }
+            #products-grid .product-price { font-size: 15px; }
+            #products-grid .product-badge { top: 0.35rem; padding: 0.12rem 0.35rem; font-size: 8px; }
+            #products-grid .product-badge-left { left: 0.35rem; }
+            #products-grid .product-badge-right { right: 0.35rem; }
+            #products-grid button { min-height: 40px; font-size: 11px; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+            .cat-btn { font-size: 13px; }
+            /* Champs : 16px pour éviter le zoom automatique iOS, hauteur confortable */
+            input, select, textarea { font-size: 16px !important; min-height: 48px; }
+            /* Modales : marges intérieures réduites, contenu plus large */
+            #checkout-form-view, #checkout-success-view { padding: 1.25rem; }
+            #qv-visual { padding: 1rem; min-height: 220px; }
+            /* Tableaux guide des tailles : défilement horizontal propre */
+            #sizeguide-modal table { min-width: 480px; }
+            /* Toasts pleine largeur avec marges */
+            #toast-container { left: 1rem; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); width: auto; max-width: none; }
+            /* Panier : marge basse zone sûre téléphone */
+            #cart-drawer { padding-bottom: env(safe-area-inset-bottom); }
+        }
+
+        /* Cases de couleur (produits multi-couleurs) : pastilles tactiles */
+        #qv-color-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        @media (min-width: 640px) { #qv-color-swatches { grid-template-columns: repeat(5, 1fr); } }
+        .qv-swatch { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; min-height: 64px; padding: 0.5rem 0.25rem; background: #fff; border: 1.5px solid #161616; border-radius: 0.375rem; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease; }
+        .qv-swatch:hover { background: #FFF8D1; }
+        .qv-swatch:active { transform: scale(0.97); }
+        .qv-swatch .qv-swatch-dot { position: relative; width: 36px; height: 36px; border-radius: 9999px; border: 1.5px solid #161616; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; line-height: 1; }
+        .qv-swatch .qv-swatch-name { font-size: 10px; font-weight: 700; color: #161616; text-align: center; line-height: 1.15; }
+        .qv-swatch.qv-swatch-selected { background: #FFF8D1; border-width: 2.5px; box-shadow: 3px 3px 0 #161616; }
+        .qv-swatch.qv-swatch-selected .qv-swatch-dot { outline: 2.5px solid #161616; outline-offset: 2px; }
+
+        /* Bouton panier flottant : mobile uniquement, accessible au pouce,
+           en bas à droite (hébergement GitHub Pages, aucun badge). */
+        #floating-cart-btn { display: none; }
+        @media (max-width: 640px) {
+            body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+            #floating-cart-btn {
+                position: fixed;
+                right: 1rem;
+                bottom: calc(1rem + env(safe-area-inset-bottom));
+                z-index: 40;
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+                min-height: 52px;
+                padding: 0.65rem 0.8rem 0.65rem 1rem;
+                border: 1.5px solid #161616;
+                border-radius: 9999px;
+                background: #D9A05B;
+                color: #161616;
+                box-shadow: 3px 3px 0 #161616;
+                font-size: 14px;
+                font-weight: 800;
+                line-height: 1;
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(calc(100% + 1.5rem));
+                transition: opacity 0.22s ease, transform 0.22s ease;
+            }
+            #floating-cart-btn.is-visible {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+            #floating-cart-btn:active { transform: translate(1.5px, 1.5px); box-shadow: 1.5px 1.5px 0 #161616; }
+            #floating-cart-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 24px;
+                height: 24px;
+                padding: 0 0.4rem;
+                border-radius: 9999px;
+                background: #161616;
+                color: #FFF8D1;
+                font-size: 12px;
+                font-weight: 800;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #floating-cart-btn { transition: none; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sandgold/35 selection:text-ink">
+
+    <!-- ==================== BARRE D'ANNONCE ==================== -->
+    <div class="bg-ink text-logo text-[11px] sm:text-xs py-2 px-4 text-center font-semibold border-b border-ink">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>📍 <strong>Magoudjou, à côté de Comores Optic (8724+F3M), Moroni</strong></span>
+            <span class="hidden sm:inline opacity-40">|</span>
+            <span>Retrait gratuit &amp; livraison dès 30 000 KMF offerte (1 000 KMF sinon)</span>
+            <span class="hidden md:inline opacity-40">|</span>
+            <span class="hidden md:inline">Holo : <strong>00269 3231355</strong> • Espèces</span>
+        </div>
+    </div>
+
+    <!-- ==================== EN-TÊTE FIXE (SANS LOGO FACEBOOK) ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-[72px] sm:h-20 gap-3">
+                <!-- Logo Vectoriel SVG Ultra-Net -->
+                <a href="#accueil" class="shrink-0 flex items-center py-1" aria-label="Atelier Uhuzo Accueil">
+                    <svg class="h-11 sm:h-12 w-auto" viewBox="0 0 210 88" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="Logo Atelier Uhuzo">
+                        <g transform="translate(2.5, 2.5)" opacity="0.22">
+                            <text x="105" y="32" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="28" fill="#161616">Atelier</text>
+                            <text x="105" y="74" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="50" fill="#161616" letter-spacing="-0.5">Uhuzo</text>
+                        </g>
+                        <text x="105" y="32" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="28" fill="#FFF8D1" stroke="#161616" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke fill">Atelier</text>
+                        <text x="105" y="74" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="50" fill="#FFF8D1" stroke="#161616" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-0.5">Uhuzo</text>
+                    </svg>
+                </a>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-ink">
+                    <a href="#accueil" class="hover:text-emeraldbrand transition">Accueil</a>
+                    <a href="#boutique" onclick="setFilter('Tout')" class="hover:text-emeraldbrand transition">Boutique</a>
+                    <a href="#boutique" onclick="setFilter('Adultes')" class="hover:text-emeraldbrand transition">Adultes</a>
+                    <a href="#boutique" onclick="setFilter('Enfants')" class="hover:text-emeraldbrand transition">Enfants</a>
+                    <a href="#boutique" onclick="setFilter('Femmes')" class="hover:text-emeraldbrand transition">Femmes</a>
+                    <a href="#precommande" class="px-2.5 py-1 rounded-md bg-sandgold-light border border-ink hover:bg-sandgold transition">Pré-commande</a>
+                    <a href="#atelier" class="hover:text-emeraldbrand transition">Notre Atelier</a>
+                </nav>
+
+                <!-- Actions droite -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Sélecteur de devise KMF / € -->
+                    <div id="currency-switcher" class="flex items-center bg-white border-[1.5px] border-ink rounded-md p-0.5 text-sm font-bold shadow-[2px_2px_0_#161616]" role="group" aria-label="Choisir la devise">
+                        <button type="button" id="btn-curr-kmf" onclick="setCurrency('KMF')" class="px-2.5 py-1 rounded-md bg-emeraldbrand text-logo transition">KMF</button>
+                        <button type="button" id="btn-curr-eur" onclick="setCurrency('EUR')" class="px-2.5 py-1 rounded-md text-ink/70 hover:text-ink transition">€</button>
+                    </div>
+
+                    <!-- Barre de recherche Desktop -->
+                    <div class="hidden xl:flex items-center bg-white border-[1.5px] border-ink rounded-md px-3 py-1.5 shadow-[2px_2px_0_#161616] w-48 focus-within:bg-sandgold-light/60 transition">
+                        <svg class="w-4 h-4 text-ink/60 mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" id="search-desktop" placeholder="Rechercher..." class="bg-transparent text-xs font-medium outline-none w-full placeholder:text-ink/45" oninput="handleSearch(this.value)">
+                    </div>
+
+                    <!-- Bouton Panier -->
+                    <button type="button" onclick="toggleCart(true)" class="uhuzo-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-md bg-sandgold text-ink font-bold text-xs" aria-label="Ouvrir le panier">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <span class="hidden sm:inline">Panier</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md bg-ink text-logo text-[11px] font-bold">0</span>
+                    </button>
+
+                    <!-- Bouton Menu Mobile -->
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden uhuzo-btn w-9 h-9 rounded-md bg-white flex items-center justify-center text-ink" aria-label="Menu">
+                        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-ink/15 space-y-3">
+                <div class="flex items-center bg-white border-[1.5px] border-ink rounded-md px-3 py-2 shadow-[2px_2px_0_#161616]">
+                    <svg class="w-4 h-4 text-ink/60 mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="search-mobile" placeholder="Yikoyi, bonnet, Mharuma, pantalon..." class="bg-transparent text-sm outline-none w-full" oninput="handleSearch(this.value)">
+                </div>
+                <nav class="grid grid-cols-2 gap-2 text-sm font-bold">
+                    <a href="#accueil" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-ink">Accueil</a>
+                    <a href="#boutique" onclick="setFilter('Adultes'); toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-ink">Adultes</a>
+                    <a href="#boutique" onclick="setFilter('Enfants'); toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-ink">Enfants</a>
+                    <a href="#boutique" onclick="setFilter('Femmes'); toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-ink">Femmes</a>
+                    <a href="#precommande" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-sandgold border-[1.5px] border-ink text-ink">Pré-commande</a>
+                    <a href="#atelier" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-ink">Notre Atelier</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== SECTION HÉROÏQUE ==================== -->
+        <section id="accueil" class="relative bg-sandgold-light/70 border-b-2 border-ink dot-grid overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex flex-wrap justify-center max-w-full items-center gap-2 px-3.5 py-1.5 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] text-xs font-bold uppercase tracking-wider text-emeraldbrand">
+                            <span>📍 Moroni, Magoudjou</span>
+                            <span>•</span>
+                            <span>Grande Comore (Ngazidja)</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
+                            L'élégance des <span class="text-emeraldbrand">boubous</span> &amp; <span class="underline decoration-sandgold decoration-4 underline-offset-4">pantalons traditionnels</span>
+                        </h1>
+
+                        <p class="text-ink/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                            Bienvenue chez <strong>Atelier Uhuzo</strong>. Des coupes amples, des broderies soignées et des tissus respirants façonnés pour la <strong>Grande Comore</strong>. Commandez en ligne et payez par <strong>Holo</strong> ou <strong>Espèces</strong>.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                            <a href="#boutique" class="uhuzo-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm hover:bg-emeraldbrand-dark">
+                                <span>Découvrir la boutique</span>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                            <a href="#precommande" class="uhuzo-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-sandgold text-ink font-bold text-sm">
+                                <span>✂️ Pré-commande pantalon</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+                            <div class="bg-white border-[1.5px] border-ink rounded-md p-3 shadow-[3px_3px_0_#161616] flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-md bg-emeraldbrand-light border border-ink flex items-center justify-center text-sm shrink-0">🛵</span>
+                                <div class="text-left leading-tight">
+                                    <p class="font-bold text-xs text-ink">Livraison 1 000 KMF</p>
+                                    <p class="text-[11px] text-ink/70">Gratuite dès 30 000 KMF</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border-[1.5px] border-ink rounded-md p-3 shadow-[3px_3px_0_#161616] flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-md bg-sandgold-light border border-ink flex items-center justify-center text-sm shrink-0">🛍️</span>
+                                <div class="text-left leading-tight">
+                                    <p class="font-bold text-xs text-ink">Retrait gratuit</p>
+                                    <p class="text-[11px] text-ink/70">Sam - Jeu : 9h - 18h</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border-[1.5px] border-ink rounded-md p-3 shadow-[3px_3px_0_#161616] flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-md bg-sandgold/30 border border-ink flex items-center justify-center text-sm shrink-0">💳</span>
+                                <div class="text-left leading-tight">
+                                    <p class="font-bold text-xs text-ink">Holo &amp; Espèces</p>
+                                    <p class="text-[11px] text-ink/70">00269 3231355</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visuel Pièce Phare -->
+                    <div class="lg:col-span-5">
+                        <div class="mx-auto max-w-sm uhuzo-card bg-white rounded-md p-4 relative">
+                            <span class="absolute -top-3 -right-2.5 z-10 px-3 py-1 rounded-md bg-sandgold border-[1.5px] border-ink shadow-[2px_2px_0_#161616] text-xs font-bold text-ink">
+                                ★ Pièce phare
+                            </span>
+                            <div id="hero-visual" class="rounded-md border-[1.5px] border-ink bg-cream aspect-[4/4.3] flex items-center justify-center p-4 overflow-hidden"><img src="images/yikoyi-grandes.webp" alt="Pantalon Yikoyi — Grandes" decoding="async" class="w-full h-full max-h-72 object-contain rounded-sm" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ycAy_jZESBbmDO1E0YqpQNFSoqJQ8gNS&sz=w1000';"></div>
+                            <div class="mt-4 flex items-center justify-between gap-3 px-1">
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">Pantalons traditionnels</p>
+                                    <h3 class="text-base font-extrabold text-ink leading-snug">Pantalon Yikoyi — Grandes</h3>
+                                    <p id="hero-price" class="font-logo text-xl font-bold text-emeraldbrand mt-0.5">7 500 KMF</p>
+                                </div>
+                                <button type="button" onclick="openQuickView(1)" class="uhuzo-btn px-3.5 py-2.5 rounded-md bg-emeraldbrand text-logo text-xs font-bold shrink-0">
+                                    Voir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION CATALOGUE (41 PRODUITS) ==================== -->
+        <section id="boutique" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-block px-3 py-1 rounded-md bg-sandgold-light border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest mb-2">Collection Artisanale</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos Boubous &amp; Pantalons</h2>
+                <p class="text-sm text-ink/75 mt-2">
+                    Collections dédiées aux <strong>Adultes</strong>, aux <strong>Enfants</strong> et aux <strong>Femmes</strong>. Les prix basculent instantanément entre <strong>KMF</strong> et <strong>€</strong>.
+                </p>
+            </div>
+
+            <!-- Raccourcis : Adultes, Enfants, Femmes -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                <button type="button" onclick="setFilter('Adultes')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-emeraldbrand text-logo p-5 sm:p-6 flex items-center justify-between gap-4 dot-grid-light">
+                    <div class="space-y-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-logo text-ink border border-ink text-[10px] font-bold uppercase tracking-wider">S — XXL</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold">Collection Adultes</h3>
+                        <p class="text-xs text-cream/85">Pantalon Yikoyi grandes, qamis, Yikoyi non cousu, bonnet traditionnel &amp; pantalon simple de boubou.</p>
+                    </div>
+                    <span class="uhuzo-btn w-11 h-11 rounded-md bg-sandgold text-ink flex items-center justify-center font-extrabold text-lg shrink-0">→</span>
+                </button>
+                <button type="button" onclick="setFilter('Enfants')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-sandgold-light text-ink p-5 sm:p-6 flex items-center justify-between gap-4 dot-grid">
+                    <div class="space-y-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-ink text-logo border border-ink text-[10px] font-bold uppercase tracking-wider">4 — 14 ans</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold">Collection Enfants</h3>
+                        <p class="text-xs text-ink/75">Pantalon Yikoyi petits, abaya petits, tricot sans manches &amp; Mharuma &amp; Akala pour enfants.</p>
+                    </div>
+                    <span class="uhuzo-btn w-11 h-11 rounded-md bg-emeraldbrand text-logo flex items-center justify-center font-extrabold text-lg shrink-0">→</span>
+                </button>
+                <button type="button" onclick="setFilter('Femmes')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-[#FBEAF0] text-ink p-5 sm:p-6 flex items-center justify-between gap-4 dot-grid sm:col-span-2 lg:col-span-1">
+                    <div class="space-y-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#8B264E] text-logo border border-ink text-[10px] font-bold uppercase tracking-wider">S — XXL</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold">Collection Femmes</h3>
+                        <p class="text-xs text-ink/75">Abaya grandes, hidjab couvre-tête &amp; châles.</p>
+                    </div>
+                    <span class="uhuzo-btn w-11 h-11 rounded-md bg-[#8B264E] text-logo flex items-center justify-center font-extrabold text-lg shrink-0">→</span>
+                </button>
+            </div>
+
+            <!-- Filtres & Tri -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+                    <button type="button" data-filter="Tout" onclick="setFilter('Tout')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-emeraldbrand text-logo">Tout</button>
+                    <button type="button" data-filter="Adultes" onclick="setFilter('Adultes')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Adultes</button>
+                    <button type="button" data-filter="Enfants" onclick="setFilter('Enfants')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Enfants</button>
+                    <button type="button" data-filter="Femmes" onclick="setFilter('Femmes')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Femmes</button>
+                    <button type="button" data-filter="Boubous" onclick="setFilter('Boubous')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Boubous</button>
+                    <button type="button" data-filter="Pantalons traditionnels" onclick="setFilter('Pantalons traditionnels')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Pantalons traditionnels</button>
+                    <button type="button" data-filter="Accessoires" onclick="setFilter('Accessoires')" class="cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Accessoires</button>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-3">
+                    <span id="product-count" class="text-xs font-bold text-ink/65">41 articles</span>
+                    <select id="sort-select" onchange="setSort(this.value)" class="uhuzo-btn px-3 py-2 rounded-md bg-white text-ink text-xs font-bold outline-none cursor-pointer" aria-label="Trier les articles">
+                        <option value="popular">Populaires</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grille produits -->
+            <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+
+            <!-- Aucun résultat -->
+            <div id="no-results" class="hidden uhuzo-card bg-white rounded-md text-center py-14 mt-6">
+                <p class="text-xl font-extrabold text-ink">Aucun article trouvé</p>
+                <p class="text-xs text-ink/70 mt-1 mb-4">Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+                <button type="button" onclick="resetFilters()" class="uhuzo-btn px-5 py-2.5 rounded-md bg-emeraldbrand text-logo text-xs font-bold">Tout afficher</button>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION PRÉ-COMMANDE SUR-MESURE (PANTALONS UNIQUEMENT) ==================== -->
+        <section id="precommande" class="bg-sandgold-light/85 border-t-2 border-ink dot-grid py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">
+                        ✂️ Confection sur-mesure • <span id="po-header-price">Adulte : 10 000 KMF (≈ 20 €) • Enfant : 7 500 KMF (≈ 15 €)</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Pré-commande de Pantalons Traditionnels Sur-Mesure</h2>
+                    <p class="text-sm sm:text-base text-ink/80 mt-2">
+                        Cette pré-commande est dédiée exclusivement à nos <strong>pantalons traditionnels à franges</strong> sur-mesure. Choisissez le public (<strong>Adulte</strong> ou <strong>Enfant</strong>), la <strong>couleur</strong>, la <strong>taille</strong> et la <strong>date souhaitée</strong>.
+                    </p>
+                </div>
+
+                <div class="uhuzo-card bg-white rounded-md overflow-hidden grid lg:grid-cols-12">
+                    <!-- Aperçu SVG dynamique -->
+                    <div class="lg:col-span-5 bg-cream p-6 sm:p-8 border-b-2 lg:border-b-0 lg:border-r-2 border-ink flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="po-preview-badge" class="px-2.5 py-1 rounded-md bg-ink text-logo text-[10px] font-bold uppercase tracking-wider">Adulte • Pantalon traditionnel</span>
+                                <span class="px-2.5 py-1 rounded-md bg-sandgold-light border border-ink text-[10px] font-bold text-ink">⏱️ Délai : 1 semaine</span>
+                            </div>
+                            <div id="po-visual" class="aspect-[4/3.8] rounded-md border-[1.5px] border-ink bg-white flex items-center justify-center p-6"></div>
+                        </div>
+
+                        <div class="p-4 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] space-y-2 text-xs">
+                            <p class="font-extrabold text-sm text-ink">Récapitulatif en temps réel</p>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-ink/70">Public &amp; taille :</span>
+                                <strong id="po-sum-size" class="text-ink text-right">Adulte — M</strong>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-ink/70">Couleur :</span>
+                                <span class="inline-flex items-center gap-1.5 font-bold text-ink">
+                                    <span id="po-sum-swatch" class="w-3.5 h-3.5 rounded-sm border border-ink inline-block" style="background-color: #B8BBB4;"></span>
+                                    <span id="po-sum-color">Gris-Beige Turquoise</span>
+                                </span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-ink/70">Date souhaitée :</span>
+                                <strong id="po-sum-date" class="text-ink text-right">Non précisée</strong>
+                            </div>
+                            <div class="pt-2 mt-2 border-t border-ink/15 flex items-baseline justify-between">
+                                <span class="font-bold text-ink/80">Prix pré-commande :</span>
+                                <span id="po-price-display" class="font-logo text-2xl font-bold text-emeraldbrand">10 000 KMF</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de pré-commande -->
+                    <form id="preorder-form" onsubmit="addPreorderToCart(event)" class="lg:col-span-7 p-6 sm:p-8 space-y-5">
+                        <!-- 1. Public -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-ink">1. Pour qui ?</label>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" data-aud="Adulte" onclick="setPoAudience('Adulte')" class="po-aud-btn uhuzo-btn py-2.5 rounded-md text-xs sm:text-sm font-bold bg-ink text-logo">Adulte — 10 000 KMF</button>
+                                <button type="button" data-aud="Enfant" onclick="setPoAudience('Enfant')" class="po-aud-btn uhuzo-btn py-2.5 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light">Enfant — 7 500 KMF</button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Couleur (7 pastilles) -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-ink">2. Couleur du tissu</label>
+                                <span id="po-color-label" class="text-xs font-bold text-emeraldbrand">Gris-Beige Turquoise</span>
+                            </div>
+                            <div id="po-colors-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                        </div>
+
+                        <!-- 3. Taille + bouton Guide des tailles -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-ink">3. Taille souhaitée</label>
+                                <button type="button" onclick="openSizeGuide()" class="text-xs font-bold text-emeraldbrand underline hover:text-ink transition">📏 Guide des tailles</button>
+                            </div>
+                            <div id="po-sizes-container" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- 4. Date souhaitée & Précisions -->
+                        <div class="grid sm:grid-cols-12 gap-4">
+                            <div class="sm:col-span-5 space-y-1.5">
+                                <label for="po-date" class="block text-xs font-extrabold uppercase tracking-wider text-ink">Date souhaitée</label>
+                                <input type="date" id="po-date" oninput="updatePreorderUI()" class="w-full px-3 py-2.5 rounded-md bg-cream border-[1.5px] border-ink text-xs sm:text-sm outline-none focus:bg-white">
+                            </div>
+                            <div class="sm:col-span-7 space-y-1.5">
+                                <label for="po-note" class="block text-xs font-extrabold uppercase tracking-wider text-ink">Précisions / mesures (optionnel)</label>
+                                <input type="text" id="po-note" placeholder="Ex: Longueur 102 cm, taille élastique large..." class="w-full px-3.5 py-2.5 rounded-md bg-cream border-[1.5px] border-ink text-xs sm:text-sm outline-none focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-12 gap-4 items-end">
+                            <div class="sm:col-span-4 space-y-1.5">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-ink">Quantité</label>
+                                <div class="flex items-center justify-between bg-cream border-[1.5px] border-ink rounded-md p-1">
+                                    <button type="button" onclick="changePoQty(-1)" class="w-9 h-9 rounded-md bg-white border border-ink font-bold hover:bg-sandgold-light">-</button>
+                                    <span id="po-qty" class="font-extrabold text-sm">1</span>
+                                    <button type="button" onclick="changePoQty(1)" class="w-9 h-9 rounded-md bg-white border border-ink font-bold hover:bg-sandgold-light">+</button>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-8">
+                                <button type="submit" id="po-submit-btn" class="uhuzo-btn w-full py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm sm:text-base hover:bg-emeraldbrand-dark">
+                                    Ajouter la pré-commande au panier — 10 000 KMF
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION NOTRE ATELIER ==================== -->
+        <section id="atelier" class="bg-emeraldbrand text-cream border-y-2 border-ink dot-grid-light py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-md bg-logo text-ink border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616]">
+                        Savoir-faire local
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-logo tracking-tight leading-tight">
+                        Notre Atelier à Moroni, Magoudjou
+                    </h2>
+                    <p class="text-cream/90 text-sm sm:text-base leading-relaxed">
+                        Installé au cœur de <strong>Magoudjou à Moroni</strong>, l'<strong>Atelier Uhuzo</strong> perpétue l'élégance vestimentaire de la <strong>Grande Comore (Ngazidja)</strong>. Nous sélectionnons des tissus confortables pour imaginer des boubous brodés, chiromanis et pantalons traditionnels adaptés aux cérémonies comme au quotidien.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-white text-ink border-[1.5px] border-ink rounded-md p-4 shadow-[3px_3px_0_#161616] flex flex-col justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand mb-1">📍 Adresse boutique</p>
+                                <p class="font-bold text-sm">À côté de Comores Optic</p>
+                                <p class="text-xs text-ink/75 mt-0.5">8724+F3M, Magoudjou, Moroni, Comores</p>
+                            </div>
+                            <button type="button" onclick="copyText('Magoudjou, à côté de Comores Optic (8724+F3M), Moroni, Comores', 'Adresse copiée !')" class="uhuzo-btn w-full py-2 px-3 rounded-md bg-sandgold-light text-ink text-xs font-bold">
+                                📋 Copier l'adresse
+                            </button>
+                        </div>
+                        <div class="bg-white text-ink border-[1.5px] border-ink rounded-md p-4 shadow-[3px_3px_0_#161616] flex flex-col justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand mb-1">🕒 Horaires &amp; Holo</p>
+                                <p class="font-bold text-sm">Du samedi au jeudi : 9h - 18h</p>
+                                <p class="text-[11px] text-rose-700 font-semibold">Fermé le vendredi</p>
+                                <p class="text-xs text-ink/75 mt-1">Holo : <strong class="text-ink">00269 3231355</strong></p>
+                            </div>
+                            <button type="button" onclick="copyText('00269 3231355', 'Numéro Holo copié !')" class="uhuzo-btn w-full py-2 px-3 rounded-md bg-blue-600 text-white text-xs font-bold">
+                                📋 Copier le numéro Holo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-white/95 text-ink border-[1.5px] border-ink rounded-md p-3.5 shadow-[3px_3px_0_#161616] space-y-1">
+                            <p class="font-bold text-emeraldbrand">⏱️ Délais &amp; Retouches</p>
+                            <p>Pré-commande pantalon : <strong>1 semaine</strong></p>
+                            <p>Échange de taille ou retouche : <strong>possible sous 2 jours (48h)</strong> après retrait ou réception.</p>
+                        </div>
+                        <div class="bg-white/95 text-ink border-[1.5px] border-ink rounded-md p-3.5 shadow-[3px_3px_0_#161616] space-y-1">
+                            <p class="font-bold text-emeraldbrand">✉️ Contact direct</p>
+                            <p>WhatsApp : <a href="https://wa.me/33758991808" target="_blank" rel="noopener noreferrer" class="font-bold underline hover:text-emeraldbrand">07 58 99 18 08</a></p>
+                            <p class="truncate">E-mail : <a href="mailto:Djahiabdoulhakim40@gmail.com" class="font-bold underline hover:text-emeraldbrand">Djahiabdoulhakim40@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap items-center gap-3">
+                        <a href="https://wa.me/33758991808" target="_blank" rel="noopener noreferrer" class="uhuzo-btn inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#25D366] text-ink font-bold text-sm">
+                            <span>💬 WhatsApp (07 58 99 18 08)</span>
+                        </a>
+                        <a href="https://www.facebook.com/share/1FjHHSZ7Bq/" target="_blank" rel="noopener noreferrer" class="uhuzo-btn inline-flex items-center gap-2 px-5 py-3 rounded-md bg-sandgold text-ink font-bold text-sm">
+                            <span>Page Facebook officielle</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carte stylisée Moroni, Magoudjou -->
+                <div class="lg:col-span-6">
+                    <div class="uhuzo-card bg-cream rounded-md p-2.5">
+                        <svg viewBox="0 0 600 360" class="w-full h-auto rounded-md border-[1.5px] border-ink bg-[#E7F1EC]" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" role="img" aria-label="Plan stylisé de l'Atelier Uhuzo à Moroni, Magoudjou">
+                            <path d="M0 0 H148 C132 82 118 155 130 225 C140 280 120 325 100 360 H0 Z" fill="#BCE0D6" stroke="#161616" stroke-width="2"/>
+                            <text x="52" y="190" fill="#177245" font-size="13" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" transform="rotate(-82 52 190)">OCÉAN INDIEN</text>
+                            <path d="M130 112 Q265 105 420 92 T600 84" stroke="#FBF8F1" stroke-width="14" fill="none"/>
+                            <path d="M134 202 Q285 198 445 215 T600 228" stroke="#FBF8F1" stroke-width="12" fill="none"/>
+                            <path d="M275 0 L300 360" stroke="#FBF8F1" stroke-width="14" fill="none"/>
+                            <path d="M435 0 L418 360" stroke="#FBF8F1" stroke-width="9" fill="none"/>
+                            <text x="182" y="84" fill="#161616" font-size="12" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">Badjanani / Volo Volo</text>
+                            <text x="172" y="248" fill="#161616" font-size="12" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">Mtsangani</text>
+                            <text x="448" y="146" fill="#161616" font-size="12" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">Coulée</text>
+                            <text x="342" y="325" fill="#161616" font-size="12" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">Vers Iconi</text>
+                            <circle cx="332" cy="186" r="34" fill="#D9A05B" fill-opacity="0.32"/>
+                            <path d="M332 150 C318 150 307 161 307 175 C307 195 332 220 332 220 C332 220 357 195 357 175 C357 161 346 150 332 150 Z" fill="#D9A05B" stroke="#161616" stroke-width="2.5"/>
+                            <circle cx="332" cy="175" r="7" fill="#161616"/>
+                            <rect x="234" y="96" width="196" height="46" rx="6" fill="#FFF8D1" stroke="#161616" stroke-width="2"/>
+                            <text x="332" y="116" text-anchor="middle" fill="#161616" font-size="13" font-family="'Fredoka', sans-serif" font-weight="700">ATELIER UHUZO</text>
+                            <text x="332" y="133" text-anchor="middle" fill="#177245" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">À côté de Comores Optic • 8724+F3M</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer id="contact" class="bg-ink text-cream border-t-2 border-ink pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+                <div class="space-y-3">
+                    <svg class="h-12 w-auto" viewBox="0 0 210 88" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="Logo Atelier Uhuzo">
+                        <text x="8" y="32" font-family="'Fredoka', sans-serif" font-weight="700" font-size="28" fill="#FFF8D1" stroke="#161616" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">Atelier</text>
+                        <text x="8" y="74" font-family="'Fredoka', sans-serif" font-weight="700" font-size="50" fill="#FFF8D1" stroke="#161616" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-0.5">Uhuzo</text>
+                    </svg>
+                    <p class="text-xs leading-relaxed text-cream/75">
+                        Boutique artisanale de boubous brodés, chiromanis et pantalons traditionnels comoriens à Moroni, Magoudjou — Grande Comore (Ngazidja).
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li><a href="#accueil" class="hover:text-sandgold transition">Accueil</a></li>
+                        <li><a href="#boutique" onclick="setFilter('Adultes')" class="hover:text-sandgold transition">Collection Adultes</a></li>
+                        <li><a href="#boutique" onclick="setFilter('Enfants')" class="hover:text-sandgold transition">Collection Enfants</a></li>
+                        <li><a href="#boutique" onclick="setFilter('Femmes')" class="hover:text-sandgold transition">Collection Femmes</a></li>
+                        <li><a href="#precommande" class="hover:text-sandgold transition">Pré-commande pantalon</a></li>
+                        <li><a href="#atelier" class="hover:text-sandgold transition">Notre Atelier</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Adresse &amp; Contact</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li>📍 <strong>Magoudjou, à côté de Comores Optic</strong><br>8724+F3M, Moroni, Comores</li>
+                        <li>🕒 Du samedi au jeudi : <strong>9h - 18h</strong> (fermé le vendredi)</li>
+                        <li>💳 Holo : <strong class="text-logo">00269 3231355</strong></li>
+                        <li>💬 WhatsApp : <a href="https://wa.me/33758991808" target="_blank" rel="noopener noreferrer" class="text-logo font-bold hover:underline">07 58 99 18 08</a></li>
+                        <li>✉️ E-mail : <a href="mailto:Djahiabdoulhakim40@gmail.com" class="text-logo font-bold hover:underline break-all">Djahiabdoulhakim40@gmail.com</a></li>
+                        <li>
+                            <a href="https://www.facebook.com/share/1FjHHSZ7Bq/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sandgold font-bold hover:underline">
+                                Page Facebook officielle
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Paiements acceptés</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-md bg-white text-ink text-[11px] font-bold border border-logo">Holo</span>
+                        <span class="px-3 py-1.5 rounded-md bg-sandgold text-ink text-[11px] font-bold border border-logo">Espèces</span>
+                    </div>
+                    <p class="text-[11px] text-cream/65 mt-3">Échange de taille ou retouche possible sous 2 jours (48h) après retrait ou réception.</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cream/65">
+                <p>&copy; 2026 Atelier Uhuzo — Moroni, Magoudjou, Grande Comore (Ngazidja). Tous droits réservés.</p>
+                <p>Boubous &amp; Pantalons Traditionnels Comoriens</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton panier flottant mobile : apparaît après défilement, ou dès qu'un article est ajouté -->
+    <button type="button" id="floating-cart-btn" onclick="toggleCart(true)" aria-label="Ouvrir le panier, 0 article" aria-hidden="true" tabindex="-1">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Panier</span>
+        <span id="floating-cart-badge">0</span>
+    </button>
+
+    <!-- ==================== PANIER LATÉRAL (DRAWER) ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-ink/55 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l-2 border-ink z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-5 py-4 bg-sandgold-light border-b-2 border-ink flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h3 class="text-xl font-extrabold text-ink">Mon Panier</h3>
+                <span id="drawer-count" class="text-xs font-bold text-ink/70">(0)</span>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded-md bg-white border-[1.5px] border-ink flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer">✕</button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+        <div class="p-5 bg-white border-t-2 border-ink space-y-3">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-ink/75 font-medium">
+                    <span>Sous-total</span>
+                    <span id="cart-subtotal" class="font-bold text-ink">0 KMF</span>
+                </div>
+                <div class="flex justify-between text-ink/75 font-medium">
+                    <span>Livraison (estimation)</span>
+                    <span id="cart-shipping" class="font-bold text-emeraldbrand">Gratuit</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-ink pt-1.5 border-t border-ink/15">
+                    <span>Total</span>
+                    <span id="cart-total">0 KMF</span>
+                </div>
+            </div>
+            <button type="button" id="btn-open-checkout" onclick="openCheckout()" class="uhuzo-btn w-full py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+                Passer la commande
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODALE VUE RAPIDE ==================== -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-xs">
+        <div class="uhuzo-card bg-cream rounded-md max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+            <button type="button" onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer">✕</button>
+            <div class="grid md:grid-cols-2">
+                <div id="qv-visual" class="bg-white p-8 flex items-center justify-center min-h-[260px] border-b-2 md:border-b-0 md:border-r-2 border-ink"></div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
+                        <span id="qv-badge" class="inline-block px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sandgold border border-ink text-ink"></span>
+                        <p id="qv-category" class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand"></p>
+                        <h3 id="qv-title" class="text-2xl font-extrabold text-ink leading-snug"></h3>
+                        <p id="qv-price" class="font-logo text-2xl font-bold text-emeraldbrand"></p>
+                        <p id="qv-desc" class="text-xs sm:text-sm text-ink/80 leading-relaxed pt-1"></p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="block text-xs font-bold text-ink">Choisir la taille</span>
+                                <button type="button" onclick="openSizeGuide()" class="text-xs font-bold text-emeraldbrand underline hover:text-ink transition">📏 Guide des tailles</button>
+                            </div>
+                            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <div id="qv-color-box" class="hidden">
+                            <span class="block text-xs font-bold text-ink mb-2">Choisir la couleur <span class="text-rose-600">*</span></span>
+                            <div id="qv-color-swatches" role="group" aria-label="Choisir la couleur" aria-describedby="qv-color-help"></div>
+                            <p id="qv-color-selected" class="text-[11px] font-bold text-emeraldbrand mt-2">Aucune couleur choisie</p>
+                            <p id="qv-color-help" class="text-[11px] text-ink/70 mt-1">Ce modèle existe en plusieurs couleurs : touchez la couleur que vous voulez, l’atelier la préparera. Pour plusieurs couleurs, ajoutez chaque couleur séparément au panier.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center bg-white border-[1.5px] border-ink rounded-md p-1">
+                                <button type="button" onclick="changeQvQty(-1)" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">-</button>
+                                <span id="qv-qty" class="w-8 text-center text-sm font-bold">1</span>
+                                <button type="button" onclick="changeQvQty(1)" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">+</button>
+                            </div>
+                            <button type="button" onclick="addFromQuickView()" class="uhuzo-btn flex-1 py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE GUIDE DES TAILLES ==================== -->
+    <div id="sizeguide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-xs">
+        <div class="uhuzo-card bg-cream rounded-md max-w-2xl w-full max-h-[90vh] overflow-y-auto relative p-6 sm:p-8 space-y-5">
+            <button type="button" onclick="closeSizeGuide()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer">✕</button>
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emeraldbrand">Atelier Uhuzo</span>
+                <h3 class="text-2xl font-extrabold text-ink">Guide des tailles</h3>
+                <p class="text-xs text-ink/75 mt-1">Mesures indicatives en centimètres. Pour un ajustement parfait en pré-commande, choisissez <strong>Sur-mesure</strong> et indiquez vos mesures.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white border-[1.5px] border-ink rounded-md p-4 overflow-x-auto">
+                    <h4 class="font-extrabold text-sm text-ink mb-2">Adultes (Boubous &amp; Pantalons)</h4>
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b-[1.5px] border-ink">
+                                <th class="py-1.5 pr-3 font-extrabold">Taille</th>
+                                <th class="py-1.5 px-3 font-extrabold">Tour de taille</th>
+                                <th class="py-1.5 px-3 font-extrabold">Longueur pantalon</th>
+                                <th class="py-1.5 pl-3 font-extrabold">Longueur boubou</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ink/15">
+                            <tr><td class="py-1.5 pr-3 font-bold">S</td><td class="py-1.5 px-3">76 – 82 cm</td><td class="py-1.5 px-3">98 cm</td><td class="py-1.5 pl-3">136 cm</td></tr>
+                            <tr><td class="py-1.5 pr-3 font-bold">M</td><td class="py-1.5 px-3">83 – 90 cm</td><td class="py-1.5 px-3">101 cm</td><td class="py-1.5 pl-3">140 cm</td></tr>
+                            <tr><td class="py-1.5 pr-3 font-bold">L</td><td class="py-1.5 px-3">91 – 98 cm</td><td class="py-1.5 px-3">104 cm</td><td class="py-1.5 pl-3">144 cm</td></tr>
+                            <tr><td class="py-1.5 pr-3 font-bold">XL</td><td class="py-1.5 px-3">99 – 106 cm</td><td class="py-1.5 px-3">106 cm</td><td class="py-1.5 pl-3">148 cm</td></tr>
+                            <tr><td class="py-1.5 pr-3 font-bold">XXL</td><td class="py-1.5 px-3">107 – 116 cm</td><td class="py-1.5 px-3">108 cm</td><td class="py-1.5 pl-3">152 cm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-white border-[1.5px] border-ink rounded-md p-4 overflow-x-auto">
+                    <h4 class="font-extrabold text-sm text-ink mb-2">Enfants</h4>
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b-[1.5px] border-ink">
+                                <th class="py-1.5 pr-3 font-extrabold">Âge</th>
+                                <th class="py-1.5 px-3 font-extrabold">Stature</th>
+                                <th class="py-1.5 px-3 font-extrabold">Longueur pantalon</th>
+                                <th class="py-1.5 pl-3 font-extrabold">Longueur boubou</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ink/15">
+                            <tr><td class="py-1.5 pr-3 font-bold">4-6 ans</td><td class="py-1.5 px-3">104 – 118 cm</td><td class="py-1.5 px-3">62 – 68 cm</td><td class="py-1.5 pl-3">82 cm</td></tr>
+                            <tr><td class="py-1.5 pr-3 font-bold">8-10 ans</td><td class="py-1.5 px-3">128 – 140 cm</td><td class="py-1.5 px-3">76 – 82 cm</td><td class="py-1.5 pl-3">98 cm</td></tr>
+                            <tr><td class="py-1.5 pr-3 font-bold">12-14 ans</td><td class="py-1.5 px-3">150 – 164 cm</td><td class="py-1.5 px-3">88 – 94 cm</td><td class="py-1.5 pl-3">114 cm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-right">
+                <button type="button" onclick="closeSizeGuide()" class="uhuzo-btn px-5 py-2.5 rounded-md bg-emeraldbrand text-logo text-xs font-bold">Fermer le guide</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE CHECKOUT ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-xs">
+        <div class="uhuzo-card bg-cream rounded-md max-w-2xl w-full max-h-[92vh] overflow-y-auto relative">
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer">✕</button>
+
+            <div id="checkout-form-view" class="p-6 sm:p-8 space-y-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldbrand">Atelier Uhuzo • Grande Comore</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-ink">Finaliser la commande</h3>
+                </div>
+
+                <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+                    <!-- Mode de réception -->
+                    <div class="space-y-2">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-ink">Mode de réception *</span>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="receptionMode" value="retrait" class="peer sr-only" checked onchange="setReceptionMode('retrait')">
+                                <div class="p-3.5 rounded-md border-[1.5px] border-ink bg-white peer-checked:bg-sandgold-light peer-checked:shadow-[3px_3px_0_#161616] transition">
+                                    <p class="font-bold text-xs text-ink">🛍️ Retrait gratuit à l'atelier</p>
+                                    <p class="text-[11px] text-emeraldbrand font-bold mt-0.5">0 KMF • Magoudjou, à côté de Comores Optic</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="receptionMode" value="livraison" class="peer sr-only" onchange="setReceptionMode('livraison')">
+                                <div class="p-3.5 rounded-md border-[1.5px] border-ink bg-white peer-checked:bg-sandgold-light peer-checked:shadow-[3px_3px_0_#161616] transition">
+                                    <p class="font-bold text-xs text-ink">🛵 Livraison en Grande Comore</p>
+                                    <p class="text-[11px] text-ink/70 mt-0.5">1 000 KMF • Gratuite dès 30 000 KMF</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Ville / Quartier -->
+                    <div id="delivery-zone-box" class="hidden">
+                        <label for="co-zone" class="block text-xs font-bold text-ink mb-1">Ville / Quartier (Grande Comore) *</label>
+                        <select id="co-zone" onchange="updateCartUI()" class="w-full px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-sm font-medium outline-none">
+                            <option value="Moroni - Magoudjou">Moroni - Magoudjou</option>
+                            <option value="Moroni - Centre / Volo Volo">Moroni - Centre / Volo Volo</option>
+                            <option value="Moroni - Mtsangani / Badjanani">Moroni - Mtsangani / Badjanani</option>
+                            <option value="Itsandra">Itsandra</option>
+                            <option value="Iconi">Iconi</option>
+                            <option value="Mitsamiouli">Mitsamiouli</option>
+                            <option value="Foumbouni">Foumbouni</option>
+                        </select>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-ink mb-1">Nom complet *</label>
+                            <input type="text" id="co-name" required placeholder="Ex: Said Abdallah" class="w-full px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-sm outline-none focus:bg-sandgold-light/40">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-ink mb-1">Téléphone / WhatsApp *</label>
+                            <input type="tel" id="co-phone" required placeholder="+269 3XX XX XX" class="w-full px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-sm outline-none focus:bg-sandgold-light/40">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Adresse e-mail * <span class="text-[11px] font-medium text-ink/60">(pour recevoir votre code de retrait)</span></label>
+                        <input type="email" id="co-email" required placeholder="Ex: votrenom@email.com" class="w-full px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-sm outline-none focus:bg-sandgold-light/40">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Note / Indication (optionnel)</label>
+                        <input type="text" id="co-note" placeholder="Ex: Point de repère, couleur préférée..." class="w-full px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-sm outline-none focus:bg-sandgold-light/40">
+                    </div>
+
+                    <!-- Moyens de paiement -->
+                    <div class="space-y-3 pt-2 border-t border-ink/15">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-ink">Moyen de paiement *</span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="Holo" class="peer sr-only" checked onchange="renderPaymentDetails('Holo')">
+                                <div class="p-3 rounded-md border-[1.5px] border-ink bg-white text-center font-bold text-xs peer-checked:bg-blue-600 peer-checked:text-white transition">HOLO</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="Espèces" class="peer sr-only" onchange="renderPaymentDetails('Espèces')">
+                                <div class="p-3 rounded-md border-[1.5px] border-ink bg-white text-center font-bold text-xs peer-checked:bg-sandgold peer-checked:text-ink transition">ESPÈCES</div>
+                            </label>
+                        </div>
+                        <div id="payment-details-box" class="p-4 rounded-md bg-white border-[1.5px] border-ink text-xs space-y-2"></div>
+                    </div>
+
+                    <div class="p-4 rounded-md bg-sandgold-light border-[1.5px] border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] font-bold text-ink/70 uppercase">Total à régler</p>
+                            <p id="co-total-display" class="font-logo text-2xl font-bold text-ink">0 KMF</p>
+                        </div>
+                        <button type="submit" class="uhuzo-btn w-full sm:w-auto px-6 py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm">
+                            Confirmer la commande
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Écran de confirmation -->
+            <div id="checkout-success-view" class="hidden p-8 text-center space-y-5">
+                <div class="w-16 h-16 rounded-md bg-emeraldbrand text-logo border-[1.5px] border-ink shadow-[3px_3px_0_#161616] flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldbrand">Merci !</span>
+                    <h3 class="text-3xl font-extrabold text-ink mt-1">Commande enregistrée</h3>
+                    <p class="text-sm text-ink/80 mt-2">Code de retrait / Référence : <strong id="order-ref-number" class="bg-sandgold-light border border-ink px-2.5 py-0.5 rounded-md">#UHZ-0000</strong></p>
+                </div>
+                <div id="order-summary-recap" class="text-left bg-white border-[1.5px] border-ink rounded-md p-5 text-xs space-y-2 max-w-md mx-auto"></div>
+                <div class="text-xs text-ink/75 max-w-md mx-auto">
+                    Contact Atelier Uhuzo : <a href="mailto:Djahiabdoulhakim40@gmail.com" class="font-bold text-emeraldbrand underline">Djahiabdoulhakim40@gmail.com</a> • WhatsApp : <strong>07 58 99 18 08</strong>
+                </div>
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                    <a id="whatsapp-confirm-link" href="https://wa.me/33758991808" target="_blank" rel="noopener noreferrer" class="uhuzo-btn px-6 py-3 rounded-md bg-[#25D366] text-ink text-xs font-bold">
+                        💬 Envoyer ma commande sur WhatsApp
+                    </a>
+                    <button type="button" onclick="resetAfterOrder()" class="uhuzo-btn px-6 py-3 rounded-md bg-emeraldbrand text-logo text-xs font-bold">
+                        Retour à la boutique
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteneur Toasts -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+    <script>
+        // =========================================================================
+        // CONFIGURATION GOOGLE SHEETS (Collez vos 2 liens ici pour activer)
+        // =========================================================================
+        const CATALOGUE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS829B4bKBsh0LGGzfBhTt1mSArEJdFvYoKO8Xi0iw7fl7AmKnZGtQhUx523CD4ZDF0eozb6RqbWoyC/pub?gid=0&single=true&output=csv"; // Coller ici le lien CSV publié de l'onglet Catalogue
+        const COMMANDES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZqcUmztLAxfhqHoBtk4p4MwOSVlgP3xbAoA_39InHu51zu5XYklBkrhcVLZiM2Gpp-Q/exec"; // Coller ici l'URL Apps Script déployée pour l'onglet Commandes
+
+        const EUR_RATE = 492; // 1 € ≈ 492 KMF
+        const FREE_SHIPPING_KMF = 30000;
+        const DELIVERY_FEE_KMF = 1000;
+        const HOLO_NUMBER = '00269 3231355';
+        const WHATSAPP_NUMBER = '33758991808'; // 07 58 99 18 08
+        const PO_PRICE_ADULTE_KMF = 10000;
+        const PO_PRICE_ENFANT_KMF = 7500;
+        const FALLBACK_IMG = 'https://placehold.co/400x420/FBF8F1/0F5132?text=Atelier+Uhuzo';
+
+        function getProductSVG(key, sizeClass = 'w-full h-full') {
+            const svgs = {
+                pantalonFranges: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <rect x="74" y="18" width="92" height="14" rx="4" fill="#9FA5A0" stroke="#161616" stroke-width="2.2"/>
+                        <path d="M74 32H166L174 216H130L120 106L110 216H66L74 32Z" fill="#B8BBB4" stroke="#161616" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M76 33H86L78 215H68L76 33Z" fill="#989C94" opacity="0.5"/>
+                        <path d="M154 33H164L172 215H162L154 33Z" fill="#989C94" opacity="0.5"/>
+                        <g stroke="#595D58" stroke-width="2.1" stroke-linecap="round">
+                            <path d="M73 50L57 58M72 68L56 76M71 86L55 94M70 104L54 112M69 122L53 130M68 140L52 148M67 158L51 166M66 176L50 184M65 194L49 202"/>
+                            <path d="M167 50L183 58M168 68L184 76M169 86L185 94M170 104L186 112M171 122L187 130M172 140L188 148M173 158L189 166M174 176L190 184M175 194L191 202"/>
+                        </g>
+                        <rect x="67" y="201" width="42" height="5" fill="#18A9B8"/>
+                        <rect x="67" y="207" width="42" height="4" fill="#177245"/>
+                        <rect x="67" y="212" width="42" height="3.5" fill="#4DD0E1"/>
+                        <rect x="131" y="201" width="42" height="5" fill="#18A9B8"/>
+                        <rect x="131" y="207" width="42" height="4" fill="#177245"/>
+                        <rect x="131" y="212" width="42" height="3.5" fill="#4DD0E1"/>
+                    </svg>`,
+                pantalonSable: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <rect x="74" y="18" width="92" height="14" rx="4" fill="#D9A05B" stroke="#161616" stroke-width="2.2"/>
+                        <path d="M74 32H166L174 216H130L120 106L110 216H66L74 32Z" fill="#EFE0BE" stroke="#161616" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M68 202H109M131 202H172" stroke="#177245" stroke-width="3.5" stroke-dasharray="5 3"/>
+                        <path d="M68 210H109M131 210H172" stroke="#D9A05B" stroke-width="2.5"/>
+                    </svg>`,
+                pantalonNoir: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <rect x="74" y="18" width="92" height="14" rx="4" fill="#161616"/>
+                        <path d="M74 32H166L174 216H130L120 106L110 216H66L74 32Z" fill="#2E343B" stroke="#161616" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M68 204H109M131 204H172" stroke="#FFF8D1" stroke-width="3" stroke-dasharray="5 3"/>
+                    </svg>`,
+                boubouEmeraude: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <path d="M54 46L92 24H148L186 46L212 100L174 120L164 88V218H76V88L66 120L28 100L54 46Z" fill="#177245" stroke="#161616" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M106 24V88L120 104L134 88V24" stroke="#FFF8D1" stroke-width="3.2"/>
+                        <path d="M94 44H146M98 60H142M102 76H138" stroke="#D9A05B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    </svg>`,
+                boubouDore: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <path d="M54 46L92 24H148L186 46L212 100L174 120L164 88V218H76V88L66 120L28 100L54 46Z" fill="#D9A05B" stroke="#161616" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M104 24V96L120 114L136 96V24" stroke="#FFF8D1" stroke-width="3.5"/>
+                        <path d="M92 48H148M96 66H144M100 84H140" stroke="#161616" stroke-width="2.2" stroke-dasharray="4 3"/>
+                    </svg>`,
+                boubouLeger: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <path d="M54 46L92 24H148L186 46L210 98L174 116L164 88V216H76V88L66 116L30 98L54 46Z" fill="#FFF8D1" stroke="#161616" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M108 24V80L120 92L132 80V24" stroke="#177245" stroke-width="3"/>
+                        <rect x="76" y="204" width="88" height="6" fill="#177245"/>
+                    </svg>`,
+                chiromani: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <path d="M44 40C72 26 168 26 196 40L188 206C150 218 90 218 52 206L44 40Z" fill="#FFFFFF" stroke="#161616" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M48 64C88 54 152 54 192 64M50 182C90 192 150 192 190 182" stroke="#8B264E" stroke-width="14"/>
+                        <path d="M48 64C88 54 152 54 192 64M50 182C90 192 150 192 190 182" stroke="#D9A05B" stroke-width="3" stroke-dasharray="6 5"/>
+                        <circle cx="120" cy="122" r="24" fill="#FBEAF0" stroke="#8B264E" stroke-width="3"/>
+                        <circle cx="120" cy="122" r="10" fill="#8B264E"/>
+                    </svg>`,
+                lesso: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <rect x="34" y="44" width="172" height="152" rx="10" fill="#8B264E" stroke="#161616" stroke-width="2.3"/>
+                        <rect x="52" y="62" width="136" height="116" rx="6" fill="#FBEAF0" stroke="#D9A05B" stroke-width="3"/>
+                        <path d="M74 120L120 76L166 120L120 164L74 120Z" fill="#D9A05B" stroke="#161616" stroke-width="2"/>
+                        <circle cx="120" cy="120" r="18" fill="#177245" stroke="#FFF8D1" stroke-width="2.5"/>
+                    </svg>`,
+                kofia: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <rect x="52" y="78" width="136" height="92" rx="14" fill="#FFFFFF" stroke="#161616" stroke-width="2.5"/>
+                        <path d="M52 112H188M52 142H188" stroke="#D9A05B" stroke-width="3" stroke-dasharray="6 4"/>
+                        <path d="M66 88L82 106L98 88L114 106L130 88L146 106L162 88L174 102" stroke="#177245" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>`,
+                chale: `
+                    <svg class="${sizeClass}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                        <path d="M36 96C72 56 168 56 204 96L184 166C146 142 94 142 56 166L36 96Z" fill="#FBEAF0" stroke="#161616" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M44 106C76 76 164 76 196 106" stroke="#8B264E" stroke-width="4"/>
+                        <path d="M56 166L50 186M78 158L74 180M102 152L100 176M126 152L126 176M150 154L154 178M174 162L180 184" stroke="#8B264E" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>`
+            };
+            return svgs[key] || svgs.boubouEmeraude;
+        }
+
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Pantalon Yikoyi — Grandes",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 7500,
+                badge: "Populaire",
+                popularity: 99,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "",
+                imageUrl: "images/yikoyi-grandes.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1ycAy_jZESBbmDO1E0YqpQNFSoqJQ8gNS&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, confectionné par l'Atelier Uh...",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, confectionné par l'Atelier Uhuzo à Moroni. Une pièce emblématique, confortable et pleine de caractère, idéale pour les cérémonies comme pour le quotidien."
+            },
+            {
+                id: 2,
+                name: "Pantalon Yikoyi — Petits",
+                category: "Pantalons traditionnels",
+                audience: "enfant",
+                priceKMF: 5000,
+                badge: "Populaire",
+                popularity: 98,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "",
+                imageUrl: "images/yikoyi-petits.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1rHKT-ZKbVR-ll0zJNZFv04yrKicGzm9J&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour enfants, confectionné par l'Atelier Uh...",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour enfants, confectionné par l'Atelier Uhuzo à Moroni. Le style traditionnel des grands, adapté aux plus petits pour les fêtes et les grandes occasions."
+            },
+            {
+                id: 3,
+                name: "Yikoyi non cousu",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 5000,
+                badge: "Nouveau",
+                popularity: 97,
+                sizes: ["Taille unique"],
+                colors: "",
+                imageUrl: "images/yikoyi-non-cousu.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1ONH9USsIB0bZ8YwVpc3iMk3xY2BVSBBE&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Tissu Yikoyi non cousu, à faire confectionner selon vos envies et vos mesures. Dis...",
+                fullDesc: "Tissu Yikoyi non cousu, à faire confectionner selon vos envies et vos mesures. Disponible à l'Atelier Uhuzo à Moroni, pour créer une pièce traditionnelle vraiment à votre taille."
+            },
+            {
+                id: 4,
+                name: "Bonnet traditionnel",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "Populaire",
+                popularity: 96,
+                sizes: ["Taille unique"],
+                colors: "",
+                imageUrl: "images/bonnet-traditionnel.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1rKHqXsAdQz6iZlJQKl8_KUGFvmEuTh0a&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel aux motifs variés, parfait pour compléter un boubou ou une ten...",
+                fullDesc: "Bonnet traditionnel aux motifs variés, parfait pour compléter un boubou ou une tenue de cérémonie. Plusieurs modèles et couleurs disponibles à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 5,
+                name: "Tricot sans manches",
+                category: "Accessoires",
+                audience: "enfant",
+                priceKMF: 2000,
+                badge: "Nouveau",
+                popularity: 95,
+                sizes: ["S", "M", "L", "XL"],
+                colors: "",
+                imageUrl: "images/tricot-sans-manches.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1pnEAoE8LKS_Wy8WfmhnNbVjK5q6UuDY4&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Tricot sans manches léger et pratique, facile à porter sous un boubou ou au quotid...",
+                fullDesc: "Tricot sans manches léger et pratique, facile à porter sous un boubou ou au quotidien. Un essentiel confortable disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 6,
+                name: "Mharuma & Akala",
+                category: "Accessoires",
+                audience: "enfant",
+                priceKMF: 2500,
+                badge: "Populaire",
+                popularity: 94,
+                sizes: ["Taille unique"],
+                colors: "",
+                imageUrl: "images/mharuma-akala.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1YPHbj_QIuTmqpJehTSCwtgTVCkCHRS1r&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Ensemble Mharuma & Akala traditionnel pour enfants, la touche finale pour une tenue...",
+                fullDesc: "Ensemble Mharuma & Akala traditionnel pour enfants, la touche finale pour une tenue élégante et respectueuse des traditions comoriennes. Disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 7,
+                name: "Pantalon simple de boubou",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 3000,
+                badge: "Nouveau",
+                popularity: 93,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "",
+                imageUrl: "images/pantalon-simple-boubou.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1Y23yrwKf9Z_zp8LCZQ66zE_BlUuOUCQg&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon simple à porter sous le boubou, coupe confortable pour tous les jours com...",
+                fullDesc: "Pantalon simple à porter sous le boubou, coupe confortable pour tous les jours comme pour les cérémonies. Disponible en plusieurs couleurs à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 8,
+                name: "Pantalon Yikoyi — Petits, lilas",
+                category: "Pantalons traditionnels",
+                audience: "enfant",
+                priceKMF: 5000,
+                badge: "En stock",
+                popularity: 92,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "Lilas",
+                imageUrl: "images/yikoyi-petits-lilas.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1X9XQvlU8eZIDmU-PNX5F6VQX6KfbPr81&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour enfants, coloris lilas, confectionné p...",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour enfants, coloris lilas, confectionné par l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 9,
+                name: "Yikoyi non cousu — rose",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 5000,
+                badge: "En stock",
+                popularity: 91,
+                sizes: ["Taille unique"],
+                colors: "Rose",
+                imageUrl: "images/yikoyi-non-cousu-rose.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1tWuilHDLyBkGiw4FjYzibZS7zxrF5Q5Z&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Tissu Yikoyi non cousu coloris rose, à faire confectionner selon vos envies et vos...",
+                fullDesc: "Tissu Yikoyi non cousu coloris rose, à faire confectionner selon vos envies et vos mesures à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 10,
+                name: "Yikoyi non cousu — gris et bleu",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 5000,
+                badge: "En stock",
+                popularity: 90,
+                sizes: ["Taille unique"],
+                colors: "Gris et bleu",
+                imageUrl: "images/yikoyi-non-cousu-gris-bleu.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1dQBjIw-lft4N_yjgrC5XzwTNtqqm705R&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Tissu Yikoyi non cousu gris à bordure bleue, à faire confectionner selon vos envie...",
+                fullDesc: "Tissu Yikoyi non cousu gris à bordure bleue, à faire confectionner selon vos envies et vos mesures à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 11,
+                name: "Pantalon Yikoyi — Grandes, modèle 2",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 7500,
+                badge: "En stock",
+                popularity: 89,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "",
+                imageUrl: "images/yikoyi-grandes-modele-2.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1IatGEtyvn_ROPxYbyl5UfOX620KpXDBf&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, confectionné par l'Atelier Uh...",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, confectionné par l'Atelier Uhuzo à Moroni, idéal pour les cérémonies comme pour le quotidien."
+            },
+            {
+                id: 12,
+                name: "Pantalon Yikoyi — Grandes, modèle 3",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 7500,
+                badge: "En stock",
+                popularity: 88,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "",
+                imageUrl: "images/yikoyi-grandes-modele-3.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1Z80aCPwgkERxp7C5UdAV-_ZQuXTeFHk7&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, confectionné par l'Atelier Uh...",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, confectionné par l'Atelier Uhuzo à Moroni, idéal pour les cérémonies comme pour le quotidien."
+            },
+            {
+                id: 13,
+                name: "Pantalon Yikoyi — Grandes, beige",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 7500,
+                badge: "En stock",
+                popularity: 87,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Beige",
+                imageUrl: "images/yikoyi-grandes-beige.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1Ev_rSHqzLdvhYHd3uA7O65uHb47R69JV&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, coloris beige, confectionné p...",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, coloris beige, confectionné par l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 14,
+                name: "Pantalon simple de boubou — blanc",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 3000,
+                badge: "En stock",
+                popularity: 86,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Blanc",
+                imageUrl: "images/pantalon-simple-blanc.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1Ha2NBZvFziJVO29j_P8M81KCTri1zcpP&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon simple blanc à porter sous le boubou, coupe confortable pour tous les jou...",
+                fullDesc: "Pantalon simple blanc à porter sous le boubou, coupe confortable pour tous les jours comme pour les cérémonies, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 15,
+                name: "Pantalon simple de boubou — lilas",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 3000,
+                badge: "En stock",
+                popularity: 85,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Lilas",
+                imageUrl: "images/pantalon-simple-lilas.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1d2WOHO1hv89Xsqk_BmXXIyLv2U5p9KXT&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon simple lilas à porter sous le boubou, coupe confortable pour tous les jou...",
+                fullDesc: "Pantalon simple lilas à porter sous le boubou, coupe confortable pour tous les jours comme pour les cérémonies, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 16,
+                name: "Pantalon simple de boubou — orange",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 3000,
+                badge: "En stock",
+                popularity: 84,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Orange",
+                imageUrl: "images/pantalon-simple-orange.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1D0y2g_Gd9TYPWlU2k8D-SfzSpeLKI3GR&sz=w1000",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon simple orange à porter sous le boubou, coupe confortable pour tous les jo...",
+                fullDesc: "Pantalon simple orange à porter sous le boubou, coupe confortable pour tous les jours comme pour les cérémonies, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 17,
+                name: "Bonnet traditionnel — noir et blanc",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 83,
+                sizes: ["Taille unique"],
+                colors: "Noir et blanc",
+                imageUrl: "images/bonnet-noir-blanc.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=196vy-Ra6HtjcW_nMOnWaXOsV31qXTv2V&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel noir et blanc aux motifs géométriques, parfait pour compléter ...",
+                fullDesc: "Bonnet traditionnel noir et blanc aux motifs géométriques, parfait pour compléter un boubou ou une tenue de cérémonie, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 18,
+                name: "Bonnet traditionnel — rose",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 82,
+                sizes: ["Taille unique"],
+                colors: "Rose",
+                imageUrl: "images/bonnet-rose.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=15mKG0L-LhaZW6MW0xEtuCaBXwIYMH7yJ&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel rose aux motifs, parfait pour compléter une tenue de cérémonie...",
+                fullDesc: "Bonnet traditionnel rose aux motifs, parfait pour compléter une tenue de cérémonie, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 19,
+                name: "Bonnet traditionnel — rayé",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 81,
+                sizes: ["Taille unique"],
+                colors: "Blanc et gris",
+                imageUrl: "images/bonnet-raye.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1DwQOv4a_m1aUI3pOQRsCLdU1VkwJsq1Z&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel rayé blanc et gris, parfait pour compléter un boubou ou une te...",
+                fullDesc: "Bonnet traditionnel rayé blanc et gris, parfait pour compléter un boubou ou une tenue de cérémonie, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 20,
+                name: "Bonnet traditionnel — blanc brodé",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 80,
+                sizes: ["Taille unique"],
+                colors: "Blanc",
+                imageUrl: "images/bonnet-blanc-brode.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1ArCDisU_eAStr2hx9JIm127YUWOKvYrS&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel blanc brodé, parfait pour compléter un boubou ou une tenue de ...",
+                fullDesc: "Bonnet traditionnel blanc brodé, parfait pour compléter un boubou ou une tenue de cérémonie, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 21,
+                name: "Bonnet traditionnel — noir",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 79,
+                sizes: ["Taille unique"],
+                colors: "Noir",
+                imageUrl: "images/bonnet-noir.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1s1cNec9-kY7bFSWu5You4h8w1-W7kzte&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel noir ajouré, parfait pour compléter un boubou ou une tenue de ...",
+                fullDesc: "Bonnet traditionnel noir ajouré, parfait pour compléter un boubou ou une tenue de cérémonie, à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 22,
+                name: "Bonnet traditionnel — blanc, modèle 2",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 78,
+                sizes: ["Taille unique"],
+                colors: "Blanc",
+                imageUrl: "images/bonnet-blanc-modele-2.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1bsrKLm7sNrZsBF0289dtBmDMc02LHTPF&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel blanc, parfait pour compléter un boubou ou une tenue de cérémo...",
+                fullDesc: "Bonnet traditionnel blanc, parfait pour compléter un boubou ou une tenue de cérémonie, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 23,
+                name: "Bonnet traditionnel — blanc, modèle 3",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 77,
+                sizes: ["Taille unique"],
+                colors: "Blanc",
+                imageUrl: "images/bonnet-blanc-modele-3.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1ZSGqZNe8agOm3-R8tbWQQp-6Qh2KZq8D&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel blanc, parfait pour compléter un boubou ou une tenue de cérémo...",
+                fullDesc: "Bonnet traditionnel blanc, parfait pour compléter un boubou ou une tenue de cérémonie, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 24,
+                name: "Bonnet traditionnel — marron",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 76,
+                sizes: ["Taille unique"],
+                colors: "Marron",
+                imageUrl: "images/bonnet-marron.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1sbLUM5TVEhfqfA2Xi90NUiqRUQEPmjCg&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel marron, parfait pour compléter un boubou ou une tenue de cérém...",
+                fullDesc: "Bonnet traditionnel marron, parfait pour compléter un boubou ou une tenue de cérémonie, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 25,
+                name: "Bonnet traditionnel — motifs colorés",
+                category: "Accessoires",
+                audience: "adulte",
+                priceKMF: 1500,
+                badge: "En stock",
+                popularity: 75,
+                sizes: ["Taille unique"],
+                colors: "Motifs colorés",
+                imageUrl: "images/bonnet-motifs-colores.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1eXE5DmzhWVI0gocOH-2QuXRIRdbIloyB&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Bonnet traditionnel aux motifs colorés, parfait pour compléter une tenue de cérémo...",
+                fullDesc: "Bonnet traditionnel aux motifs colorés, parfait pour compléter une tenue de cérémonie, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 26,
+                name: "Abaya — Grandes, beige",
+                category: "Boubous",
+                audience: "femme",
+                priceKMF: 15000,
+                badge: "Nouveau",
+                popularity: 74,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Beige",
+                imageUrl: "images/abaya-grandes-beige.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1R602LdWS3lP3hc6GVOaqwZNJv1jyZR3s&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour femmes, coloris beige, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour femmes, coloris beige, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 27,
+                name: "Abaya — Grandes, vert olive",
+                category: "Boubous",
+                audience: "femme",
+                priceKMF: 15000,
+                badge: "Nouveau",
+                popularity: 73,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Vert olive",
+                imageUrl: "images/abaya-grandes-vert-olive.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1jT4fHgcO_uJWHLkZhNOeKkX6UX74vIex&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour femmes, coloris vert olive, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour femmes, coloris vert olive, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 28,
+                name: "Abaya — Grandes, noire",
+                category: "Boubous",
+                audience: "femme",
+                priceKMF: 15000,
+                badge: "Nouveau",
+                popularity: 72,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Noir",
+                imageUrl: "images/abaya-grandes-noire.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=14OYbM1jtnxd3Co8f2M3m3c057p8uTn5F&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour femmes, coloris noir, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour femmes, coloris noir, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 29,
+                name: "Abaya — Grandes, noire modèle 2",
+                category: "Boubous",
+                audience: "femme",
+                priceKMF: 15000,
+                badge: "Nouveau",
+                popularity: 71,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Noir",
+                imageUrl: "images/abaya-grandes-noire-modele-2.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1L3n9OAWza9NCoH2ieLDUdZaBviWq4mNE&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour femmes, coloris noir, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour femmes, coloris noir, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 30,
+                name: "Abaya — Grandes, bleu nuit",
+                category: "Boubous",
+                audience: "femme",
+                priceKMF: 15000,
+                badge: "Nouveau",
+                popularity: 70,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Bleu nuit",
+                imageUrl: "images/abaya-grandes-bleu-nuit.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1qVdfAIR5gYVnQINDss5NZ26PlcCUnKjA&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour femmes, coloris bleu nuit, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour femmes, coloris bleu nuit, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 31,
+                name: "Abaya — Petits, verte",
+                category: "Boubous",
+                audience: "enfant",
+                priceKMF: 10000,
+                badge: "Nouveau",
+                popularity: 69,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "Vert",
+                imageUrl: "images/abaya-petits-verte.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1foJWeOkEpr6OlinO5bjDeMk4U3CxNeKr&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour enfants, coloris vert, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour enfants, coloris vert, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 32,
+                name: "Abaya — Petits, taupe",
+                category: "Boubous",
+                audience: "enfant",
+                priceKMF: 10000,
+                badge: "Nouveau",
+                popularity: 68,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "Taupe",
+                imageUrl: "images/abaya-petits-taupe.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=11vfq333Q3KSpwiqhTFrpyLpK_i_Mx4z6&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour enfants, coloris taupe, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour enfants, coloris taupe, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 33,
+                name: "Abaya — Petits, lilas",
+                category: "Boubous",
+                audience: "enfant",
+                priceKMF: 10000,
+                badge: "Nouveau",
+                popularity: 67,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "Lilas",
+                imageUrl: "images/abaya-petits-lilas.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1b6JHHcheAtp9dXIPvRJwCwVEMM32TBxs&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour enfants, coloris lilas, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour enfants, coloris lilas, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 34,
+                name: "Abaya — Petits, vert d'eau",
+                category: "Boubous",
+                audience: "enfant",
+                priceKMF: 10000,
+                badge: "Nouveau",
+                popularity: 66,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "Vert d'eau",
+                imageUrl: "images/abaya-petits-vert-deau.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1LPv42Q39dP8lQGeLCcCaIhmuFTW_UR81&sz=w1000",
+                svg: "boubouDore",
+                shortDesc: "Abaya longue pour enfants, coloris vert d'eau, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Abaya longue pour enfants, coloris vert d'eau, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 35,
+                name: "Hidjab couvre-tête — gris",
+                category: "Accessoires",
+                audience: "femme",
+                priceKMF: 2500,
+                badge: "Nouveau",
+                popularity: 65,
+                sizes: ["Taille unique"],
+                colors: "Gris",
+                imageUrl: "images/hidjab-gris.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=13ZoE-LcSlnQgbwcFoE6V_o_zhRRPTZnc&sz=w1000",
+                svg: "chale",
+                shortDesc: "Hidjab couvre-tête pour femmes, coloris gris, plusieurs couleurs disponibles à l'A...",
+                fullDesc: "Hidjab couvre-tête pour femmes, coloris gris, plusieurs couleurs disponibles à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 36,
+                name: "Hidjab couvre-tête — couleurs variées",
+                category: "Accessoires",
+                audience: "femme",
+                priceKMF: 2500,
+                badge: "Nouveau",
+                popularity: 64,
+                sizes: ["Taille unique"],
+                colors: "Couleurs variées",
+                imageUrl: "images/hidjab-couleurs.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1gFmb79ORMcrcnGpQZMSeCxx5eodR1BKG&sz=w1000",
+                svg: "chale",
+                shortDesc: "Hidjab couvre-tête pour femmes, disponible en plusieurs couleurs à l'Atelier Uhuzo...",
+                fullDesc: "Hidjab couvre-tête pour femmes, disponible en plusieurs couleurs à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 37,
+                name: "Hidjab couvre-tête — noir",
+                category: "Accessoires",
+                audience: "femme",
+                priceKMF: 2500,
+                badge: "Nouveau",
+                popularity: 63,
+                sizes: ["Taille unique"],
+                colors: "Noir",
+                imageUrl: "images/hidjab-noir.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=132DPJJiJQSk388TStMLjyfCLUW9osUNp&sz=w1000",
+                svg: "chale",
+                shortDesc: "Hidjab couvre-tête pour femmes, coloris noir, plusieurs couleurs disponibles à l'A...",
+                fullDesc: "Hidjab couvre-tête pour femmes, coloris noir, plusieurs couleurs disponibles à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 38,
+                name: "Hidjab couvre-tête — rose",
+                category: "Accessoires",
+                audience: "femme",
+                priceKMF: 2500,
+                badge: "Nouveau",
+                popularity: 62,
+                sizes: ["Taille unique"],
+                colors: "Rose",
+                imageUrl: "images/hidjab-rose.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1U_l5yMrHxiXKdlXzkC3XK4qMMiwGq5K7&sz=w1000",
+                svg: "chale",
+                shortDesc: "Hidjab couvre-tête pour femmes, coloris rose, plusieurs couleurs disponibles à l'A...",
+                fullDesc: "Hidjab couvre-tête pour femmes, coloris rose, plusieurs couleurs disponibles à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 39,
+                name: "Châle — couleurs variées",
+                category: "Accessoires",
+                audience: "femme",
+                priceKMF: 1500,
+                badge: "Nouveau",
+                popularity: 61,
+                sizes: ["Taille unique"],
+                colors: "Couleurs variées",
+                imageUrl: "images/chale-couleurs.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1gcdqhgLjZyjumy3FBhxzsw9XCbM6NbAZ&sz=w1000",
+                svg: "chale",
+                shortDesc: "Châle pour femmes, disponible en plusieurs couleurs à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Châle pour femmes, disponible en plusieurs couleurs à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 40,
+                name: "Qamis — Grandes, blanc",
+                category: "Boubous",
+                audience: "adulte",
+                priceKMF: 12500,
+                badge: "Nouveau",
+                popularity: 60,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Blanc",
+                imageUrl: "images/qamis-grandes-blanc.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1j4pmxZUr1xT5D--B2VrD61yYxeyuVKG2&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Qamis long pour hommes, coloris blanc, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Qamis long pour hommes, coloris blanc, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 41,
+                name: "Qamis — Grandes, blanc modèle 2",
+                category: "Boubous",
+                audience: "adulte",
+                priceKMF: 12500,
+                badge: "Nouveau",
+                popularity: 59,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Blanc",
+                imageUrl: "images/qamis-grandes-blanc-modele-2.webp",
+                fallbackImageUrl: "https://drive.google.com/thumbnail?id=1qEzXYP-PDEEP32fiRKJJopW1RRVkvamv&sz=w1000",
+                svg: "boubouEmeraude",
+                shortDesc: "Qamis long pour hommes, coloris blanc, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Qamis long pour hommes, coloris blanc, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 42,
+                name: "Pantalon Yikoyi — Petits, blanc",
+                category: "Pantalons traditionnels",
+                audience: "enfant",
+                priceKMF: 5000,
+                badge: "Nouveau",
+                popularity: 58,
+                sizes: ["4-6 ans", "8-10 ans", "12-14 ans"],
+                colors: "Blanc",
+                imageUrl: "images/yikoyi-petits-blanc.webp",
+                fallbackImageUrl: "images/yikoyi-petits-blanc.webp",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour enfants, coloris blanc, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour enfants, coloris blanc, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 43,
+                name: "Pantalon Yikoyi — Grandes, gris",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 7500,
+                badge: "Nouveau",
+                popularity: 57,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Gris",
+                imageUrl: "images/yikoyi-grandes-gris.webp",
+                fallbackImageUrl: "images/yikoyi-grandes-gris.webp",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, coloris gris, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, coloris gris, disponible à l'Atelier Uhuzo à Moroni."
+            },
+            {
+                id: 44,
+                name: "Pantalon Yikoyi — Grandes, gris modèle 2",
+                category: "Pantalons traditionnels",
+                audience: "adulte",
+                priceKMF: 7500,
+                badge: "Nouveau",
+                popularity: 56,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: "Gris",
+                imageUrl: "images/yikoyi-grandes-gris-modele-2.webp",
+                fallbackImageUrl: "images/yikoyi-grandes-gris-modele-2.webp",
+                svg: "pantalonSable",
+                shortDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, coloris gris, disponible à l'Atelier Uhuzo à Moroni.",
+                fullDesc: "Pantalon Yikoyi traditionnel à franges pour adultes, coloris gris, disponible à l'Atelier Uhuzo à Moroni."
+            }
+        ];
+
+        // Liste active des produits (chargée depuis Google Sheets si configuré, sinon defaultProducts)
+        let products = [...defaultProducts];
+
+        // Parseur CSV robuste gérant les guillemets, virgules internes et retours à la ligne
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let cell = '';
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                const next = text[i + 1];
+                if (ch === '"' && inQuotes && next === '"') {
+                    cell += '"';
+                    i++;
+                } else if (ch === '"') {
+                    inQuotes = !inQuotes;
+                } else if (ch === ',' && !inQuotes) {
+                    row.push(cell.trim());
+                    cell = '';
+                } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                    if (ch === '\r' && next === '\n') i++;
+                    row.push(cell.trim());
+                    if (row.some(c => c !== '')) rows.push(row);
+                    row = [];
+                    cell = '';
+                } else {
+                    cell += ch;
+                }
+            }
+            if (cell.length > 0 || row.length > 0) {
+                row.push(cell.trim());
+                if (row.some(c => c !== '')) rows.push(row);
+            }
+            return rows;
+        }
+
+        function mapCsvCategory(rawType) {
+            const t = (rawType || '').toLowerCase();
+            if (t.includes('pantalon')) return 'Pantalons traditionnels';
+            if (t.includes('boubou') || t.includes('ensemble')) return 'Boubous';
+            return 'Accessoires';
+        }
+
+        function mapCsvAudience(rawCat) {
+            const c = (rawCat || '').toLowerCase();
+            if (c.includes('enfant')) return 'enfant';
+            if (c.includes('femme')) return 'femme';
+            return 'adulte';
+        }
+
+        function guessSvgForProduct(name, category, audience) {
+            const n = (name || '').toLowerCase();
+            if (n.includes('frange')) return 'pantalonFranges';
+            if (n.includes('pantalon') && n.includes('noir')) return 'pantalonNoir';
+            if (n.includes('pantalon')) return 'pantalonSable';
+            if (n.includes('chiromani')) return 'chiromani';
+            if (n.includes('lesso')) return 'lesso';
+            if (n.includes('kofia')) return 'kofia';
+            if (n.includes('châle') || n.includes('chale')) return 'chale';
+            if (audience === 'femme' && category === 'Boubous') return 'boubouDore';
+            if (category === 'Boubous' && (n.includes('fête') || n.includes('fete') || n.includes('léger') || n.includes('leger'))) return 'boubouLeger';
+            return 'boubouEmeraude';
+        }
+
+        async function loadCatalogFromSheet() {
+            if (!CATALOGUE_CSV_URL || !CATALOGUE_CSV_URL.trim()) {
+                return; // Garde les produits intégrés
+            }
+            try {
+                const res = await fetch(CATALOGUE_CSV_URL.trim(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const csvText = await res.text();
+                const rows = parseCSV(csvText);
+                if (rows.length < 2) return;
+
+                // Colonnes attendues :
+                // 0: ID | 1: Nom de l'article | 2: Catégorie | 3: Type | 4: Prix (KMF) | 5: Prix approx (€)
+                // 6: Tailles disponibles | 7: Couleurs disponibles | 8: En stock | 9: Délai | 10: Description | 11: Lien Photo
+                const parsed = [];
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const name = r[1] || '';
+                    if (!name) continue;
+                    const inStockRaw = (r[8] || 'oui').toLowerCase();
+                    if (inStockRaw === 'non' || inStockRaw === 'no' || inStockRaw === 'false') continue;
+
+                    const audience = mapCsvAudience(r[2]);
+                    const category = mapCsvCategory(r[3]);
+                    const rawPrice = (r[4] || '0').replace(/[^\d]/g, '');
+                    const priceKMF = parseInt(rawPrice, 10) || 10000;
+                    const sizes = (r[6] || '')
+                        .split(/[,;|]/)
+                        .map(s => s.trim())
+                        .filter(Boolean);
+                    const finalSizes = sizes.length > 0
+                        ? sizes
+                        : (audience === 'enfant' ? ['4-6 ans', '8-10 ans', '12-14 ans'] : ['S', 'M', 'L', 'XL']);
+                    const desc = r[10] || 'Création artisanale Atelier Uhuzo confectionnée à Moroni.';
+                    const imageUrl = (r[11] || '').trim();
+                    const delay = (r[9] || '').trim();
+
+                    parsed.push({
+                        id: r[0] || ('SHEET-' + i),
+                        name,
+                        category,
+                        audience,
+                        priceKMF,
+                        badge: delay ? delay : 'En stock',
+                        popularity: 100 - i,
+                        sizes: finalSizes,
+                        colors: r[7] || '',
+                        imageUrl: imageUrl.startsWith('http') ? imageUrl : '',
+                        fallbackImageUrl: LOCAL_PRODUCT_IMAGES[r[0]] || DRIVE_PRODUCT_IMAGES[r[0]] || '',
+                        svg: guessSvgForProduct(name, category, audience),
+                        shortDesc: desc.length > 85 ? desc.slice(0, 82) + '...' : desc,
+                        fullDesc: desc
+                    });
+                }
+
+                if (parsed.length > 0) {
+                    products = parsed;
+                    renderProducts();
+                }
+            } catch (err) {
+                console.warn('Impossible de charger le catalogue Google Sheets, utilisation du catalogue intégré.', err);
+            }
+        }
+
+        const LOCAL_PRODUCT_IMAGES = {
+            1: 'images/yikoyi-grandes.webp',
+            2: 'images/yikoyi-petits.webp',
+            3: 'images/yikoyi-non-cousu.webp',
+            4: 'images/bonnet-traditionnel.webp',
+            5: 'images/tricot-sans-manches.webp',
+            6: 'images/mharuma-akala.webp',
+            7: 'images/pantalon-simple-boubou.webp',
+            8: 'images/yikoyi-petits-lilas.webp',
+            9: 'images/yikoyi-non-cousu-rose.webp',
+            10: 'images/yikoyi-non-cousu-gris-bleu.webp',
+            11: 'images/yikoyi-grandes-modele-2.webp',
+            12: 'images/yikoyi-grandes-modele-3.webp',
+            13: 'images/yikoyi-grandes-beige.webp',
+            14: 'images/pantalon-simple-blanc.webp',
+            15: 'images/pantalon-simple-lilas.webp',
+            16: 'images/pantalon-simple-orange.webp',
+            17: 'images/bonnet-noir-blanc.webp',
+            18: 'images/bonnet-rose.webp',
+            19: 'images/bonnet-raye.webp',
+            20: 'images/bonnet-blanc-brode.webp',
+            21: 'images/bonnet-noir.webp',
+            22: 'images/bonnet-blanc-modele-2.webp',
+            23: 'images/bonnet-blanc-modele-3.webp',
+            24: 'images/bonnet-marron.webp',
+            25: 'images/bonnet-motifs-colores.webp',
+            26: 'images/abaya-grandes-beige.webp',
+            27: 'images/abaya-grandes-vert-olive.webp',
+            28: 'images/abaya-grandes-noire.webp',
+            29: 'images/abaya-grandes-noire-modele-2.webp',
+            30: 'images/abaya-grandes-bleu-nuit.webp',
+            31: 'images/abaya-petits-verte.webp',
+            32: 'images/abaya-petits-taupe.webp',
+            33: 'images/abaya-petits-lilas.webp',
+            34: 'images/abaya-petits-vert-deau.webp',
+            35: 'images/hidjab-gris.webp',
+            36: 'images/hidjab-couleurs.webp',
+            37: 'images/hidjab-noir.webp',
+            38: 'images/hidjab-rose.webp',
+            39: 'images/chale-couleurs.webp',
+            40: 'images/qamis-grandes-blanc.webp',
+            41: 'images/qamis-grandes-blanc-modele-2.webp',
+            42: 'images/yikoyi-petits-blanc.webp',
+            43: 'images/yikoyi-grandes-gris.webp',
+            44: 'images/yikoyi-grandes-gris-modele-2.webp'
+        };
+
+        // Photos partagées en lien public sur Drive : repli fiable quand le
+        // fichier est ouvert seul, sans le dossier images/ à côté.
+        const DRIVE_PRODUCT_IMAGES = {
+            1: 'https://drive.google.com/thumbnail?id=1ycAy_jZESBbmDO1E0YqpQNFSoqJQ8gNS&sz=w1000',
+            2: 'https://drive.google.com/thumbnail?id=1rHKT-ZKbVR-ll0zJNZFv04yrKicGzm9J&sz=w1000',
+            3: 'https://drive.google.com/thumbnail?id=1ONH9USsIB0bZ8YwVpc3iMk3xY2BVSBBE&sz=w1000',
+            4: 'https://drive.google.com/thumbnail?id=1rKHqXsAdQz6iZlJQKl8_KUGFvmEuTh0a&sz=w1000',
+            5: 'https://drive.google.com/thumbnail?id=1pnEAoE8LKS_Wy8WfmhnNbVjK5q6UuDY4&sz=w1000',
+            6: 'https://drive.google.com/thumbnail?id=1YPHbj_QIuTmqpJehTSCwtgTVCkCHRS1r&sz=w1000',
+            7: 'https://drive.google.com/thumbnail?id=1Y23yrwKf9Z_zp8LCZQ66zE_BlUuOUCQg&sz=w1000',
+            8: 'https://drive.google.com/thumbnail?id=1X9XQvlU8eZIDmU-PNX5F6VQX6KfbPr81&sz=w1000',
+            9: 'https://drive.google.com/thumbnail?id=1tWuilHDLyBkGiw4FjYzibZS7zxrF5Q5Z&sz=w1000',
+            10: 'https://drive.google.com/thumbnail?id=1dQBjIw-lft4N_yjgrC5XzwTNtqqm705R&sz=w1000',
+            11: 'https://drive.google.com/thumbnail?id=1IatGEtyvn_ROPxYbyl5UfOX620KpXDBf&sz=w1000',
+            12: 'https://drive.google.com/thumbnail?id=1Z80aCPwgkERxp7C5UdAV-_ZQuXTeFHk7&sz=w1000',
+            13: 'https://drive.google.com/thumbnail?id=1Ev_rSHqzLdvhYHd3uA7O65uHb47R69JV&sz=w1000',
+            14: 'https://drive.google.com/thumbnail?id=1Ha2NBZvFziJVO29j_P8M81KCTri1zcpP&sz=w1000',
+            15: 'https://drive.google.com/thumbnail?id=1d2WOHO1hv89Xsqk_BmXXIyLv2U5p9KXT&sz=w1000',
+            16: 'https://drive.google.com/thumbnail?id=1D0y2g_Gd9TYPWlU2k8D-SfzSpeLKI3GR&sz=w1000',
+            17: 'https://drive.google.com/thumbnail?id=196vy-Ra6HtjcW_nMOnWaXOsV31qXTv2V&sz=w1000',
+            18: 'https://drive.google.com/thumbnail?id=15mKG0L-LhaZW6MW0xEtuCaBXwIYMH7yJ&sz=w1000',
+            19: 'https://drive.google.com/thumbnail?id=1DwQOv4a_m1aUI3pOQRsCLdU1VkwJsq1Z&sz=w1000',
+            20: 'https://drive.google.com/thumbnail?id=1ArCDisU_eAStr2hx9JIm127YUWOKvYrS&sz=w1000',
+            21: 'https://drive.google.com/thumbnail?id=1s1cNec9-kY7bFSWu5You4h8w1-W7kzte&sz=w1000',
+            22: 'https://drive.google.com/thumbnail?id=1bsrKLm7sNrZsBF0289dtBmDMc02LHTPF&sz=w1000',
+            23: 'https://drive.google.com/thumbnail?id=1ZSGqZNe8agOm3-R8tbWQQp-6Qh2KZq8D&sz=w1000',
+            24: 'https://drive.google.com/thumbnail?id=1sbLUM5TVEhfqfA2Xi90NUiqRUQEPmjCg&sz=w1000',
+            25: 'https://drive.google.com/thumbnail?id=1eXE5DmzhWVI0gocOH-2QuXRIRdbIloyB&sz=w1000',
+            26: 'https://drive.google.com/thumbnail?id=1R602LdWS3lP3hc6GVOaqwZNJv1jyZR3s&sz=w1000',
+            27: 'https://drive.google.com/thumbnail?id=1jT4fHgcO_uJWHLkZhNOeKkX6UX74vIex&sz=w1000',
+            28: 'https://drive.google.com/thumbnail?id=14OYbM1jtnxd3Co8f2M3m3c057p8uTn5F&sz=w1000',
+            29: 'https://drive.google.com/thumbnail?id=1L3n9OAWza9NCoH2ieLDUdZaBviWq4mNE&sz=w1000',
+            30: 'https://drive.google.com/thumbnail?id=1qVdfAIR5gYVnQINDss5NZ26PlcCUnKjA&sz=w1000',
+            31: 'https://drive.google.com/thumbnail?id=1foJWeOkEpr6OlinO5bjDeMk4U3CxNeKr&sz=w1000',
+            32: 'https://drive.google.com/thumbnail?id=11vfq333Q3KSpwiqhTFrpyLpK_i_Mx4z6&sz=w1000',
+            33: 'https://drive.google.com/thumbnail?id=1b6JHHcheAtp9dXIPvRJwCwVEMM32TBxs&sz=w1000',
+            34: 'https://drive.google.com/thumbnail?id=1LPv42Q39dP8lQGeLCcCaIhmuFTW_UR81&sz=w1000',
+            35: 'https://drive.google.com/thumbnail?id=13ZoE-LcSlnQgbwcFoE6V_o_zhRRPTZnc&sz=w1000',
+            36: 'https://drive.google.com/thumbnail?id=1gFmb79ORMcrcnGpQZMSeCxx5eodR1BKG&sz=w1000',
+            37: 'https://drive.google.com/thumbnail?id=132DPJJiJQSk388TStMLjyfCLUW9osUNp&sz=w1000',
+            38: 'https://drive.google.com/thumbnail?id=1U_l5yMrHxiXKdlXzkC3XK4qMMiwGq5K7&sz=w1000',
+            39: 'https://drive.google.com/thumbnail?id=1gcdqhgLjZyjumy3FBhxzsw9XCbM6NbAZ&sz=w1000',
+            40: 'https://drive.google.com/thumbnail?id=1j4pmxZUr1xT5D--B2VrD61yYxeyuVKG2&sz=w1000',
+            41: 'https://drive.google.com/thumbnail?id=1qEzXYP-PDEEP32fiRKJJopW1RRVkvamv&sz=w1000'
+        };
+
+        // Essaie chaque source d'image à tour de rôle : locale, Drive, puis placeholder.
+        function handleProductImgError(img) {
+            let fallbacks = [];
+            try { fallbacks = JSON.parse(decodeURIComponent(img.dataset.fallbacks || '%5B%5D')); } catch (e) { fallbacks = []; }
+            const next = fallbacks.shift();
+            if (next) {
+                img.dataset.fallbacks = encodeURIComponent(JSON.stringify(fallbacks));
+                img.src = next;
+            } else {
+                img.onerror = null;
+            }
+        }
+
+        function getProductVisualHTML(p, sizeClass = 'w-full h-full') {
+            const candidates = [...new Set([
+                p.imageUrl || '',
+                p.fallbackImageUrl || '',
+                LOCAL_PRODUCT_IMAGES[p.id] || '',
+                DRIVE_PRODUCT_IMAGES[p.id] || '',
+                FALLBACK_IMG
+            ].filter(Boolean))];
+            if (candidates.length > 1 || p.imageUrl) {
+                const fallbacks = encodeURIComponent(JSON.stringify(candidates.slice(1)));
+                return `<img src="${candidates[0]}" data-fallbacks="${fallbacks}" alt="${p.name}" loading="lazy" decoding="async" class="${sizeClass} object-contain rounded-sm" onerror="handleProductImgError(this)">`;
+            }
+            return getProductSVG(p.svg, sizeClass);
+        }
+
+        const poColors = [
+            { name: "Gris-Beige Turquoise", hex: "#B8BBB4", shade: "#989C94", waist: "#9FA5A0", fringe: "#595D58", stripe1: "#18A9B8", stripe2: "#177245", stripe3: "#4DD0E1" },
+            { name: "Blanc Ivoire", hex: "#FAF6EB", shade: "#E6DEC8", waist: "#DDD3BA", fringe: "#A89B7C", stripe1: "#D9A05B", stripe2: "#177245", stripe3: "#EFE0BE" },
+            { name: "Noir Ébène", hex: "#262A2E", shade: "#181B1E", waist: "#161616", fringe: "#525860", stripe1: "#D9A05B", stripe2: "#FFF8D1", stripe3: "#B8843E" },
+            { name: "Bleu Nuit", hex: "#1C314E", shade: "#132236", waist: "#101C2E", fringe: "#4A6FA5", stripe1: "#4DD0E1", stripe2: "#FFF8D1", stripe3: "#18A9B8" },
+            { name: "Vert Émeraude", hex: "#177245", shade: "#0A3A23", waist: "#082D1C", fringe: "#3E8B63", stripe1: "#D9A05B", stripe2: "#FFF8D1", stripe3: "#BA823E" },
+            { name: "Bordeaux Royal", hex: "#6E1D33", shade: "#4F1324", waist: "#3D0E1B", fringe: "#A84A63", stripe1: "#D9A05B", stripe2: "#FFF8D1", stripe3: "#E8B872" },
+            { name: "Sable Doré", hex: "#DFC390", shade: "#C4A36A", waist: "#B08D50", fringe: "#8C6B34", stripe1: "#177245", stripe2: "#18A9B8", stripe3: "#FFF8D1" }
+        ];
+
+        function getDynamicPantalonSVG(c) {
+            return `
+                <svg class="w-full max-w-[235px] h-auto" viewBox="0 0 220 265" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" role="img" aria-label="Pantalon traditionnel à franges - ${c.name}">
+                    <rect x="64" y="20" width="92" height="16" rx="4" fill="${c.waist}" stroke="#161616" stroke-width="2.2"/>
+                    <path d="M72 24V32M82 24V32M92 24V32M102 24V32M112 24V32M122 24V32M132 24V32M142 24V32M150 24V32" stroke="#161616" stroke-opacity="0.35" stroke-width="1.3"/>
+                    <path d="M64 36H156L164 232H120L110 112L100 232H56L64 36Z" fill="${c.hex}" stroke="#161616" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M66 37H76L68 231H58L66 37Z" fill="${c.shade}" opacity="0.55"/>
+                    <path d="M144 37H154L162 231H152L144 37Z" fill="${c.shade}" opacity="0.55"/>
+                    <path d="M104 114L110 112L116 114L109 148L104 114Z" fill="${c.shade}" opacity="0.6"/>
+                    <path d="M84 42L79 208M136 42L141 208" stroke="${c.shade}" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M110 38V110" stroke="#161616" stroke-opacity="0.4" stroke-width="1.6"/>
+                    <path d="M67 48C78 52 84 62 84 78M153 48C142 52 136 62 136 78" stroke="#161616" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <g stroke="${c.fringe}" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M63 54L47 63M62 72L45 81M61 90L44 99M60 108L43 117M59 126L42 135M58 144L41 153M57 162L40 171M56 180L39 189M55 198L38 207"/>
+                        <path d="M157 54L173 63M158 72L175 81M159 90L176 99M160 108L177 117M161 126L178 135M162 144L179 153M163 162L180 171M164 180L181 189M165 198L182 207"/>
+                    </g>
+                    <rect x="57" y="216" width="42" height="5" fill="${c.stripe1}"/>
+                    <rect x="57" y="222" width="42" height="4" fill="${c.stripe2}"/>
+                    <rect x="57" y="227" width="42" height="3.5" fill="${c.stripe3}"/>
+                    <rect x="121" y="216" width="42" height="5" fill="${c.stripe1}"/>
+                    <rect x="121" y="222" width="42" height="4" fill="${c.stripe2}"/>
+                    <rect x="121" y="227" width="42" height="3.5" fill="${c.stripe3}"/>
+                    <path d="M56 232H100M120 232H164" stroke="#161616" stroke-width="2.2"/>
+                </svg>`;
+        }
+
+        // ==================== ÉTAT GLOBAL ====================
+        let currentCurrency = 'KMF';
+        let activeFilter = 'Tout';
+        let activeSort = 'popular';
+        let searchQuery = '';
+
+        // Ordre aléatoire stable pendant la visite, pour TOUTES les
+        // catégories de la boutique (« Tout », « Adultes », « Enfants »,
+        // « Femmes », « Boubous », « Pantalons traditionnels »,
+        // « Accessoires », etc.) : chaque produit reçoit une clé
+        // aléatoire une seule fois au chargement de la page (nouveau
+        // chargement = nouvel ordre). La clé est mémorisée par ID, donc
+        // l'ordre ne bouge pas quand le client change de filtre, cherche,
+        // change de devise, ni quand le catalogue Google Sheets remplace
+        // les produits intégrés (mêmes IDs). Ainsi les produits neufs,
+        // ajoutés en fin de catalogue, ne restent jamais toujours à la
+        // fin, quelle que soit la catégorie regardée.
+        const randomOrderKeys = new Map();
+        function randomOrderKey(product) {
+            const key = String(product.id);
+            if (!randomOrderKeys.has(key)) {
+                randomOrderKeys.set(key, Math.random());
+            }
+            return randomOrderKeys.get(key);
+        }
+        let cart = [];
+        let receptionMode = 'retrait';
+        let qvProductId = null;
+        let qvSize = 'M';
+        let qvQty = 1;
+        let poAudience = 'Adulte';
+        let poSize = 'M';
+        let poColor = poColors[0];
+        let poQty = 1;
+
+        // Produits vendus en plusieurs couleurs sur une seule photo
+        // (ex. châle, hidjab « couleurs variées ») : le client choisit une
+        // vraie couleur parmi les cases de couleur ci-dessous (pas de texte
+        // libre), transmise au panier et à la commande.
+        const variedColorPalette = [
+            { name: 'Noir', hex: '#161616' },
+            { name: 'Blanc', hex: '#FFFFFF' },
+            { name: 'Rouge', hex: '#C1272D' },
+            { name: 'Bleu', hex: '#2563EB' },
+            { name: 'Bleu nuit', hex: '#1C314E' },
+            { name: 'Vert', hex: '#1E7A46' },
+            { name: 'Rose', hex: '#F2A7C3' },
+            { name: 'Beige', hex: '#D9C3A3' },
+            { name: 'Gris', hex: '#8A8D91' },
+            { name: 'Marron', hex: '#7A4A21' },
+            { name: 'Violet / Lilas', hex: '#9B7EDE' },
+            { name: 'Orange', hex: '#E67E22' },
+            { name: 'Jaune / Doré', hex: '#E3B505' }
+        ];
+        let qvDesiredColor = '';
+
+        function renderQvColorSwatches() {
+            const lightColors = ['Blanc', 'Rose', 'Beige', 'Jaune / Doré'];
+            document.getElementById('qv-color-swatches').innerHTML = variedColorPalette.map(c => {
+                const selected = qvDesiredColor === c.name;
+                const checkColor = lightColors.includes(c.name) ? '#161616' : '#FFFFFF';
+                return `<button type="button" onclick="selectQvColor('${c.name}')" aria-pressed="${selected}" aria-label="Couleur ${c.name}" class="qv-swatch${selected ? ' qv-swatch-selected' : ''}"><span class="qv-swatch-dot" style="background-color:${c.hex};color:${checkColor}">${selected ? '✓' : ''}</span><span class="qv-swatch-name">${c.name}</span></button>`;
+            }).join('');
+            document.getElementById('qv-color-selected').textContent = qvDesiredColor
+                ? `Couleur choisie : ${qvDesiredColor}`
+                : 'Aucune couleur choisie';
+        }
+
+        function selectQvColor(name) {
+            qvDesiredColor = name;
+            renderQvColorSwatches();
+        }
+        function isVariedColorProduct(p) {
+            if (!p) return false;
+            const txt = `${p.colors || ''} ${p.name || ''}`
+                .toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            return /couleurs?\s+variees?|plusieurs\s+couleurs?|coloris\s+varies?/.test(txt);
+        }
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function formatPrice(amountKMF) {
+            if (currentCurrency === 'EUR') {
+                return Math.round(amountKMF / EUR_RATE) + ' €';
+            }
+            return amountKMF.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' KMF';
+        }
+
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            const kmfBtn = document.getElementById('btn-curr-kmf');
+            const eurBtn = document.getElementById('btn-curr-eur');
+            if (curr === 'KMF') {
+                kmfBtn.className = 'px-2.5 py-1 rounded-md bg-emeraldbrand text-logo transition';
+                eurBtn.className = 'px-2.5 py-1 rounded-md text-ink/70 hover:text-ink transition';
+            } else {
+                eurBtn.className = 'px-2.5 py-1 rounded-md bg-emeraldbrand text-logo transition';
+                kmfBtn.className = 'px-2.5 py-1 rounded-md text-ink/70 hover:text-ink transition';
+            }
+            document.getElementById('hero-price').textContent = formatPrice(7500);
+            document.getElementById('po-header-price').textContent = curr === 'EUR'
+                ? 'Adulte : 20 € • Enfant : 15 €'
+                : 'Adulte : 10 000 KMF (≈ 20 €) • Enfant : 7 500 KMF (≈ 15 €)';
+            renderProducts();
+            updatePreorderUI();
+            updateCartUI();
+            if (qvProductId) {
+                const p = products.find(x => x.id === qvProductId);
+                if (p) document.getElementById('qv-price').textContent = formatPrice(p.priceKMF);
+            }
+        }
+
+        function setFilter(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.className = 'cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-emeraldbrand text-logo';
+                } else {
+                    btn.className = 'cat-btn uhuzo-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light';
+                }
+            });
+            renderProducts();
+        }
+
+        function setSort(val) {
+            activeSort = val;
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const d = document.getElementById('search-desktop');
+            const m = document.getElementById('search-mobile');
+            if (d && d.value !== val) d.value = val;
+            if (m && m.value !== val) m.value = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            const d = document.getElementById('search-desktop');
+            const m = document.getElementById('search-mobile');
+            if (d) d.value = '';
+            if (m) m.value = '';
+            setFilter('Tout');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('no-results');
+            const countEl = document.getElementById('product-count');
+
+            let filtered = products.filter(p => {
+                let matchFilter = true;
+                if (activeFilter === 'Adultes') matchFilter = p.audience === 'adulte';
+                else if (activeFilter === 'Enfants') matchFilter = p.audience === 'enfant';
+                else if (activeFilter === 'Femmes') matchFilter = p.audience === 'femme';
+                else if (activeFilter !== 'Tout') matchFilter = p.category === activeFilter;
+
+                const matchSearch = !searchQuery ||
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    p.category.toLowerCase().includes(searchQuery) ||
+                    p.shortDesc.toLowerCase().includes(searchQuery);
+
+                return matchFilter && matchSearch;
+            });
+
+            // Tri : les tris par prix choisis par le client restent
+            // prioritaires partout. En tri par défaut (« Populaires »),
+            // TOUTES les catégories utilisent l'ordre aléatoire stable
+            // de la visite, pour que les produits neufs ajoutés en fin
+            // de catalogue ne soient jamais toujours à la fin.
+            if (activeSort === 'price-asc') filtered.sort((a, b) => a.priceKMF - b.priceKMF);
+            else if (activeSort === 'price-desc') filtered.sort((a, b) => b.priceKMF - a.priceKMF);
+            else filtered.sort((a, b) => randomOrderKey(a) - randomOrderKey(b));
+
+            countEl.textContent = `${filtered.length} article${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const badgeClass = p.audience === 'enfant'
+                    ? 'bg-emeraldbrand text-logo'
+                    : p.audience === 'femme'
+                        ? 'bg-[#8B264E] text-logo'
+                        : 'bg-ink text-logo';
+                const badgeLabel = p.audience === 'enfant' ? 'ENFANT' : p.audience === 'femme' ? 'FEMME' : 'ADULTE';
+                const defaultSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
+                const variedColor = isVariedColorProduct(p);
+                return `
+                <article class="uhuzo-card uhuzo-card-hover bg-white rounded-md overflow-hidden flex flex-col">
+                    <div class="relative p-4 bg-cream border-b-[1.5px] border-ink cursor-pointer" onclick="openQuickView('${p.id}')">
+                        <span class="product-badge product-badge-left absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink ${p.badge === 'Populaire' ? 'bg-sandgold text-ink' : 'bg-sandgold-light text-ink'}">${p.badge}</span>
+                        <span class="product-badge product-badge-right absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink ${badgeClass}">${badgeLabel}</span>
+                        <div class="aspect-[4/4.2] flex items-center justify-center">
+                            ${getProductVisualHTML(p)}
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <p class="product-category text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">${p.category}</p>
+                            <h3 onclick="openQuickView('${p.id}')" class="font-extrabold text-sm sm:text-base text-ink leading-snug mt-0.5 cursor-pointer hover:text-emeraldbrand transition">${p.name}</h3>
+                            <p class="product-desc text-xs text-ink/70 mt-1">${p.shortDesc}</p>
+                        </div>
+                        <div class="space-y-2.5 pt-2 border-t border-ink/10">
+                            <p class="product-price font-logo text-lg font-bold text-emeraldbrand">${formatPrice(p.priceKMF)}</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-white text-ink text-[11px] font-bold hover:bg-sandgold-light">Détails</button>
+                                ${variedColor
+                                    ? `<button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Choisir couleur</button>`
+                                    : `<button type="button" onclick="addToCart('${p.id}', '${defaultSize}', 1)" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter</button>`}
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // ==================== PRÉ-COMMANDE SUR-MESURE ====================
+        function getPoUnitPrice() {
+            return poAudience === 'Enfant' ? PO_PRICE_ENFANT_KMF : PO_PRICE_ADULTE_KMF;
+        }
+
+        function setPoAudience(aud) {
+            poAudience = aud;
+            poSize = aud === 'Enfant' ? '8-10 ans' : 'M';
+            document.querySelectorAll('.po-aud-btn').forEach(btn => {
+                if (btn.getAttribute('data-aud') === aud) {
+                    btn.className = 'po-aud-btn uhuzo-btn py-2.5 rounded-md text-xs sm:text-sm font-bold bg-ink text-logo';
+                } else {
+                    btn.className = 'po-aud-btn uhuzo-btn py-2.5 rounded-md text-xs sm:text-sm font-bold bg-white text-ink hover:bg-sandgold-light';
+                }
+            });
+            renderPoSizes();
+            updatePreorderUI();
+        }
+
+        function renderPoSizes() {
+            const sizes = poAudience === 'Enfant'
+                ? ['4-6 ans', '8-10 ans', '12-14 ans', 'Sur-mesure']
+                : ['S', 'M', 'L', 'XL', 'XXL', 'Sur-mesure'];
+            document.getElementById('po-sizes-container').innerHTML = sizes.map(s => `
+                <button type="button" onclick="setPoSize('${s}')" class="px-3.5 py-2 rounded-md text-xs font-bold border-[1.5px] border-ink transition ${s === poSize ? 'bg-emeraldbrand text-logo shadow-[2px_2px_0_#161616]' : 'bg-white text-ink hover:bg-sandgold-light'}">${s}</button>
+            `).join('');
+        }
+
+        function setPoSize(s) {
+            poSize = s;
+            renderPoSizes();
+            updatePreorderUI();
+        }
+
+        function renderPoColors() {
+            document.getElementById('po-colors-container').innerHTML = poColors.map((c, idx) => `
+                <button type="button" onclick="setPoColor(${idx})" class="flex items-center gap-2 px-3 py-2 rounded-md border-[1.5px] border-ink text-left text-xs font-bold transition ${poColor.name === c.name ? 'bg-sandgold-light shadow-[2px_2px_0_#161616]' : 'bg-white hover:bg-cream'}">
+                    <span class="w-4 h-4 rounded-sm border border-ink shrink-0" style="background-color: ${c.hex};"></span>
+                    <span class="truncate">${c.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function setPoColor(idx) {
+            poColor = poColors[idx];
+            renderPoColors();
+            updatePreorderUI();
+        }
+
+        function changePoQty(delta) {
+            poQty = Math.max(1, poQty + delta);
+            document.getElementById('po-qty').textContent = poQty;
+            updatePreorderUI();
+        }
+
+        function updatePreorderUI() {
+            const unitPrice = getPoUnitPrice();
+            const total = unitPrice * poQty;
+            const dateVal = document.getElementById('po-date') ? document.getElementById('po-date').value : '';
+            const priceText = currentCurrency === 'EUR'
+                ? `${Math.round(total / EUR_RATE)} €`
+                : `${formatPrice(total)} (≈ ${Math.round(total / EUR_RATE)} €)`;
+
+            document.getElementById('po-visual').innerHTML = getDynamicPantalonSVG(poColor);
+            document.getElementById('po-preview-badge').textContent = `${poAudience} • Pantalon traditionnel`;
+            document.getElementById('po-sum-size').textContent = `${poAudience} — ${poSize}`;
+            document.getElementById('po-sum-swatch').style.backgroundColor = poColor.hex;
+            document.getElementById('po-sum-color').textContent = poColor.name;
+            document.getElementById('po-color-label').textContent = poColor.name;
+            document.getElementById('po-sum-date').textContent = dateVal || 'Non précisée';
+            document.getElementById('po-price-display').textContent = priceText;
+            document.getElementById('po-submit-btn').textContent = `Ajouter la pré-commande au panier — ${formatPrice(total)}`;
+        }
+
+        function addPreorderToCart(e) {
+            e.preventDefault();
+            const unitPrice = getPoUnitPrice();
+            const noteText = document.getElementById('po-note').value.trim();
+            const dateVal = document.getElementById('po-date').value;
+            const combinedNote = [dateVal ? `Date souhaitée : ${dateVal}` : '', noteText].filter(Boolean).join(' • ');
+            const customName = `Pré-commande Pantalon traditionnel (${poAudience})`;
+
+            cart.push({
+                id: 'PO-' + Date.now(),
+                name: customName,
+                priceKMF: unitPrice,
+                svg: 'pantalonFranges',
+                size: poSize,
+                color: poColor.name,
+                colorHex: poColor.hex,
+                note: combinedNote,
+                isPreorder: true,
+                audience: poAudience,
+                qty: poQty
+            });
+
+            updateCartUI();
+            showToast(`${customName} ajouté au panier !`);
+            document.getElementById('po-note').value = '';
+            document.getElementById('po-date').value = '';
+            poQty = 1;
+            document.getElementById('po-qty').textContent = '1';
+            updatePreorderUI();
+            toggleCart(true);
+        }
+
+        // ==================== MODALES VUE RAPIDE & GUIDE DES TAILLES ====================
+        function openQuickView(id) {
+            const p = products.find(x => String(x.id) === String(id));
+            if (!p) return;
+            qvProductId = p.id;
+            qvSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
+            qvQty = 1;
+
+            document.getElementById('qv-visual').innerHTML = getProductVisualHTML(p, 'w-full max-w-[240px] h-auto');
+            document.getElementById('qv-badge').textContent = p.badge;
+            document.getElementById('qv-category').textContent = p.category;
+            document.getElementById('qv-title').textContent = p.name;
+            document.getElementById('qv-price').textContent = formatPrice(p.priceKMF);
+            document.getElementById('qv-desc').textContent = p.fullDesc;
+            document.getElementById('qv-qty').textContent = qvQty;
+            renderQvSizes(p.sizes);
+            const colorBox = document.getElementById('qv-color-box');
+            qvDesiredColor = '';
+            renderQvColorSwatches();
+            colorBox.classList.toggle('hidden', !isVariedColorProduct(p));
+
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderQvSizes(sizes) {
+            document.getElementById('qv-sizes').innerHTML = sizes.map(s => `
+                <button type="button" onclick="selectQvSize('${s}')" class="min-w-[44px] h-9 px-3 rounded-md text-xs font-bold border-[1.5px] border-ink transition ${s === qvSize ? 'bg-emeraldbrand text-logo shadow-[2px_2px_0_#161616]' : 'bg-white text-ink hover:bg-sandgold-light'}">${s}</button>
+            `).join('');
+        }
+
+        function selectQvSize(s) {
+            qvSize = s;
+            const p = products.find(x => String(x.id) === String(qvProductId));
+            if (p) renderQvSizes(p.sizes);
+        }
+
+        function changeQvQty(delta) {
+            qvQty = Math.max(1, qvQty + delta);
+            document.getElementById('qv-qty').textContent = qvQty;
+        }
+
+        function addFromQuickView() {
+            if (!qvProductId) return;
+            const p = products.find(x => String(x.id) === String(qvProductId));
+            let desiredColor = '';
+            if (isVariedColorProduct(p)) {
+                desiredColor = qvDesiredColor;
+                if (!desiredColor) {
+                    showToast('Choisissez une couleur avant d’ajouter au panier.');
+                    const firstSwatch = document.querySelector('#qv-color-swatches .qv-swatch');
+                    if (firstSwatch) firstSwatch.focus();
+                    return;
+                }
+            }
+            addToCart(qvProductId, qvSize, qvQty, desiredColor);
+            closeQuickView();
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openSizeGuide() {
+            const modal = document.getElementById('sizeguide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSizeGuide() {
+            const modal = document.getElementById('sizeguide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== PANIER & CHECKOUT ====================
+        function addToCart(productId, size, qty = 1, desiredColor = '') {
+            const p = products.find(x => String(x.id) === String(productId));
+            if (!p) return;
+            let cleanColor = String(desiredColor || '').trim().replace(/\s+/g, ' ');
+            // Sécurité : un produit à couleurs variées ne part jamais sans
+            // couleur, et seule une vraie couleur de la palette est acceptée.
+            if (isVariedColorProduct(p)) {
+                const paletteColor = variedColorPalette.find(c => c.name.toLowerCase() === cleanColor.toLowerCase());
+                if (!paletteColor) {
+                    openQuickView(p.id);
+                    showToast('Choisissez une couleur pour ce modèle.');
+                    return;
+                }
+                cleanColor = paletteColor.name;
+            }
+            const existing = cart.find(i => String(i.id) === String(productId) && i.size === size
+                && (i.desiredColor || '').toLowerCase() === cleanColor.toLowerCase());
+            if (existing) existing.qty += qty;
+            else cart.push({ id: p.id, name: p.name, priceKMF: p.priceKMF, svg: p.svg, imageUrl: p.imageUrl || '', fallbackImageUrl: p.fallbackImageUrl || '', size, qty, color: cleanColor, desiredColor: cleanColor });
+            updateCartUI();
+            showToast(cleanColor ? `${p.name} — couleur souhaitée : ${cleanColor} — ajouté !` : `${p.name} (${size}) ajouté !`);
+        }
+
+        function updateCartQty(idx, delta) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function getSubtotal() {
+            return cart.reduce((sum, i) => sum + i.priceKMF * i.qty, 0);
+        }
+
+        function getShippingFee(subtotal) {
+            if (subtotal === 0 || receptionMode === 'retrait' || subtotal >= FREE_SHIPPING_KMF) return 0;
+            return DELIVERY_FEE_KMF;
+        }
+
+        function updateFloatingCartVisibility(totalQty) {
+            const floatingBtn = document.getElementById('floating-cart-btn');
+            if (!floatingBtn) return;
+            const qty = typeof totalQty === 'number'
+                ? totalQty
+                : cart.reduce((sum, i) => sum + i.qty, 0);
+            const isMobile = window.matchMedia('(max-width: 640px)').matches;
+            const shouldShow = isMobile && (window.scrollY > 180 || qty > 0);
+            floatingBtn.classList.toggle('is-visible', shouldShow);
+            floatingBtn.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+            floatingBtn.tabIndex = shouldShow ? 0 : -1;
+        }
+
+        window.addEventListener('scroll', () => updateFloatingCartVisibility(), { passive: true });
+        window.addEventListener('resize', () => updateFloatingCartVisibility());
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = getSubtotal();
+            const shipping = getShippingFee(subtotal);
+            const total = subtotal + shipping;
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            const floatingBadge = document.getElementById('floating-cart-badge');
+            const floatingBtn = document.getElementById('floating-cart-btn');
+            if (floatingBadge) floatingBadge.textContent = totalQty;
+            if (floatingBtn) {
+                floatingBtn.setAttribute('aria-label', `Ouvrir le panier, ${totalQty} article${totalQty > 1 ? 's' : ''}`);
+            }
+            updateFloatingCartVisibility(totalQty);
+            document.getElementById('drawer-count').textContent = `(${totalQty})`;
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Gratuit' : formatPrice(shipping);
+            document.getElementById('cart-total').textContent = formatPrice(total);
+            document.getElementById('co-total-display').textContent = formatPrice(total);
+            document.getElementById('btn-open-checkout').disabled = cart.length === 0;
+
+            const activePaymentInput = document.querySelector('input[name="paymentMethod"]:checked');
+            const checkoutModal = document.getElementById('checkout-modal');
+            if (activePaymentInput && checkoutModal && !checkoutModal.classList.contains('hidden')) {
+                const amountEl = document.getElementById('payment-exact-amount');
+                if (amountEl) amountEl.textContent = formatPrice(total);
+            }
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4 bg-white border-[1.5px] border-ink rounded-md shadow-[2px_2px_0_#161616]">
+                        <p class="text-base font-extrabold text-ink">Votre panier est vide</p>
+                        <p class="text-xs text-ink/70 mt-1">Ajoutez un boubou, un pantalon traditionnel ou un accessoire pour commencer.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3 p-3 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616]">
+                    <div class="w-16 h-20 rounded-md bg-cream border border-ink/20 shrink-0 flex items-center justify-center p-1">
+                        ${getProductVisualHTML(item, 'w-full h-full object-contain')}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-bold text-sm text-ink truncate">${item.name}</h4>
+                            <button type="button" onclick="removeFromCart(${idx})" class="text-ink/50 hover:text-rose-600 font-bold text-xs" aria-label="Supprimer">✕</button>
+                        </div>
+                        <p class="text-[11px] font-bold text-emeraldbrand mt-0.5">
+                            Taille : ${item.size}${item.desiredColor ? ` • Couleur souhaitée : ${escapeHtml(item.desiredColor)}` : item.color ? ` • Couleur : ${escapeHtml(item.color)}` : ''}
+                        </p>
+                        ${item.note ? `<p class="text-[10px] text-ink/70 mt-0.5 italic truncate">Note : ${item.note}</p>` : ''}
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center bg-cream border border-ink rounded-md">
+                                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold">-</button>
+                                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold">+</button>
+                            </div>
+                            <span class="font-logo text-sm font-bold text-ink">${formatPrice(item.priceKMF * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function setReceptionMode(mode) {
+            receptionMode = mode;
+            const zoneBox = document.getElementById('delivery-zone-box');
+            if (mode === 'livraison') zoneBox.classList.remove('hidden');
+            else zoneBox.classList.add('hidden');
+            updateCartUI();
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            renderPaymentDetails('Holo');
+            updateCartUI();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderPaymentDetails(method) {
+            const box = document.getElementById('payment-details-box');
+            const total = getSubtotal() + getShippingFee(getSubtotal());
+            const totalText = formatPrice(total);
+
+            if (method === 'Holo') {
+                box.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-bold text-blue-700">Paiement mobile Holo-BDC</p>
+                            <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 border border-blue-300 text-[10px] font-bold">Montant exact : <strong id="payment-exact-amount">${totalText}</strong></span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-md bg-blue-50 border-[1.5px] border-blue-300">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Numéro Holo officiel</p>
+                                <p class="font-logo text-lg font-bold text-ink tracking-wide">${HOLO_NUMBER}</p>
+                            </div>
+                            <button type="button" onclick="copyTextWithFeedback(this, '${HOLO_NUMBER}', 'Numéro Holo copié !')" class="uhuzo-btn px-3 py-1.5 rounded-md bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700 transition">
+                                Copier le numéro
+                            </button>
+                        </div>
+                        <p class="text-ink/80 leading-relaxed">
+                            Ouvrez votre application <strong>Holo-BDC</strong>, transférez <strong>${totalText}</strong> vers le numéro <strong>${HOLO_NUMBER}</strong> en indiquant votre référence <strong>#UHZ-XXXX</strong> (affichée à la confirmation) dans le motif du transfert, puis renseignez votre numéro ou référence ci-dessous.
+                        </p>
+                        <p class="text-ink/80 leading-relaxed">Depuis la France, vous pouvez aussi payer via <strong>MoneyGram</strong> vers le portefeuille <strong>Holo BDC</strong>, numéro <strong>2693231355</strong>.</p>
+                        <input type="text" id="pay-ref" required placeholder="Votre numéro Holo / Référence de transfert *" class="w-full px-3 py-2 rounded-md border-[1.5px] border-ink outline-none focus:bg-blue-50/40">
+                    </div>`;
+            } else {
+                box.innerHTML = `
+                    <div class="space-y-1.5">
+                        <p class="font-bold text-sandgold-dark">Espèces à la réception</p>
+                        <p class="text-ink/80 leading-relaxed">
+                            Aucun paiement en ligne requis. Réglez <strong>${totalText}</strong> en main propre (KMF) lors du retrait à <strong>Atelier Uhuzo (Magoudjou, à côté de Comores Optic, 8724+F3M, Moroni)</strong> ou à la livraison en Grande Comore.
+                        </p>
+                    </div>`;
+            }
+        }
+
+        function copyTextWithFeedback(btn, text, successMsg) {
+            copyText(text, successMsg);
+            if (!btn) return;
+            const original = btn.innerHTML;
+            btn.innerHTML = '✓ Copié !';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }, 1800);
+        }
+
+        function copyText(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Copié dans le presse-papiers !');
+            } catch (err) {
+                showToast('Impossible de copier automatiquement.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('co-name').value.trim();
+            const phone = document.getElementById('co-phone').value.trim();
+            const email = document.getElementById('co-email').value.trim();
+            const note = document.getElementById('co-note').value.trim();
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const refEl = document.getElementById('pay-ref');
+            const refVal = refEl ? refEl.value.trim() : 'À la réception';
+
+            const destination = receptionMode === 'retrait'
+                ? 'Retrait gratuit — Magoudjou, à côté de Comores Optic (8724+F3M), Moroni'
+                : 'Livraison : ' + document.getElementById('co-zone').value + ' (Grande Comore)';
+
+            const subtotal = getSubtotal();
+            const shipping = getShippingFee(subtotal);
+            const total = subtotal + shipping;
+            const orderNum = '#UHZ-' + Math.floor(1000 + Math.random() * 9000);
+            const itemsText = cart.map(i => `${i.qty}× ${i.name} [${i.size}${i.desiredColor ? ' - Couleur souhaitée : ' + i.desiredColor : i.color ? ' - ' + i.color : ''}${i.note ? ' | ' + i.note : ''}]`).join(', ');
+            const hasPreorder = cart.some(i => i.isPreorder);
+            const orderType = hasPreorder ? 'Pré-commande' : 'Stock';
+            const preorderDateNote = cart.map(i => i.note || '').find(n => n.includes('Date souhaitée :')) || '';
+
+            // Envoi automatique vers Google Sheets (Apps Script) si COMMANDES_SCRIPT_URL est renseigné
+            if (COMMANDES_SCRIPT_URL && COMMANDES_SCRIPT_URL.trim()) {
+                try {
+                    fetch(COMMANDES_SCRIPT_URL.trim(), {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            reference: orderNum,
+                            client: name,
+                            email: email,
+                            telephone: phone,
+                            articles: itemsText,
+                            items: cart.map(i => ({ id: i.id, qty: i.qty, size: i.size, color: i.color || '', desiredColor: i.desiredColor || '', isPreorder: !!i.isPreorder, audience: i.audience || '' })),
+                            type: orderType,
+                            dateSouhaitee: preorderDateNote.replace('Date souhaitée :', '').trim(),
+                            reception: receptionMode === 'retrait' ? 'Retrait Atelier' : 'Livraison',
+                            sousTotal: subtotal,
+                            paiement: method,
+                            notes: [note, method === 'Holo' ? 'Réf Holo: ' + refVal : ''].filter(Boolean).join(' | ')
+                        })
+                    }).catch(err => console.warn('Erreur envoi commande Google Sheets:', err));
+                } catch (err) {
+                    console.warn('Erreur envoi commande Google Sheets:', err);
+                }
+            }
+
+            document.getElementById('order-ref-number').textContent = orderNum;
+            const paymentRecapLine = method === 'Holo'
+                ? `<div class="space-y-2 p-2.5 rounded-md bg-blue-50 border border-blue-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span><strong>Paiement Holo :</strong> vers <strong>${HOLO_NUMBER}</strong> (${refVal})</span>
+                            <button type="button" onclick="copyTextWithFeedback(this, '${HOLO_NUMBER}', 'Numéro Holo copié !')" class="px-2.5 py-1 rounded-md bg-blue-600 text-white text-[10px] font-bold border border-ink">Copier</button>
+                        </div>
+                        <p class="text-[11px] text-blue-900">Pensez à indiquer le code <strong>${orderNum}</strong> dans le motif de votre transfert Holo.</p>
+                   </div>`
+                : `<p><strong>Paiement :</strong> ${method} (${refVal})</p>`;
+
+            document.getElementById('order-summary-recap').innerHTML = `
+                <p><strong>Client :</strong> ${name} (${phone})</p>
+                <p><strong>E-mail :</strong> ${email}</p>
+                <p><strong>Réception :</strong> ${destination}</p>
+                ${note ? `<p><strong>Note :</strong> ${note}</p>` : ''}
+                ${paymentRecapLine}
+                <p><strong>Articles :</strong> ${escapeHtml(itemsText)}</p>
+                <p class="pt-2 border-t border-ink/15 text-sm font-bold text-emeraldbrand">Total : ${formatPrice(total)} (${currentCurrency})</p>
+                <p class="text-[11px] text-ink/65">Échange de taille ou retouche possible sous 2 jours (48h) après retrait ou réception.</p>
+            `;
+
+            const waMessage = [
+                `Bonjour Atelier Uhuzo,`,
+                `Je viens de passer une commande :`,
+                `• Référence / Code de retrait : ${orderNum}`,
+                `• Client : ${name}`,
+                `• Téléphone : ${phone}`,
+                `• E-mail : ${email}`,
+                `• Réception : ${destination}`,
+                `• Paiement : ${method}${method === 'Holo' ? ' (motif : ' + orderNum + ' | réf : ' + refVal + ')' : ''}`,
+                `• Articles : ${itemsText}`,
+                `• Total : ${total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} KMF`,
+                note ? `• Note : ${note}` : '',
+                `ℹ️ Ce message peut être transféré à un proche à Moroni pour le retrait ou le paiement.`
+            ].filter(Boolean).join('\n');
+
+            const waLink = document.getElementById('whatsapp-confirm-link');
+            if (waLink) {
+                waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            }
+
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-success-view').classList.remove('hidden');
+            showToast(`Commande ${orderNum} validée !`);
+        }
+
+        function resetAfterOrder() {
+            cart = [];
+            receptionMode = 'retrait';
+            document.getElementById('checkout-form').reset();
+            document.getElementById('delivery-zone-box').classList.add('hidden');
+            updateCartUI();
+            closeCheckout();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const hidden = menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden', !hidden);
+            closeIcon.classList.toggle('hidden', hidden);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = 'toast-enter pointer-events-auto bg-ink text-logo text-xs font-bold px-4 py-3 rounded-md border-[1.5px] border-sandgold shadow-[3px_3px_0_#161616]';
+            t.textContent = msg;
+            container.appendChild(t);
+            setTimeout(() => {
+                t.style.opacity = '0';
+                t.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => t.remove(), 260);
+            }, 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            loadCatalogFromSheet();
+            renderPoSizes();
+            renderPoColors();
+            updatePreorderUI();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
