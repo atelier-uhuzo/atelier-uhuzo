@@ -205,7 +205,7 @@
     <!-- ==================== BARRE D'ANNONCE ==================== -->
     <div class="bg-ink text-logo text-[11px] sm:text-xs py-2 px-4 text-center font-semibold border-b border-ink">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span>📍 <strong>Magoudjou, à côté de Comores Optic (8724+F3M), Moroni</strong></span>
+            <span>📍 <strong>Magoudjou, Rue Travaux publics (8724+F3M), Moroni</strong></span>
             <span class="hidden sm:inline opacity-40">|</span>
             <span>Retrait gratuit &amp; livraison dès 30 000 KMF offerte (1 000 KMF sinon)</span>
             <span class="hidden md:inline opacity-40">|</span>
@@ -563,10 +563,10 @@
                         <div class="bg-white text-ink border-[1.5px] border-ink rounded-md p-4 shadow-[3px_3px_0_#161616] flex flex-col justify-between gap-3">
                             <div>
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand mb-1">📍 Adresse boutique</p>
-                                <p class="font-bold text-sm">À côté de Comores Optic</p>
+                                <p class="font-bold text-sm">Rue Travaux publics</p>
                                 <p class="text-xs text-ink/75 mt-0.5">8724+F3M, Magoudjou, Moroni, Comores</p>
                             </div>
-                            <button type="button" onclick="copyText('Magoudjou, à côté de Comores Optic (8724+F3M), Moroni, Comores', 'Adresse copiée !')" class="uhuzo-btn w-full py-2 px-3 rounded-md bg-sandgold-light text-ink text-xs font-bold">
+                            <button type="button" onclick="copyText('Magoudjou, Rue Travaux publics (8724+F3M), Moroni, Comores', 'Adresse copiée !')" class="uhuzo-btn w-full py-2 px-3 rounded-md bg-sandgold-light text-ink text-xs font-bold">
                                 📋 Copier l'adresse
                             </button>
                         </div>
@@ -625,7 +625,7 @@
                             <circle cx="332" cy="175" r="7" fill="#161616"/>
                             <rect x="234" y="96" width="196" height="46" rx="6" fill="#FFF8D1" stroke="#161616" stroke-width="2"/>
                             <text x="332" y="116" text-anchor="middle" fill="#161616" font-size="13" font-family="'Fredoka', sans-serif" font-weight="700">ATELIER UHUZO</text>
-                            <text x="332" y="133" text-anchor="middle" fill="#177245" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">À côté de Comores Optic • 8724+F3M</text>
+                            <text x="332" y="133" text-anchor="middle" fill="#177245" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">Rue Travaux publics • 8724+F3M</text>
                         </svg>
                     </div>
                 </div>
@@ -662,7 +662,7 @@
                 <div>
                     <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Adresse &amp; Contact</h4>
                     <ul class="space-y-2 text-xs text-cream/80">
-                        <li>📍 <strong>Magoudjou, à côté de Comores Optic</strong><br>8724+F3M, Moroni, Comores</li>
+                        <li>📍 <strong>Magoudjou, Rue Travaux publics</strong><br>8724+F3M, Moroni, Comores</li>
                         <li>🕒 Du samedi au jeudi : <strong>9h - 18h</strong> (fermé le vendredi)</li>
                         <li>💳 Holo : <strong class="text-logo">00269 3231355</strong></li>
                         <li>💬 WhatsApp : <a href="https://wa.me/33758991808" target="_blank" rel="noopener noreferrer" class="text-logo font-bold hover:underline">07 58 99 18 08</a></li>
@@ -856,7 +856,7 @@
                                 <input type="radio" name="receptionMode" value="retrait" class="peer sr-only" checked onchange="setReceptionMode('retrait')">
                                 <div class="p-3.5 rounded-md border-[1.5px] border-ink bg-white peer-checked:bg-sandgold-light peer-checked:shadow-[3px_3px_0_#161616] transition">
                                     <p class="font-bold text-xs text-ink">🛍️ Retrait gratuit à l'atelier</p>
-                                    <p class="text-[11px] text-emeraldbrand font-bold mt-0.5">0 KMF • Magoudjou, à côté de Comores Optic</p>
+                                    <p class="text-[11px] text-emeraldbrand font-bold mt-0.5">0 KMF • Magoudjou, Rue Travaux publics</p>
                                 </div>
                             </label>
                             <label class="cursor-pointer">
@@ -2659,7 +2659,7 @@
                     <div class="space-y-1.5">
                         <p class="font-bold text-sandgold-dark">Espèces à la réception</p>
                         <p class="text-ink/80 leading-relaxed">
-                            Aucun paiement en ligne requis. Réglez <strong>${totalText}</strong> en main propre (KMF) lors du retrait à <strong>Atelier Uhuzo (Magoudjou, à côté de Comores Optic, 8724+F3M, Moroni)</strong> ou à la livraison en Grande Comore.
+                            Aucun paiement en ligne requis. Réglez <strong>${totalText}</strong> en main propre (KMF) lors du retrait à <strong>Atelier Uhuzo (Magoudjou, Rue Travaux publics, 8724+F3M, Moroni)</strong> ou à la livraison en Grande Comore.
                         </p>
                     </div>`;
             }
@@ -2705,7 +2705,7 @@
             const refVal = refEl ? refEl.value.trim() : 'À la réception';
 
             const destination = receptionMode === 'retrait'
-                ? 'Retrait gratuit — Magoudjou, à côté de Comores Optic (8724+F3M), Moroni'
+                ? 'Retrait gratuit — Magoudjou, Rue Travaux publics (8724+F3M), Moroni'
                 : 'Livraison : ' + document.getElementById('co-zone').value + ' (Grande Comore)';
 
             const subtotal = getSubtotal();
