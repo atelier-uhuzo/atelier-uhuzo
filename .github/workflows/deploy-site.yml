@@ -1,0 +1,39 @@
+name: Deploy site
+
+on:
+  push:
+    paths:
+      - 'atelier-uhuzo-site.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire le zip et copier le contenu vers la racine
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP="$(mktemp -d)"
+          unzip -q atelier-uhuzo-site.zip -d "$TMP"
+          INDEX="$(find "$TMP" -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)"
+          test -n "$INDEX"
+          SRC="$(dirname "$INDEX")"
+          echo "Dossier source localise : $SRC"
+          ls -la "$SRC"
+          cp -a "$SRC"/. ./
+          rm -f atelier-uhuzo-site.zip favicon.svg icon-192.png icon-512.png
+          rm -rf site-a-deployer
+          if [ "$SRC" != "$TMP" ]; then rm -rf -- "./$(basename "$SRC")"; fi
+          rm -f .github/workflows/deploy-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "Aucun changement a committer"; exit 0; fi
+          git commit -m "Redeployer le site Atelier Uhuzo (sans ombre bouton Style)"
+          git push
