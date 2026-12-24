@@ -2394,9 +2394,9 @@
         }
 
         // ==================== MODALES VUE RAPIDE & GUIDE DES TAILLES ====================
-        function openQuickView(id) {
+        function showQuickView(id) {
             const p = products.find(x => String(x.id) === String(id));
-            if (!p) return;
+            if (!p) return false;
             qvProductId = p.id;
             qvSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
             qvQty = 1;
@@ -2417,6 +2417,7 @@
             const modal = document.getElementById('quickview-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            return true;
         }
 
         function renderQvSizes(sizes) {
@@ -2453,19 +2454,19 @@
             closeQuickView();
         }
 
-        function closeQuickView() {
+        function hideQuickView() {
             const modal = document.getElementById('quickview-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        function openSizeGuide() {
+        function showSizeGuide() {
             const modal = document.getElementById('sizeguide-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function closeSizeGuide() {
+        function hideSizeGuide() {
             const modal = document.getElementById('sizeguide-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -2599,7 +2600,7 @@
             `).join('');
         }
 
-        function toggleCart(open) {
+        function setCartVisible(open) {
             const drawer = document.getElementById('cart-drawer');
             const backdrop = document.getElementById('cart-backdrop');
             if (open) {
@@ -2621,9 +2622,9 @@
             updateCartUI();
         }
 
-        function openCheckout() {
-            if (cart.length === 0) return;
-            toggleCart(false);
+        function showCheckout() {
+            if (cart.length === 0) return false;
+            setCartVisible(false);
             document.getElementById('checkout-form-view').classList.remove('hidden');
             document.getElementById('checkout-success-view').classList.add('hidden');
             renderPaymentDetails('Holo');
@@ -2631,9 +2632,10 @@
             const modal = document.getElementById('checkout-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            return true;
         }
 
-        function closeCheckout() {
+        function hideCheckout() {
             const modal = document.getElementById('checkout-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -2800,6 +2802,7 @@
 
             document.getElementById('checkout-form-view').classList.add('hidden');
             document.getElementById('checkout-success-view').classList.remove('hidden');
+            navNavigate({ view: 'confirmation' }, { replace: true, smooth: false });
             showToast(`Commande ${orderNum} validée !`);
         }
 
@@ -2809,7 +2812,7 @@
             document.getElementById('checkout-form').reset();
             document.getElementById('delivery-zone-box').classList.add('hidden');
             updateCartUI();
-            closeCheckout();
+            navNavigate({ view: 'section', section: 'boutique' }, { replace: true });
         }
 
         function toggleMobileMenu() {
@@ -2834,6 +2837,255 @@
             }, 2800);
         }
 
+
+        // =====================================================================
+        // NAVIGATION HISTORIQUE (bouton Retour / Suivant du navigateur)
+        // Chaque écran du site a son entrée d'historique et son hash :
+        //   #accueil #boutique #precommande #atelier #contact (sections)
+        //   #produit-<id> (fiche)  #panier  #commande  #guide-tailles
+        // Retour revient donc à l'écran précédent DANS le site (ferme la
+        // modale ouverte) au lieu de sortir du site. Au premier écran,
+        // Retour sort normalement. Fermer via ✕ / fond / Échap équivaut
+        // à Retour, pour ne pas laisser d'entrées fantômes.
+        // NAV-START
+        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact'];
+        let navCurrent = null;   // {view, section, productId, depth, scrollY}
+        let navApplying = false; // vrai pendant l'application d'un état (anti-boucle)
+        let navScrollSavedAt = 0;
+
+        function navKey(state) {
+            if (!state) return '';
+            if (state.view === 'section') return 'section:' + state.section;
+            if (state.view === 'produit') return 'produit:' + state.productId;
+            if (state.view === 'guide') return 'guide:' + (state.productId || '');
+            return state.view;
+        }
+
+        function navHash(state) {
+            if (state.view === 'section') return '#' + state.section;
+            if (state.view === 'produit') return '#produit-' + state.productId;
+            if (state.view === 'guide') return '#guide-tailles';
+            if (state.view === 'confirmation') return '#commande-confirmee';
+            return '#' + state.view; // panier, commande
+        }
+
+        function navParseHash(hash) {
+            const h = String(hash || '').replace(/^#/, '');
+            if (NAV_SECTIONS.includes(h)) return { view: 'section', section: h };
+            const m = h.match(/^produit-(.+)$/);
+            if (m) return { view: 'produit', productId: m[1] };
+            if (h === 'panier') return { view: 'panier' };
+            if (h === 'commande') return { view: 'commande' };
+            if (h === 'commande-confirmee') return { view: 'confirmation' };
+            if (h === 'guide-tailles') return { view: 'guide', productId: null };
+            return { view: 'section', section: 'accueil' };
+        }
+
+        function navInstant(fn) {
+            const root = document.documentElement;
+            const prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            fn();
+            root.style.scrollBehavior = prev;
+        }
+
+        // Mémorise la position de défilement dans l'entrée courante (section)
+        // pour la restaurer au Retour, au lieu de repartir en haut de section.
+        function navSaveScroll() {
+            if (!navCurrent || navCurrent.view !== 'section' || navApplying) return;
+            navCurrent.scrollY = window.scrollY || 0;
+            try { history.replaceState({ uhuzo: true, ...navCurrent }, '', navHash(navCurrent)); } catch (e) { /* file:// */ }
+        }
+
+        function navLockBody(lock) {
+            document.body.style.overflow = lock ? 'hidden' : '';
+        }
+
+        // Affiche l'écran décrit par l'état, sans toucher à l'historique.
+        function navApply(state, opts = {}) {
+            navApplying = true;
+            navCurrent = { ...state };
+            try {
+                if (state.view === 'section') {
+                    hideQuickView(); hideSizeGuide(); hideCheckout(); setCartVisible(false);
+                    navLockBody(false);
+                    const el = document.getElementById(state.section);
+                    if (opts.restoreScroll && typeof state.scrollY === 'number') {
+                        navInstant(() => window.scrollTo(0, state.scrollY));
+                    } else if (el) {
+                        if (opts.smooth === false) navInstant(() => el.scrollIntoView());
+                        else el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                } else if (state.view === 'produit') {
+                    hideSizeGuide(); hideCheckout(); setCartVisible(false);
+                    if (!showQuickView(state.productId)) {
+                        // Produit introuvable (lien périmé) : repli boutique
+                        navCurrent = { view: 'section', section: 'boutique', depth: state.depth || 0 };
+                        try { history.replaceState({ uhuzo: true, ...navCurrent }, '', '#boutique'); } catch (e) {}
+                        hideQuickView(); navLockBody(false);
+                        const el = document.getElementById('boutique');
+                        if (el) navInstant(() => el.scrollIntoView());
+                    } else {
+                        navLockBody(true);
+                    }
+                } else if (state.view === 'guide') {
+                    hideCheckout(); setCartVisible(false);
+                    if (state.productId) showQuickView(state.productId); else hideQuickView();
+                    showSizeGuide();
+                    navLockBody(true);
+                } else if (state.view === 'panier') {
+                    hideQuickView(); hideSizeGuide(); hideCheckout();
+                    setCartVisible(true);
+                    navLockBody(true);
+                } else if (state.view === 'commande') {
+                    hideQuickView(); hideSizeGuide();
+                    if (!showCheckout()) {
+                        // Panier vidé entre-temps : repli panier, sans boucle
+                        navCurrent = { view: 'panier', depth: state.depth || 0 };
+                        try { history.replaceState({ uhuzo: true, ...navCurrent }, '', '#panier'); } catch (e) {}
+                        setCartVisible(true);
+                    }
+                    navLockBody(true);
+                } else if (state.view === 'confirmation') {
+                    hideQuickView(); hideSizeGuide(); setCartVisible(false);
+                    document.getElementById('checkout-form-view').classList.add('hidden');
+                    document.getElementById('checkout-success-view').classList.remove('hidden');
+                    const modal = document.getElementById('checkout-modal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    navLockBody(true);
+                }
+            } finally {
+                navApplying = false;
+                if (typeof updateFloatingCartVisibility === 'function') updateFloatingCartVisibility();
+            }
+        }
+
+        // Navigation demandée par l'utilisateur (clic) : pousse une entrée,
+        // sauf si on est déjà sur cet écran (pas de doublon).
+        function navNavigate(state, opts = {}) {
+            const next = { ...state };
+            if (navCurrent && navKey(navCurrent) === navKey(next) && !opts.replace) {
+                if (next.view === 'section') {
+                    const el = document.getElementById(next.section);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }
+                return;
+            }
+            navSaveScroll();
+            next.depth = opts.replace
+                ? (navCurrent ? navCurrent.depth || 0 : 0)
+                : ((navCurrent ? navCurrent.depth || 0 : 0) + 1);
+            try {
+                if (opts.replace) history.replaceState({ uhuzo: true, ...next }, '', navHash(next));
+                else history.pushState({ uhuzo: true, ...next }, '', navHash(next));
+            } catch (e) { /* file:// : on affiche quand même l'écran */ }
+            navApply(next, { smooth: opts.smooth });
+        }
+
+        // Fermeture manuelle (✕, fond, Échap, ajout au panier depuis la fiche) :
+        // si cet écran a été poussé par nous, Retour navigateur = fermeture,
+        // l'entrée est consommée et Suivant peut rouvrir l'écran.
+        // En entrée directe (lien partagé, depth 0), on replie sur la boutique
+        // sans sortir du site.
+        function navClose(view) {
+            if (navCurrent && navCurrent.view === view && (navCurrent.depth || 0) > 0) {
+                history.back();
+            } else {
+                navNavigate({ view: 'section', section: 'boutique' }, { replace: true, smooth: false });
+            }
+        }
+
+        // --- Fonctions publiques utilisées par les boutons du site ---
+        function openQuickView(id) {
+            const p = products.find(x => String(x.id) === String(id));
+            if (!p) return;
+            navNavigate({ view: 'produit', productId: p.id });
+        }
+        function closeQuickView() { navClose('produit'); }
+        function openSizeGuide() {
+            navNavigate({ view: 'guide', productId: (navCurrent && navCurrent.view === 'produit') ? navCurrent.productId : null });
+        }
+        function closeSizeGuide() { navClose('guide'); }
+        function toggleCart(open) {
+            if (open) navNavigate({ view: 'panier' });
+            else navClose('panier');
+        }
+        function openCheckout() {
+            if (cart.length === 0) return;
+            navNavigate({ view: 'commande' });
+        }
+        function closeCheckout() {
+            if (navCurrent && (navCurrent.view === 'commande' || navCurrent.view === 'confirmation') && (navCurrent.depth || 0) > 0) {
+                history.back();
+            } else {
+                navNavigate({ view: 'section', section: 'boutique' }, { replace: true, smooth: false });
+            }
+        }
+        function goToSection(section) {
+            if (NAV_SECTIONS.includes(section)) navNavigate({ view: 'section', section });
+        }
+
+        // Retour / Suivant du navigateur ou du téléphone
+        window.addEventListener('popstate', (e) => {
+            const state = (e.state && e.state.uhuzo) ? e.state : navParseHash(location.hash);
+            navApply({ ...state, depth: typeof state.depth === 'number' ? state.depth : 0 },
+                     { restoreScroll: true, smooth: false });
+        });
+
+        // Hash modifié à la main dans la barre d'adresse (pushState ne
+        // déclenche pas hashchange ; après Retour/Suivant, navCurrent est
+        // déjà à jour via popstate, donc on ignore).
+        window.addEventListener('hashchange', () => {
+            if (navApplying) return;
+            const parsed = navParseHash(location.hash);
+            if (navCurrent && navKey(parsed) === navKey(navCurrent)) return;
+            parsed.depth = navCurrent ? navCurrent.depth || 0 : 0;
+            try { history.replaceState({ uhuzo: true, ...parsed }, '', navHash(parsed)); } catch (e) {}
+            navApply(parsed, { smooth: false });
+        });
+
+        // Liens d'ancres des sections : navigation via l'historique
+        // (les onclick inline setFilter/toggleMobileMenu ont déjà tourné).
+        document.addEventListener('click', (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+            if (!a) return;
+            const section = String(a.getAttribute('href') || '').slice(1);
+            if (!NAV_SECTIONS.includes(section)) return;
+            e.preventDefault();
+            goToSection(section);
+        });
+
+        // Échap ferme l'écran du dessus, comme Retour
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || !navCurrent) return;
+            if (navCurrent.view === 'produit' || navCurrent.view === 'guide' || navCurrent.view === 'panier') navClose(navCurrent.view);
+            else if (navCurrent.view === 'commande' || navCurrent.view === 'confirmation') closeCheckout();
+        });
+
+        // Sauvegarde de la position de défilement (throttlée)
+        window.addEventListener('scroll', () => {
+            const now = Date.now();
+            if (now - navScrollSavedAt < 200) return;
+            navScrollSavedAt = now;
+            navSaveScroll();
+        }, { passive: true });
+
+        function initNavigation() {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            let initial = navParseHash(location.hash);
+            if ((initial.view === 'panier' || initial.view === 'commande' || initial.view === 'confirmation') && cart.length === 0) {
+                initial = { view: 'section', section: 'boutique' };
+            }
+            if (initial.view === 'produit' && !products.find(x => String(x.id) === String(initial.productId))) {
+                initial = { view: 'section', section: 'boutique' };
+            }
+            initial.depth = 0;
+            try { history.replaceState({ uhuzo: true, ...initial }, '', navHash(initial)); } catch (e) {}
+            navApply(initial, { smooth: false });
+        }
+        // NAV-END
+
         window.addEventListener('DOMContentLoaded', () => {
             renderProducts();
             loadCatalogFromSheet();
@@ -2841,6 +3093,7 @@
             renderPoColors();
             updatePreorderUI();
             updateCartUI();
+            initNavigation();
         });
     </script>
 </body>
