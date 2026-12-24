@@ -147,52 +147,61 @@
         .qv-swatch.qv-swatch-selected { background: #FFF8D1; border-width: 2.5px; box-shadow: 3px 3px 0 #161616; }
         .qv-swatch.qv-swatch-selected .qv-swatch-dot { outline: 2.5px solid #161616; outline-offset: 2px; }
 
-        /* Bouton panier flottant : mobile uniquement, accessible au pouce,
+        /* Bouton panier flottant : tous formats (mobile, tablette, PC),
            en bas à droite (hébergement GitHub Pages, aucun badge). */
-        #floating-cart-btn { display: none; }
-        @media (max-width: 640px) {
-            body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+        body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+        #floating-cart-btn {
+            position: fixed;
+            right: 1rem;
+            bottom: calc(1rem + env(safe-area-inset-bottom));
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 52px;
+            padding: 0.65rem 0.8rem 0.65rem 1rem;
+            border: 1.5px solid #161616;
+            border-radius: 9999px;
+            background: #D9A05B;
+            color: #161616;
+            box-shadow: 3px 3px 0 #161616;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(calc(100% + 1.5rem));
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        #floating-cart-btn.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        #floating-cart-btn:hover { background: #E3AF6E; }
+        #floating-cart-btn:active { transform: translate(1.5px, 1.5px); box-shadow: 1.5px 1.5px 0 #161616; }
+        #floating-cart-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            padding: 0 0.4rem;
+            border-radius: 9999px;
+            background: #161616;
+            color: #FFF8D1;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        /* Tablette / PC : bouton un peu plus grand, décalé du bord */
+        @media (min-width: 641px) {
             #floating-cart-btn {
-                position: fixed;
-                right: 1rem;
-                bottom: calc(1rem + env(safe-area-inset-bottom));
-                z-index: 40;
-                display: flex;
-                align-items: center;
-                gap: 0.55rem;
-                min-height: 52px;
-                padding: 0.65rem 0.8rem 0.65rem 1rem;
-                border: 1.5px solid #161616;
-                border-radius: 9999px;
-                background: #D9A05B;
-                color: #161616;
-                box-shadow: 3px 3px 0 #161616;
-                font-size: 14px;
-                font-weight: 800;
-                line-height: 1;
-                opacity: 0;
-                pointer-events: none;
-                transform: translateY(calc(100% + 1.5rem));
-                transition: opacity 0.22s ease, transform 0.22s ease;
-            }
-            #floating-cart-btn.is-visible {
-                opacity: 1;
-                pointer-events: auto;
-                transform: translateY(0);
-            }
-            #floating-cart-btn:active { transform: translate(1.5px, 1.5px); box-shadow: 1.5px 1.5px 0 #161616; }
-            #floating-cart-badge {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                min-width: 24px;
-                height: 24px;
-                padding: 0 0.4rem;
-                border-radius: 9999px;
-                background: #161616;
-                color: #FFF8D1;
-                font-size: 12px;
-                font-weight: 800;
+                right: 1.5rem;
+                bottom: 1.5rem;
+                min-height: 56px;
+                padding: 0.75rem 0.9rem 0.75rem 1.15rem;
+                font-size: 15px;
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -692,7 +701,7 @@
         </div>
     </footer>
 
-    <!-- Bouton panier flottant mobile : apparaît après défilement, ou dès qu'un article est ajouté -->
+    <!-- Bouton panier flottant (tous formats) : apparaît après défilement, ou dès qu'un article est ajouté -->
     <button type="button" id="floating-cart-btn" onclick="toggleCart(true)" aria-label="Ouvrir le panier, 0 article" aria-hidden="true" tabindex="-1">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         <span>Panier</span>
@@ -957,7 +966,7 @@
     </div>
 
     <!-- Conteneur Toasts -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
     <!-- ==================== SCRIPT PRINCIPAL ==================== -->
     <script>
@@ -2512,8 +2521,7 @@
             const qty = typeof totalQty === 'number'
                 ? totalQty
                 : cart.reduce((sum, i) => sum + i.qty, 0);
-            const isMobile = window.matchMedia('(max-width: 640px)').matches;
-            const shouldShow = isMobile && (window.scrollY > 180 || qty > 0);
+            const shouldShow = window.scrollY > 180 || qty > 0;
             floatingBtn.classList.toggle('is-visible', shouldShow);
             floatingBtn.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
             floatingBtn.tabIndex = shouldShow ? 0 : -1;
