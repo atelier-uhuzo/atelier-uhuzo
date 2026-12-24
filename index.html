@@ -692,12 +692,28 @@
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cream/65">
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-cream/65">
                 <p>&copy; 2026 Atelier Uhuzo — Moroni, Magoudjou, Grande Comore (Ngazidja). Tous droits réservés.</p>
+                <!-- Bouton d'installation PWA : affiché seulement si l'installation est possible
+                     (Android/Chrome via beforeinstallprompt, ou iPhone/iPad), masqué en mode standalone -->
+                <button type="button" id="install-app-btn" hidden class="uhuzo-btn shrink-0 px-3 py-1.5 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">📲 Installer l'appli</button>
                 <p>Boubous &amp; Pantalons Traditionnels Comoriens</p>
             </div>
         </div>
     </footer>
+
+    <!-- Encart d'aide installation iPhone/iPad (Safari ne propose pas de fenêtre d'installation) -->
+    <div id="install-ios-help" hidden class="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-labelledby="install-ios-help-title">
+        <div class="absolute inset-0 bg-ink/55" data-install-help-close></div>
+        <div class="absolute left-1/2 bottom-6 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm bg-cream text-ink border-[1.5px] border-ink rounded-md p-4 shadow-[4px_4px_0_#161616]">
+            <div class="flex items-start justify-between gap-3">
+                <h3 id="install-ios-help-title" class="font-extrabold text-sm">📲 Installer l'appli</h3>
+                <button type="button" data-install-help-close class="w-8 h-8 shrink-0 rounded-md bg-white border-[1.5px] border-ink flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer">✕</button>
+            </div>
+            <p class="text-sm mt-2">Appuyez sur Partager (en bas) → Sur l'écran d'accueil.</p>
+            <button type="button" data-install-help-close class="uhuzo-btn w-full mt-4 py-2.5 rounded-md bg-emeraldbrand text-logo text-xs font-bold">J'ai compris</button>
+        </div>
+    </div>
 
     <!-- Bouton panier flottant (tous formats) : apparaît après défilement, ou dès qu'un article est ajouté -->
     <button type="button" id="floating-cart-btn" onclick="toggleCart(true)" aria-label="Ouvrir le panier, 0 article" aria-hidden="true" tabindex="-1">
@@ -3101,6 +3117,84 @@
                 navigator.serviceWorker.register('sw.js').catch(() => {});
             });
         }
+
+        // PWA : bouton discret « 📲 Installer l'appli » dans le pied de page.
+        // - Android/Chrome : le clic déclenche directement la fenêtre d'installation
+        //   (événement beforeinstallprompt conservé).
+        // - iPhone/iPad (Safari) : le clic affiche un petit encart d'aide.
+        // - Application déjà installée (mode standalone) : bouton masqué.
+        // - Ni prompt disponible ni iOS (ex. PC sans installation possible) :
+        //   le bouton reste masqué, plutôt qu'un bouton qui ne ferait rien.
+        (function () {
+            var btn = document.getElementById('install-app-btn');
+            var help = document.getElementById('install-ios-help');
+            if (!btn) return;
+
+            var isStandalone = window.matchMedia('(display-mode: standalone)').matches
+                || window.navigator.standalone === true;
+            if (isStandalone) {
+                btn.hidden = true;
+                return;
+            }
+
+            var ua = navigator.userAgent || '';
+            var isIOS = /iPhone|iPad|iPod/i.test(ua)
+                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+            var deferredPrompt = null;
+
+            function showButton() {
+                if (!isStandalone) btn.hidden = false;
+            }
+
+            // iPhone/iPad : pas de beforeinstallprompt, on montre le bouton
+            // tout de suite, le clic affichera l'encart d'aide.
+            if (isIOS) showButton();
+
+            window.addEventListener('beforeinstallprompt', function (event) {
+                event.preventDefault();
+                deferredPrompt = event;
+                showButton();
+            });
+
+            window.addEventListener('appinstalled', function () {
+                deferredPrompt = null;
+                btn.hidden = true;
+                if (help) help.hidden = true;
+            });
+
+            function closeHelp() {
+                if (help) help.hidden = true;
+            }
+
+            if (help) {
+                help.querySelectorAll('[data-install-help-close]').forEach(function (el) {
+                    el.addEventListener('click', closeHelp);
+                });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && !help.hidden) closeHelp();
+                });
+            }
+
+            btn.addEventListener('click', function () {
+                if (deferredPrompt) {
+                    var promptEvent = deferredPrompt;
+                    deferredPrompt = null;
+                    promptEvent.prompt();
+                    // L'événement ne peut servir qu'une fois : on masque le bouton
+                    // après le choix. Si l'installation est acceptée, appinstalled
+                    // le garde masqué ; si elle est refusée, Chrome pourra reproposer
+                    // beforeinstallprompt plus tard et le bouton réapparaîtra.
+                    Promise.resolve(promptEvent.userChoice)
+                        .catch(function () {})
+                        .then(function () { btn.hidden = true; });
+                } else if (isIOS && help) {
+                    help.hidden = false;
+                    var closeBtn = help.querySelector('[data-install-help-close]');
+                    if (closeBtn) closeBtn.focus();
+                }
+            });
+        })();
     </script>
 </body>
 </html>
