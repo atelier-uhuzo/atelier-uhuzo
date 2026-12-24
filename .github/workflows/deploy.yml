@@ -1,0 +1,28 @@
+name: Deploy site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and copy
+        run: |
+          set -e
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -o atelier-uhuzo-site.zip -d /tmp/extract
+          SRC=$(dirname "$(find /tmp/extract -name index.html | head -n 1)")
+          echo "Source: $SRC"
+          test -n "$SRC"
+          cp -a "$SRC"/. ./
+          rm -f atelier-uhuzo-site.zip favicon.svg icon-192.png icon-512.png
+          rm -rf site-a-deployer .github/workflows/deploy.yml
+          ls -la
+      - name: Commit and push
+        run: |
+          git config user.name "atelier-uhuzo"
+          git config user.email "atelier-uhuzo@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploiement site icones v2 cache v3" || echo "Rien a valider"
+          git push
