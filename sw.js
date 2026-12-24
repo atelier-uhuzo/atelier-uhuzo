@@ -2,12 +2,13 @@
 // Stratégie : réseau d'abord pour la page (jamais de vieille version servie),
 // cache en secours hors-ligne. Le catalogue CSV (Google Sheets) et les
 // commandes (Apps Script) ne sont JAMAIS mis en cache : toujours le réseau.
-const CACHE = 'atelier-uhuzo-v1';
+const CACHE = 'atelier-uhuzo-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './favicon.svg',
+  './favicon.png',
+  './logo-atelier-uhuzo-transparent.png',
   './icon-192.png',
   './icon-512.png'
 ];
