@@ -11,6 +11,14 @@
     <meta property="og:description" content="Boubous et pantalons traditionnels, abayas, qamis, hidjabs et accessoires à Moroni (Magoudjou). Commande en ligne et paiement Holo.">
     <meta property="og:image" content="https://atelier-uhuzo.github.io/atelier-uhuzo/images/yikoyi-grandes.webp">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- PWA : application installable (Android + iPhone) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#177245">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Atelier Uhuzo">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Fredoka (logo) + Plus Jakarta Sans (interface) -->
@@ -3095,6 +3103,14 @@
             updateCartUI();
             initNavigation();
         });
+    </script>
+    <script>
+        // PWA : enregistrement du service worker (installation Android/iPhone)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
     </script>
 </body>
 </html>
