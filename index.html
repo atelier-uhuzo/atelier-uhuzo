@@ -1181,7 +1181,7 @@
             {
                 id: 7,
                 name: "Pantalon simple de boubou",
-                category: "Pantalons traditionnels",
+                category: "Boubous",
                 audience: "adulte",
                 priceKMF: 3000,
                 badge: "Nouveau",
@@ -1293,7 +1293,7 @@
             {
                 id: 14,
                 name: "Pantalon simple de boubou — blanc",
-                category: "Pantalons traditionnels",
+                category: "Boubous",
                 audience: "adulte",
                 priceKMF: 3000,
                 badge: "En stock",
@@ -1309,7 +1309,7 @@
             {
                 id: 15,
                 name: "Pantalon simple de boubou — lilas",
-                category: "Pantalons traditionnels",
+                category: "Boubous",
                 audience: "adulte",
                 priceKMF: 3000,
                 badge: "En stock",
@@ -1325,7 +1325,7 @@
             {
                 id: 16,
                 name: "Pantalon simple de boubou — orange",
-                category: "Pantalons traditionnels",
+                category: "Boubous",
                 audience: "adulte",
                 priceKMF: 3000,
                 badge: "En stock",
@@ -1825,10 +1825,16 @@
             return rows;
         }
 
-        function mapCsvCategory(rawType) {
+        function mapCsvCategory(rawType, rawName) {
             const t = (rawType || '').toLowerCase();
-            if (t.includes('pantalon')) return 'Pantalons traditionnels';
+            const n = (rawName || '').toLowerCase();
+            // « Pantalons traditionnels » : uniquement les pantalons Yikoyi/Ikoyi.
+            // Les pantalons simples (de boubou) et tout autre pantalon vont en Boubous.
+            if (n.includes('pantalon') && (n.includes('yikoyi') || n.includes('ikoyi'))) return 'Pantalons traditionnels';
+            if (n.includes('pantalon')) return 'Boubous';
             if (t.includes('boubou') || t.includes('ensemble')) return 'Boubous';
+            if (t.includes('pantalon') && (t.includes('yikoyi') || t.includes('ikoyi') || t.includes('traditionnel'))) return 'Pantalons traditionnels';
+            if (t.includes('pantalon')) return 'Boubous';
             return 'Accessoires';
         }
 
@@ -1876,7 +1882,7 @@
                     if (inStockRaw === 'non' || inStockRaw === 'no' || inStockRaw === 'false') continue;
 
                     const audience = mapCsvAudience(r[2]);
-                    const category = mapCsvCategory(r[3]);
+                    const category = mapCsvCategory(r[3], name);
                     const rawPrice = (r[4] || '0').replace(/[^\d]/g, '');
                     const priceKMF = parseInt(rawPrice, 10) || 10000;
                     const sizes = (r[6] || '')
