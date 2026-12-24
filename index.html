@@ -2560,7 +2560,7 @@
         }
 
         // ==================== PANIER & CHECKOUT ====================
-        function addToCart(productId, size, qty = 1, desiredColor = '') {
+        function addToCart(productId, size, qty = 1, desiredColor = '', showConfirmation = true) {
             const p = products.find(x => String(x.id) === String(productId));
             if (!p) return;
             let cleanColor = String(desiredColor || '').trim().replace(/\s+/g, ' ');
@@ -2580,7 +2580,9 @@
             if (existing) existing.qty += qty;
             else cart.push({ id: p.id, name: p.name, priceKMF: p.priceKMF, svg: p.svg, imageUrl: p.imageUrl || '', fallbackImageUrl: p.fallbackImageUrl || '', size, qty, color: cleanColor, desiredColor: cleanColor });
             updateCartUI();
-            showToast(cleanColor ? `${p.name} — couleur souhaitée : ${cleanColor} — ajouté !` : `${p.name} (${size}) ajouté !`);
+            if (showConfirmation) {
+                showToast(cleanColor ? `${p.name} — couleur souhaitée : ${cleanColor} — ajouté !` : `${p.name} (${size}) ajouté !`);
+            }
         }
 
         function updateCartQty(idx, delta) {
@@ -3102,8 +3104,11 @@
             const note = exactCount === 0
                 ? `<p class="text-xs text-ink/75 bg-sandgold-light border-[1.5px] border-ink rounded-md p-3 mb-3">Aucun article ne correspond exactement à ce budget pour ce choix : voici les plus belles pièces les plus proches. Écrivez-nous sur WhatsApp, on vous conseillera.</p>`
                 : '';
-            const waMessage = `Bonjour Atelier Uhuzo, je cherche une tenue : ${styleChoiceLabel('audience', styleChoices.audience)}, occasion ${styleChoiceLabel('occasion', styleChoices.occasion)}, budget ${styleChoiceLabel('budget', styleChoices.budget)}. L'assistant de style m'a proposé : ${styleResults.map(p => `${p.name} (${formatPrice(p.priceKMF)})`).join(', ')}. Pouvez-vous me conseiller ?`;
-            const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            const variedResults = styleResults.filter(p => isVariedColorProduct(p));
+            const addableCount = styleResults.length - variedResults.length;
+            const variedNote = variedResults.length
+                ? `<p class="text-[11px] font-bold text-ink/70 text-center mt-2">À ajouter séparément après choix de la couleur dans la fiche : ${variedResults.map(p => escapeHtml(p.name)).join(', ')}.</p>`
+                : '';
 
             body.innerHTML = `
                 <p class="font-extrabold text-base text-ink mb-3">✨ Notre sélection pour vous</p>
@@ -3129,7 +3134,8 @@
                         </article>`;
                     }).join('')}
                 </div>
-                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="uhuzo-btn block text-center w-full mt-4 py-3 rounded-md bg-[#25D366] text-ink text-sm font-bold">💬 Conseil WhatsApp</a>
+                <button type="button" id="style-add-all-btn" onclick="styleAddAllToCart()" class="uhuzo-btn block text-center w-full mt-4 py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">🛒 Tout ajouter au panier${addableCount ? ` (${addableCount} article${addableCount > 1 ? 's' : ''})` : ''}</button>
+                ${variedNote}
                 <div class="flex items-center justify-between mt-4">
                     <button type="button" onclick="styleBackStep()" class="text-xs font-bold text-emeraldbrand underline hover:text-ink">← Modifier mes choix</button>
                     <button type="button" onclick="restartStyleAssistant()" class="text-xs font-bold text-emeraldbrand underline hover:text-ink">↺ Recommencer</button>
@@ -3168,6 +3174,34 @@
             }
             const defaultSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
             addToCart(p.id, defaultSize, 1);
+        }
+
+        // Ajout de toute la sélection en une fois. Les modèles à couleurs
+        // variées sont exclus tant qu'aucune couleur n'a été choisie : ils
+        // restent à ajouter depuis leur fiche, comme l'indique la note sous
+        // le bouton et la confirmation affichée après l'ajout groupé.
+        function styleAddAllToCart() {
+            if (!styleResults.length) return;
+            const added = [];
+            const excluded = [];
+            styleResults.forEach(p => {
+                if (isVariedColorProduct(p)) {
+                    excluded.push(p);
+                    return;
+                }
+                const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+                const defaultSize = sizes.includes('M') ? 'M' : sizes[0];
+                addToCart(p.id, defaultSize, 1, '', false);
+                added.push(p);
+            });
+
+            if (added.length && excluded.length) {
+                showToast(`✓ ${added.length} article${added.length > 1 ? 's' : ''} ajouté${added.length > 1 ? 's' : ''} au panier ! À ajouter après choix de couleur : ${excluded.map(p => p.name).join(', ')}.`);
+            } else if (added.length) {
+                showToast(`✓ ${added.length} article${added.length > 1 ? 's' : ''} ajouté${added.length > 1 ? 's' : ''} au panier !`);
+            } else {
+                showToast(`Choisissez une couleur dans la fiche pour ajouter : ${excluded.map(p => p.name).join(', ')}.`);
+            }
         }
 
         function showStyleAssistant() {
