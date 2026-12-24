@@ -1,0 +1,32 @@
+name: Deploy site
+on:
+  push:
+    paths:
+      - 'atelier-uhuzo-site.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire et deployer le site
+        run: |
+          set -e
+          rm -rf _extract site-a-deployer
+          mkdir _extract
+          unzip -o atelier-uhuzo-site.zip -d _extract
+          INDEX=$(find _extract -name index.html | head -n 1)
+          test -n "$INDEX"
+          SRC=$(dirname "$INDEX")
+          echo "Source: $SRC"
+          cp -a "$SRC"/. ./
+          rm -rf _extract site-a-deployer atelier-uhuzo-site.zip .github/workflows/deploy.yml
+          rm -f favicon.svg icon-192.png icon-512.png
+          git config user.name "atelier-uhuzo"
+          git config user.email "atelier-uhuzo@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --quiet || git commit -m "Redeploiement site Atelier Uhuzo (SEO + verification Google)"
+          git push
