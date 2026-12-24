@@ -216,6 +216,48 @@
         @media (prefers-reduced-motion: reduce) {
             #floating-cart-btn { transition: none; }
         }
+
+        /* Assistant de style (Option B) : mini bouton rond en bas à gauche,
+           le Panier flottant reste à droite, aucun chevauchement. */
+        #style-assistant-btn {
+            position: fixed;
+            left: 1rem;
+            bottom: calc(1rem + env(safe-area-inset-bottom));
+            z-index: 40;
+            width: 56px;
+            height: 56px;
+            min-height: 56px;
+            border: 1.5px solid #161616;
+            border-radius: 9999px;
+            background: #177245;
+            color: #FFF8D1;
+            box-shadow: 3px 3px 0 #161616;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            cursor: pointer;
+            line-height: 1;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, opacity 0.18s ease;
+        }
+        #style-assistant-btn:hover { background: #0F5132; }
+        #style-assistant-btn:active { transform: translate(1.5px, 1.5px); box-shadow: 1.5px 1.5px 0 #161616; }
+        #style-assistant-btn .style-btn-icon { font-size: 19px; line-height: 1.05; }
+        #style-assistant-btn .style-btn-label { font-size: 10px; font-weight: 800; letter-spacing: 0.02em; }
+        #style-assistant-btn.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(calc(100% + 1.5rem));
+        }
+        @media (min-width: 641px) {
+            #style-assistant-btn { left: 1.5rem; bottom: 1.5rem; width: 60px; height: 60px; min-height: 60px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #style-assistant-btn { transition: none; }
+        }
+        .style-option-btn { min-height: 52px; }
+        .style-result-card img { max-height: 96px; }
     </style>
 </head>
 <body class="antialiased selection:bg-sandgold/35 selection:text-ink">
@@ -723,6 +765,27 @@
         <span id="floating-cart-badge">0</span>
     </button>
 
+
+    <!-- Assistant de style (Option B) : mini bouton flottant en bas à gauche -->
+    <button type="button" id="style-assistant-btn" onclick="openStyleAssistant()" aria-label="Assistant de style : trouver ma tenue">
+        <span class="style-btn-icon" aria-hidden="true">✨</span>
+        <span class="style-btn-label">Style</span>
+    </button>
+
+    <!-- ==================== ASSISTANT DE STYLE ==================== -->
+    <div id="style-assistant-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="style-assistant-title">
+        <div class="absolute inset-0" onclick="closeStyleAssistant()" aria-hidden="true"></div>
+        <div class="uhuzo-card relative bg-cream w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-md p-5 sm:p-6">
+            <button type="button" onclick="closeStyleAssistant()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer l'assistant de style">✕</button>
+            <div class="pr-10">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">✨ Assistant de style</span>
+                <h3 id="style-assistant-title" class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">Trouver ma tenue</h3>
+                <p id="style-assistant-progress" class="text-xs font-bold text-ink/60 mt-1"></p>
+            </div>
+            <div id="style-assistant-body" class="mt-4"></div>
+        </div>
+    </div>
+
     <!-- ==================== PANIER LATÉRAL (DRAWER) ==================== -->
     <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-ink/55 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l-2 border-ink z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
@@ -981,7 +1044,7 @@
     </div>
 
     <!-- Conteneur Toasts -->
-    <div id="toast-container" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-24 right-5 z-[70] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
     <!-- ==================== SCRIPT PRINCIPAL ==================== -->
     <script>
@@ -1917,6 +1980,8 @@
                 if (parsed.length > 0) {
                     products = parsed;
                     renderProducts();
+                    const styleModal = document.getElementById('style-assistant-modal');
+                    if (styleModal && !styleModal.classList.contains('hidden')) renderStyleAssistant();
                 }
             } catch (err) {
                 console.warn('Impossible de charger le catalogue Google Sheets, utilisation du catalogue intégré.', err);
@@ -2195,6 +2260,8 @@
                 const p = products.find(x => x.id === qvProductId);
                 if (p) document.getElementById('qv-price').textContent = formatPrice(p.priceKMF);
             }
+            const styleModal = document.getElementById('style-assistant-modal');
+            if (styleModal && !styleModal.classList.contains('hidden')) renderStyleAssistant();
         }
 
         function setFilter(filter) {
@@ -2860,10 +2927,275 @@
 
 
         // =====================================================================
+        // ASSISTANT DE STYLE (Option B)
+        // Mini bouton flottant en bas à gauche (le Panier reste à droite).
+        // Questionnaire en 3 étapes, puis 2 à 3 articles du catalogue
+        // correspondant aux choix (audience, budget, type selon l'occasion).
+        // Écran intégré à la navigation historique : #assistant-style.
+        // =====================================================================
+        const STYLE_QUESTIONS = [
+            {
+                key: 'audience',
+                title: 'Pour qui ?',
+                options: [
+                    { value: 'adulte', label: 'Adulte', icon: '🧑' },
+                    { value: 'enfant', label: 'Enfant', icon: '🧒' }
+                ]
+            },
+            {
+                key: 'occasion',
+                title: 'Quelle occasion ?',
+                options: [
+                    { value: 'quotidien', label: 'Quotidien & Prière', icon: '🕌' },
+                    { value: 'fete', label: 'Fête & Aïd', icon: '🌙' },
+                    { value: 'mariage', label: 'Mariage & Anda', icon: '💍' },
+                    { value: 'cadeau', label: 'Cadeau', icon: '🎁' }
+                ]
+            },
+            {
+                key: 'budget',
+                title: 'Quel budget ?',
+                options: [
+                    { value: 'moins-5000', label: 'Moins de 5 000 KMF', icon: '🪙' },
+                    { value: '5000-10000', label: '5 000 à 10 000 KMF', icon: '💵' },
+                    { value: 'plus-10000', label: 'Plus de 10 000 KMF', icon: '💎' }
+                ]
+            }
+        ];
+        let styleStep = 0; // 0, 1, 2 = questions ; 3 = résultats
+        let styleChoices = { audience: '', occasion: '', budget: '' };
+        let styleResults = [];
+
+        function styleNormalize(str) {
+            return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        // Famille d'article (pour proposer des pièces variées, pas 3 fois
+        // le même bonnet dans une autre couleur).
+        function styleFamily(p, occasion) {
+            const n = styleNormalize(p.name);
+            // Hors cadeau, le tissu non cousu compte comme un Yikoyi :
+            // on propose des tenues prêtes à porter, pas du tissu.
+            if (n.includes('yikoyi') && n.includes('non cousu')) return occasion === 'cadeau' ? 'yikoyi-non-cousu' : 'yikoyi';
+            if (n.includes('yikoyi') || n.includes('ikoyi')) return 'yikoyi';
+            if (n.includes('abaya')) return 'abaya';
+            if (n.includes('qamis')) return 'qamis';
+            if (n.includes('hidjab')) return 'hidjab';
+            if (n.includes('chale')) return 'chale';
+            if (n.includes('bonnet')) return 'bonnet';
+            if (n.includes('pantalon simple')) return 'pantalon-simple';
+            if (n.includes('tricot')) return 'tricot';
+            if (n.includes('mharuma')) return 'mharuma-akala';
+            return styleNormalize(p.category) || 'autre';
+        }
+
+        function styleBudgetScore(priceKMF, budget) {
+            const price = Number(priceKMF) || 0;
+            if (budget === 'moins-5000') {
+                if (price < 5000) return 60;
+                return Math.max(0, 30 - Math.round((price - 5000) / 250));
+            }
+            if (budget === 'plus-10000') {
+                if (price > 10000) return 60;
+                return Math.max(0, 30 - Math.round((10000 - price) / 250));
+            }
+            // 5 000 à 10 000 KMF inclus
+            if (price >= 5000 && price <= 10000) return 60;
+            const distance = price < 5000 ? 5000 - price : price - 10000;
+            return Math.max(0, 30 - Math.round(distance / 250));
+        }
+
+        function styleOccasionScore(p, occasion) {
+            const family = styleFamily(p, 'cadeau'); // famille réelle (non cousu distinct) pour le score
+            const n = styleNormalize(p.name);
+            const tables = {
+                // Quotidien & prière : pièces simples et confortables
+                quotidien: { qamis: 30, 'pantalon-simple': 28, hidjab: 28, chale: 26, abaya: 24, bonnet: 20, tricot: 18, 'mharuma-akala': 18, yikoyi: 12, 'yikoyi-non-cousu': 4 },
+                // Fête & Aïd : belles pièces traditionnelles
+                fete: { yikoyi: 32, qamis: 30, abaya: 30, 'mharuma-akala': 24, bonnet: 20, hidjab: 18, chale: 18, 'pantalon-simple': 10, tricot: 8, 'yikoyi-non-cousu': 6 },
+                // Mariage & Anda : les pièces les plus habillées
+                mariage: { yikoyi: 34, abaya: 32, qamis: 30, chale: 20, hidjab: 18, bonnet: 16, 'mharuma-akala': 14, 'pantalon-simple': 4, tricot: 2, 'yikoyi-non-cousu': 0 },
+                // Cadeau : accessoires et pièces faciles à offrir
+                cadeau: { bonnet: 30, chale: 28, hidjab: 28, 'mharuma-akala': 26, tricot: 24, 'yikoyi-non-cousu': 20, yikoyi: 16, abaya: 14, qamis: 12, 'pantalon-simple': 10 }
+            };
+            let score = (tables[occasion] || {})[family];
+            if (typeof score !== 'number') score = 10;
+            if ((occasion === 'fete' || occasion === 'mariage') && (n.includes('brode') || n.includes('motifs'))) score += 6;
+            return score;
+        }
+
+        // Sélection : audience stricte (Adulte = adulte + femme, Enfant =
+        // enfant), puis score budget + occasion + popularité. Familles
+        // variées d'abord ; si le budget exact ne donne que 2 articles
+        // (ex. enfant moins de 5 000 KMF), on en montre 2 plutôt que
+        // d'ajouter une pièce hors budget. S'il n'y a aucun article dans
+        // le budget (ex. enfant plus de 10 000 KMF), on montre les plus
+        // proches, avec un mot d'explication dans l'écran résultats.
+        function selectStyleProducts(choices, list) {
+            const source = Array.isArray(list) ? list : products;
+            const wantedAudiences = choices.audience === 'enfant' ? ['enfant'] : ['adulte', 'femme'];
+            const scored = source
+                .filter(p => wantedAudiences.includes(p.audience))
+                .map(p => ({
+                    product: p,
+                    budgetScore: styleBudgetScore(p.priceKMF, choices.budget),
+                    score: styleBudgetScore(p.priceKMF, choices.budget)
+                        + styleOccasionScore(p, choices.occasion)
+                        + Math.min(10, Math.max(0, (Number(p.popularity) || 0) / 10))
+                }))
+                .sort((a, b) => (b.score - a.score)
+                    || ((Number(b.product.popularity) || 0) - (Number(a.product.popularity) || 0))
+                    || (String(a.product.id) < String(b.product.id) ? -1 : 1));
+            const exact = scored.filter(x => x.budgetScore >= 60);
+            // Sans article dans le budget : seulement les prix les plus
+            // proches (pas une pièce à 2 000 KMF pour « plus de 10 000 »).
+            const bestBudgetScore = scored.length ? Math.max(...scored.map(x => x.budgetScore)) : 0;
+            const pool = exact.length >= 2
+                ? exact
+                : scored.filter(x => x.budgetScore >= Math.max(0, bestBudgetScore - 20));
+            const picked = [];
+            const usedFamilies = new Set();
+            for (const item of pool) {
+                if (picked.length >= 3) break;
+                const family = styleFamily(item.product, choices.occasion);
+                if (usedFamilies.has(family)) continue;
+                usedFamilies.add(family);
+                picked.push(item.product);
+            }
+            for (const item of pool) {
+                if (picked.length >= 3) break;
+                if (!picked.includes(item.product)) picked.push(item.product);
+            }
+            return picked;
+        }
+
+        function styleChoiceLabel(key, value) {
+            const question = STYLE_QUESTIONS.find(q => q.key === key);
+            const option = question ? question.options.find(o => o.value === value) : null;
+            return option ? option.label : value;
+        }
+
+        function renderStyleAssistant() {
+            const progress = document.getElementById('style-assistant-progress');
+            const body = document.getElementById('style-assistant-body');
+            if (!progress || !body) return;
+
+            if (styleStep < STYLE_QUESTIONS.length) {
+                const question = STYLE_QUESTIONS[styleStep];
+                progress.textContent = `Étape ${styleStep + 1} sur ${STYLE_QUESTIONS.length}`;
+                body.innerHTML = `
+                    <p class="font-extrabold text-base text-ink mb-3">${question.title}</p>
+                    <div class="grid ${question.options.length > 2 ? 'grid-cols-1' : 'grid-cols-2'} gap-2.5">
+                        ${question.options.map(option => `
+                            <button type="button" onclick="chooseStyleOption('${question.key}', '${option.value}')" class="style-option-btn uhuzo-btn px-4 py-3 rounded-md bg-white text-ink text-sm font-bold text-left hover:bg-sandgold-light ${styleChoices[question.key] === option.value ? 'bg-sandgold-light' : ''}">
+                                <span aria-hidden="true">${option.icon}</span> ${option.label}
+                            </button>`).join('')}
+                    </div>
+                    ${styleStep > 0 ? `<button type="button" onclick="styleBackStep()" class="mt-4 text-xs font-bold text-emeraldbrand underline hover:text-ink">← Question précédente</button>` : ''}
+                `;
+                return;
+            }
+
+            // Résultats
+            styleResults = selectStyleProducts(styleChoices);
+            progress.textContent = `${styleChoiceLabel('audience', styleChoices.audience)} • ${styleChoiceLabel('occasion', styleChoices.occasion)} • ${styleChoiceLabel('budget', styleChoices.budget)}`;
+            const exactCount = styleResults.filter(p => styleBudgetScore(p.priceKMF, styleChoices.budget) >= 60).length;
+            const note = exactCount === 0
+                ? `<p class="text-xs text-ink/75 bg-sandgold-light border-[1.5px] border-ink rounded-md p-3 mb-3">Aucun article ne correspond exactement à ce budget pour ce choix : voici les plus belles pièces les plus proches. Écrivez-nous sur WhatsApp, on vous conseillera.</p>`
+                : '';
+            const waMessage = `Bonjour Atelier Uhuzo, je cherche une tenue : ${styleChoiceLabel('audience', styleChoices.audience)}, occasion ${styleChoiceLabel('occasion', styleChoices.occasion)}, budget ${styleChoiceLabel('budget', styleChoices.budget)}. L'assistant de style m'a proposé : ${styleResults.map(p => `${p.name} (${formatPrice(p.priceKMF)})`).join(', ')}. Pouvez-vous me conseiller ?`;
+            const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+            body.innerHTML = `
+                <p class="font-extrabold text-base text-ink mb-3">✨ Notre sélection pour vous</p>
+                ${note}
+                <div class="space-y-3">
+                    ${styleResults.map(p => {
+                        const variedColor = isVariedColorProduct(p);
+                        return `
+                        <article class="style-result-card uhuzo-card bg-white rounded-md p-3 flex gap-3">
+                            <div class="w-20 shrink-0 bg-cream border border-ink/20 rounded-md flex items-center justify-center p-1 cursor-pointer" onclick="openQuickView('${p.id}')">
+                                ${getProductVisualHTML(p, 'w-full h-auto')}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">${escapeHtml(p.category)}</p>
+                                <h4 class="font-extrabold text-sm text-ink leading-snug">${escapeHtml(p.name)}</h4>
+                                <p class="font-logo text-base font-bold text-emeraldbrand">${formatPrice(p.priceKMF)}</p>
+                                ${variedColor ? '<p class="text-[11px] font-bold text-ink/70">Plusieurs couleurs : choisissez la vôtre dans la fiche.</p>' : ''}
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-white text-ink text-[11px] font-bold hover:bg-sandgold-light">Voir détails</button>
+                                    <button type="button" onclick="styleAddToCart('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter au panier</button>
+                                </div>
+                            </div>
+                        </article>`;
+                    }).join('')}
+                </div>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="uhuzo-btn block text-center w-full mt-4 py-3 rounded-md bg-[#25D366] text-ink text-sm font-bold">💬 Conseil WhatsApp</a>
+                <div class="flex items-center justify-between mt-4">
+                    <button type="button" onclick="styleBackStep()" class="text-xs font-bold text-emeraldbrand underline hover:text-ink">← Modifier mes choix</button>
+                    <button type="button" onclick="restartStyleAssistant()" class="text-xs font-bold text-emeraldbrand underline hover:text-ink">↺ Recommencer</button>
+                </div>
+            `;
+        }
+
+        function chooseStyleOption(key, value) {
+            styleChoices[key] = value;
+            styleStep = Math.min(styleStep + 1, STYLE_QUESTIONS.length);
+            renderStyleAssistant();
+        }
+
+        function styleBackStep() {
+            styleStep = Math.max(0, styleStep - 1);
+            renderStyleAssistant();
+        }
+
+        function restartStyleAssistant() {
+            styleChoices = { audience: '', occasion: '', budget: '' };
+            styleResults = [];
+            styleStep = 0;
+            renderStyleAssistant();
+        }
+
+        // Ajout depuis les résultats : même panier que la boutique. Pour un
+        // article à couleurs variées (châle, hidjab), on ouvre la fiche pour
+        // choisir la couleur, jamais d'ajout sans couleur.
+        function styleAddToCart(productId) {
+            const p = products.find(x => String(x.id) === String(productId));
+            if (!p) return;
+            if (isVariedColorProduct(p)) {
+                openQuickView(p.id);
+                showToast('Choisissez une couleur pour ce modèle.');
+                return;
+            }
+            const defaultSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
+            addToCart(p.id, defaultSize, 1);
+        }
+
+        function showStyleAssistant() {
+            const modal = document.getElementById('style-assistant-modal');
+            const btn = document.getElementById('style-assistant-btn');
+            if (btn) btn.classList.add('is-hidden');
+            if (!modal) return;
+            renderStyleAssistant();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideStyleAssistant() {
+            const modal = document.getElementById('style-assistant-modal');
+            const btn = document.getElementById('style-assistant-btn');
+            if (btn) btn.classList.remove('is-hidden');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =====================================================================
         // NAVIGATION HISTORIQUE (bouton Retour / Suivant du navigateur)
         // Chaque écran du site a son entrée d'historique et son hash :
         //   #accueil #boutique #precommande #atelier #contact (sections)
         //   #produit-<id> (fiche)  #panier  #commande  #guide-tailles
+        //   #assistant-style (assistant de style)
         // Retour revient donc à l'écran précédent DANS le site (ferme la
         // modale ouverte) au lieu de sortir du site. Au premier écran,
         // Retour sort normalement. Fermer via ✕ / fond / Échap équivaut
@@ -2879,7 +3211,7 @@
             if (state.view === 'section') return 'section:' + state.section;
             if (state.view === 'produit') return 'produit:' + state.productId;
             if (state.view === 'guide') return 'guide:' + (state.productId || '');
-            return state.view;
+            return state.view; // assistant, panier, commande, confirmation
         }
 
         function navHash(state) {
@@ -2887,6 +3219,7 @@
             if (state.view === 'produit') return '#produit-' + state.productId;
             if (state.view === 'guide') return '#guide-tailles';
             if (state.view === 'confirmation') return '#commande-confirmee';
+            if (state.view === 'assistant') return '#assistant-style';
             return '#' + state.view; // panier, commande
         }
 
@@ -2899,6 +3232,7 @@
             if (h === 'commande') return { view: 'commande' };
             if (h === 'commande-confirmee') return { view: 'confirmation' };
             if (h === 'guide-tailles') return { view: 'guide', productId: null };
+            if (h === 'assistant-style') return { view: 'assistant' };
             return { view: 'section', section: 'accueil' };
         }
 
@@ -2928,7 +3262,7 @@
             navCurrent = { ...state };
             try {
                 if (state.view === 'section') {
-                    hideQuickView(); hideSizeGuide(); hideCheckout(); setCartVisible(false);
+                    hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     navLockBody(false);
                     const el = document.getElementById(state.section);
                     if (opts.restoreScroll && typeof state.scrollY === 'number') {
@@ -2938,28 +3272,28 @@
                         else el.scrollIntoView({ behavior: 'smooth' });
                     }
                 } else if (state.view === 'produit') {
-                    hideSizeGuide(); hideCheckout(); setCartVisible(false);
+                    hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     if (!showQuickView(state.productId)) {
                         // Produit introuvable (lien périmé) : repli boutique
                         navCurrent = { view: 'section', section: 'boutique', depth: state.depth || 0 };
                         try { history.replaceState({ uhuzo: true, ...navCurrent }, '', '#boutique'); } catch (e) {}
-                        hideQuickView(); navLockBody(false);
+                        hideQuickView(); hideStyleAssistant(); navLockBody(false);
                         const el = document.getElementById('boutique');
                         if (el) navInstant(() => el.scrollIntoView());
                     } else {
                         navLockBody(true);
                     }
                 } else if (state.view === 'guide') {
-                    hideCheckout(); setCartVisible(false);
+                    hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     if (state.productId) showQuickView(state.productId); else hideQuickView();
                     showSizeGuide();
                     navLockBody(true);
                 } else if (state.view === 'panier') {
-                    hideQuickView(); hideSizeGuide(); hideCheckout();
+                    hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant();
                     setCartVisible(true);
                     navLockBody(true);
                 } else if (state.view === 'commande') {
-                    hideQuickView(); hideSizeGuide();
+                    hideQuickView(); hideSizeGuide(); hideStyleAssistant();
                     if (!showCheckout()) {
                         // Panier vidé entre-temps : repli panier, sans boucle
                         navCurrent = { view: 'panier', depth: state.depth || 0 };
@@ -2968,12 +3302,16 @@
                     }
                     navLockBody(true);
                 } else if (state.view === 'confirmation') {
-                    hideQuickView(); hideSizeGuide(); setCartVisible(false);
+                    hideQuickView(); hideSizeGuide(); hideStyleAssistant(); setCartVisible(false);
                     document.getElementById('checkout-form-view').classList.add('hidden');
                     document.getElementById('checkout-success-view').classList.remove('hidden');
                     const modal = document.getElementById('checkout-modal');
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
+                    navLockBody(true);
+                } else if (state.view === 'assistant') {
+                    hideQuickView(); hideSizeGuide(); hideCheckout(); setCartVisible(false);
+                    showStyleAssistant();
                     navLockBody(true);
                 }
             } finally {
@@ -3024,6 +3362,8 @@
             navNavigate({ view: 'produit', productId: p.id });
         }
         function closeQuickView() { navClose('produit'); }
+        function openStyleAssistant() { navNavigate({ view: 'assistant' }); }
+        function closeStyleAssistant() { navClose('assistant'); }
         function openSizeGuide() {
             navNavigate({ view: 'guide', productId: (navCurrent && navCurrent.view === 'produit') ? navCurrent.productId : null });
         }
@@ -3080,7 +3420,7 @@
         // Échap ferme l'écran du dessus, comme Retour
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape' || !navCurrent) return;
-            if (navCurrent.view === 'produit' || navCurrent.view === 'guide' || navCurrent.view === 'panier') navClose(navCurrent.view);
+            if (navCurrent.view === 'produit' || navCurrent.view === 'guide' || navCurrent.view === 'panier' || navCurrent.view === 'assistant') navClose(navCurrent.view);
             else if (navCurrent.view === 'commande' || navCurrent.view === 'confirmation') closeCheckout();
         });
 
