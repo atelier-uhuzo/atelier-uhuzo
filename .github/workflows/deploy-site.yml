@@ -1,0 +1,39 @@
+name: Deploy site from zip
+on:
+  push:
+    paths:
+      - 'atelier-uhuzo-site.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and copy site contents to root
+        run: |
+          set -euo pipefail
+          rm -rf .deploy-tmp
+          mkdir -p .deploy-tmp
+          unzip -q -o atelier-uhuzo-site.zip -d .deploy-tmp
+          INDEX=$(find .deploy-tmp -type f -name index.html | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          test -n "$INDEX"
+          SRC=$(dirname "$INDEX")
+          echo "Source directory: $SRC"
+          cp -a "$SRC"/. ./
+          rm -rf .deploy-tmp site-a-deployer
+          rm -f atelier-uhuzo-site.zip .github/workflows/deploy-site.yml favicon.svg icon-192.png icon-512.png
+          test -f index.html
+          grep -o '<title>[^<]*</title>' index.html | head -n 1 || true
+      - name: Commit deployed site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'Deploy updated Atelier Uhuzo site from zip'
+            git push
+          fi
