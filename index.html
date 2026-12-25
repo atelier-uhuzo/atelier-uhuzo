@@ -11,6 +11,9 @@
     <meta property="og:title" content="Atelier Uhuzo — Boubous &amp; Pantalons Traditionnels | Moroni, Magoudjou">
     <meta property="og:description" content="Mode traditionnelle aux Comores : boubous et pantalons traditionnels, abayas, qamis, hidjabs et accessoires à Moroni, Magoudjou. Commande en ligne, paiement Holo.">
     <meta property="og:image" content="https://atelier-uhuzo.github.io/atelier-uhuzo/images/yikoyi-grandes.webp">
+    <meta property="og:url" content="https://atelier-uhuzo.github.io/atelier-uhuzo/">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://atelier-uhuzo.github.io/atelier-uhuzo/">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-v2.png">
     <!-- PWA : application installable (Android + iPhone) -->
     <link rel="manifest" href="manifest.json">
@@ -20,6 +23,35 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Atelier Uhuzo">
     <link rel="apple-touch-icon" sizes="192x192" href="icon-192-v2.png">
+    <!-- Données structurées : boutique locale (Google) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Atelier Uhuzo",
+      "description": "Mode traditionnelle aux Comores : boubous et pantalons traditionnels, abayas, qamis, hidjabs et accessoires à Moroni, Magoudjou. Commande en ligne, paiement Holo.",
+      "url": "https://atelier-uhuzo.github.io/atelier-uhuzo/",
+      "image": "https://atelier-uhuzo.github.io/atelier-uhuzo/images/yikoyi-grandes.webp",
+      "logo": "https://atelier-uhuzo.github.io/atelier-uhuzo/logo-atelier-uhuzo-transparent.png",
+      "telephone": "+33758991808",
+      "priceRange": "1 500 - 15 000 KMF",
+      "currenciesAccepted": "KMF, EUR",
+      "paymentAccepted": "Holo, espèces au retrait",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Magoudjou, Rue Travaux publics",
+        "addressLocality": "Moroni",
+        "addressCountry": "KM"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": ["https://wa.me/33758991808"]
+    }
+    </script>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Fredoka (logo) + Plus Jakarta Sans (interface) -->
@@ -400,7 +432,7 @@
                             <span class="absolute -top-3 -right-2.5 z-10 px-3 py-1 rounded-md bg-sandgold border-[1.5px] border-ink shadow-[2px_2px_0_#161616] text-xs font-bold text-ink">
                                 ★ Pièce phare
                             </span>
-                            <div id="hero-visual" class="rounded-md border-[1.5px] border-ink bg-cream aspect-[4/4.3] flex items-center justify-center p-4 overflow-hidden"><img src="images/yikoyi-grandes.webp" alt="Pantalon Yikoyi — Grandes" decoding="async" class="w-full h-full max-h-72 object-contain rounded-sm" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ycAy_jZESBbmDO1E0YqpQNFSoqJQ8gNS&sz=w1000';"></div>
+                            <div id="hero-visual" class="rounded-md border-[1.5px] border-ink bg-cream aspect-[4/4.3] flex items-center justify-center p-4 overflow-hidden"><img src="images/yikoyi-grandes.webp" alt="Pantalon Yikoyi — Grandes" fetchpriority="high" decoding="async" class="w-full h-full max-h-72 object-contain rounded-sm" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ycAy_jZESBbmDO1E0YqpQNFSoqJQ8gNS&sz=w1000';"></div>
                             <div class="mt-4 flex items-center justify-between gap-3 px-1">
                                 <div>
                                     <p class="text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">Pantalons traditionnels</p>
@@ -581,9 +613,9 @@
                             <div class="sm:col-span-4 space-y-1.5">
                                 <label class="block text-xs font-extrabold uppercase tracking-wider text-ink">Quantité</label>
                                 <div class="flex items-center justify-between bg-cream border-[1.5px] border-ink rounded-md p-1">
-                                    <button type="button" onclick="changePoQty(-1)" class="w-9 h-9 rounded-md bg-white border border-ink font-bold hover:bg-sandgold-light">-</button>
+                                    <button type="button" onclick="changePoQty(-1)" aria-label="Diminuer la quantité" class="w-9 h-9 rounded-md bg-white border border-ink font-bold hover:bg-sandgold-light">-</button>
                                     <span id="po-qty" class="font-extrabold text-sm">1</span>
-                                    <button type="button" onclick="changePoQty(1)" class="w-9 h-9 rounded-md bg-white border border-ink font-bold hover:bg-sandgold-light">+</button>
+                                    <button type="button" onclick="changePoQty(1)" aria-label="Augmenter la quantité" class="w-9 h-9 rounded-md bg-white border border-ink font-bold hover:bg-sandgold-light">+</button>
                                 </div>
                             </div>
                             <div class="sm:col-span-8">
@@ -850,9 +882,9 @@
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="flex items-center bg-white border-[1.5px] border-ink rounded-md p-1">
-                                <button type="button" onclick="changeQvQty(-1)" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">-</button>
+                                <button type="button" onclick="changeQvQty(-1)" aria-label="Diminuer la quantité" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">-</button>
                                 <span id="qv-qty" class="w-8 text-center text-sm font-bold">1</span>
-                                <button type="button" onclick="changeQvQty(1)" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">+</button>
+                                <button type="button" onclick="changeQvQty(1)" aria-label="Augmenter la quantité" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">+</button>
                             </div>
                             <button type="button" onclick="addFromQuickView()" class="uhuzo-btn flex-1 py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">
                                 Ajouter au panier
@@ -2678,9 +2710,9 @@
                         ${item.note ? `<p class="text-[10px] text-ink/70 mt-0.5 italic truncate">Note : ${item.note}</p>` : ''}
                         <div class="flex items-center justify-between mt-2">
                             <div class="flex items-center bg-cream border border-ink rounded-md">
-                                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold">-</button>
+                                <button type="button" onclick="updateCartQty(${idx}, -1)" aria-label="Diminuer la quantité" class="w-6 h-6 text-xs font-bold">-</button>
                                 <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
-                                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold">+</button>
+                                <button type="button" onclick="updateCartQty(${idx}, 1)" aria-label="Augmenter la quantité" class="w-6 h-6 text-xs font-bold">+</button>
                             </div>
                             <span class="font-logo text-sm font-bold text-ink">${formatPrice(item.priceKMF * item.qty)}</span>
                         </div>
