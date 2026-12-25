@@ -778,15 +778,16 @@
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-cream/65">
                 <p>&copy; 2026 Atelier Uhuzo — Moroni, Magoudjou, Grande Comore (Ngazidja). Tous droits réservés.</p>
-                <!-- Bouton d'installation PWA : affiché seulement si l'installation est possible
-                     (Android/Chrome via beforeinstallprompt, ou iPhone/iPad), masqué en mode standalone -->
-                <button type="button" id="install-app-btn" hidden class="uhuzo-btn shrink-0 px-3 py-1.5 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">📲 Installer l'appli</button>
+                <!-- Bouton d'installation PWA : toujours visible, sauf si l'appli est déjà
+                     ouverte en mode standalone. Sans fenêtre native, le clic affiche
+                     des instructions adaptées au navigateur détecté. -->
+                <button type="button" id="install-app-btn" class="uhuzo-btn shrink-0 px-3 py-1.5 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">📲 Installer l'appli</button>
                 <p>Boubous &amp; Pantalons Traditionnels Comoriens</p>
             </div>
         </div>
     </footer>
 
-    <!-- Encart d'aide installation iPhone/iPad (Safari ne propose pas de fenêtre d'installation) -->
+    <!-- Encart d'aide installation : texte adapté au navigateur par le script PWA -->
     <div id="install-ios-help" hidden class="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-labelledby="install-ios-help-title">
         <div class="absolute inset-0 bg-ink/55" data-install-help-close></div>
         <div class="absolute left-1/2 bottom-6 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm bg-cream text-ink border-[1.5px] border-ink rounded-md p-4 shadow-[4px_4px_0_#161616]">
@@ -794,7 +795,7 @@
                 <h3 id="install-ios-help-title" class="font-extrabold text-sm">📲 Installer l'appli</h3>
                 <button type="button" data-install-help-close class="w-8 h-8 shrink-0 rounded-md bg-white border-[1.5px] border-ink flex items-center justify-center font-bold hover:bg-sandgold transition" aria-label="Fermer">✕</button>
             </div>
-            <p class="text-sm mt-2">Appuyez sur Partager (en bas) → Sur l'écran d'accueil.</p>
+            <p id="install-help-text" class="text-sm mt-2">Appuyez sur Partager → Sur l'écran d'accueil → Ajouter.</p>
             <button type="button" data-install-help-close class="uhuzo-btn w-full mt-4 py-2.5 rounded-md bg-emeraldbrand text-logo text-xs font-bold">J'ai compris</button>
         </div>
     </div>
@@ -3541,42 +3542,47 @@
         }
 
         // PWA : bouton discret « 📲 Installer l'appli » dans le pied de page.
-        // - Android/Chrome : le clic déclenche directement la fenêtre d'installation
-        //   (événement beforeinstallprompt conservé).
-        // - iPhone/iPad (Safari) : le clic affiche un petit encart d'aide.
-        // - Application déjà installée (mode standalone) : bouton masqué.
-        // - Ni prompt disponible ni iOS (ex. PC sans installation possible) :
-        //   le bouton reste masqué, plutôt qu'un bouton qui ne ferait rien.
+        // Il reste toujours visible, sauf si l'appli est déjà ouverte en mode
+        // standalone. Chrome Android ne déclenche pas toujours
+        // beforeinstallprompt (refus récent, critères pas encore remplis...) et
+        // Firefox, Safari ou les navigateurs intégrés aux applis ne le
+        // déclenchent jamais : dans ces cas, le clic affiche des instructions
+        // adaptées au navigateur détecté, au lieu de ne rien montrer.
         (function () {
             var btn = document.getElementById('install-app-btn');
             var help = document.getElementById('install-ios-help');
+            var helpText = document.getElementById('install-help-text');
             if (!btn) return;
 
             var isStandalone = window.matchMedia('(display-mode: standalone)').matches
+                || window.matchMedia('(display-mode: minimal-ui)').matches
                 || window.navigator.standalone === true;
             if (isStandalone) {
                 btn.hidden = true;
                 return;
             }
+            btn.hidden = false;
 
             var ua = navigator.userAgent || '';
+            var platform = navigator.platform || '';
+            // Les iPad récents se présentent comme un Mac : l'écran tactile
+            // permet de les reconnaître malgré tout.
             var isIOS = /iPhone|iPad|iPod/i.test(ua)
-                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                || ((/Macintosh/i.test(ua) || platform === 'MacIntel')
+                    && navigator.maxTouchPoints > 1);
+            var isAndroid = /Android/i.test(ua);
+            var isFirefox = /Firefox\/|FxiOS\//i.test(ua);
+            var isInAppBrowser = /WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|MicroMessenger|musical_ly|TikTok|Snapchat|Twitter/i.test(ua);
+            var isIOSSafari = isIOS && /Safari\//i.test(ua)
+                && !/CriOS\/|FxiOS\/|EdgiOS\/|OPiOS\//i.test(ua)
+                && !isInAppBrowser;
 
             var deferredPrompt = null;
-
-            function showButton() {
-                if (!isStandalone) btn.hidden = false;
-            }
-
-            // iPhone/iPad : pas de beforeinstallprompt, on montre le bouton
-            // tout de suite, le clic affichera l'encart d'aide.
-            if (isIOS) showButton();
 
             window.addEventListener('beforeinstallprompt', function (event) {
                 event.preventDefault();
                 deferredPrompt = event;
-                showButton();
+                btn.hidden = false;
             });
 
             window.addEventListener('appinstalled', function () {
@@ -3584,6 +3590,37 @@
                 btn.hidden = true;
                 if (help) help.hidden = true;
             });
+
+            function installInstructions() {
+                if (isInAppBrowser) {
+                    return isIOS
+                        ? "Vous êtes dans le navigateur intégré d'une autre appli, qui ne peut pas installer Atelier Uhuzo. Touchez le menu ⋯ (ou Partager), choisissez « Ouvrir dans Safari », puis dans Safari : Partager → Sur l'écran d'accueil → Ajouter."
+                        : "Vous êtes dans le navigateur intégré d'une autre appli, qui ne peut pas installer Atelier Uhuzo. Touchez le menu ⋮ (ou ⋯), choisissez « Ouvrir dans Chrome » (ou « Ouvrir dans le navigateur »), puis dans Chrome : menu ⋮ → Installer l'application.";
+                }
+                if (isIOS) {
+                    return isIOSSafari
+                        ? "Dans Safari, touchez Partager → Sur l'écran d'accueil → Ajouter. L'icône Atelier Uhuzo apparaîtra sur votre écran d'accueil."
+                        : "Ouvrez cette page dans Safari, puis touchez Partager → Sur l'écran d'accueil → Ajouter. L'icône Atelier Uhuzo apparaîtra sur votre écran d'accueil.";
+                }
+                if (isAndroid && isFirefox) {
+                    return "Dans Firefox, touchez le menu ⋮ → Installer (ou « Ajouter à l'écran d'accueil »), puis confirmez l'installation.";
+                }
+                if (isAndroid) {
+                    return "Touchez le menu ⋮ de votre navigateur, en haut à droite → Installer l'application (ou « Ajouter à l'écran d'accueil »), puis confirmez l'installation.";
+                }
+                if (isFirefox) {
+                    return "Firefox sur ordinateur ne peut pas installer cette appli. Ouvrez cette page dans Chrome ou Edge, puis utilisez l'icône d'installation dans la barre d'adresse, ou le menu ⋮ → Installer Atelier Uhuzo.";
+                }
+                return "Utilisez l'icône d'installation dans la barre d'adresse de Chrome ou Edge, ou le menu ⋮ → Installer Atelier Uhuzo (parfois dans « Applications »).";
+            }
+
+            function showHelp() {
+                if (!help) return;
+                if (helpText) helpText.textContent = installInstructions();
+                help.hidden = false;
+                var closeBtn = help.querySelector('[data-install-help-close]');
+                if (closeBtn) closeBtn.focus();
+            }
 
             function closeHelp() {
                 if (help) help.hidden = true;
@@ -3599,22 +3636,22 @@
             }
 
             btn.addEventListener('click', function () {
-                if (deferredPrompt) {
-                    var promptEvent = deferredPrompt;
-                    deferredPrompt = null;
-                    promptEvent.prompt();
-                    // L'événement ne peut servir qu'une fois : on masque le bouton
-                    // après le choix. Si l'installation est acceptée, appinstalled
-                    // le garde masqué ; si elle est refusée, Chrome pourra reproposer
-                    // beforeinstallprompt plus tard et le bouton réapparaîtra.
-                    Promise.resolve(promptEvent.userChoice)
-                        .catch(function () {})
-                        .then(function () { btn.hidden = true; });
-                } else if (isIOS && help) {
-                    help.hidden = false;
-                    var closeBtn = help.querySelector('[data-install-help-close]');
-                    if (closeBtn) closeBtn.focus();
+                if (!deferredPrompt) {
+                    showHelp();
+                    return;
                 }
+                var promptEvent = deferredPrompt;
+                deferredPrompt = null;
+                promptEvent.prompt();
+                // L'événement ne peut servir qu'une fois. En cas d'acceptation,
+                // appinstalled masque le bouton. En cas de refus, le bouton
+                // reste visible : un nouveau clic affichera les instructions
+                // du menu du navigateur.
+                Promise.resolve(promptEvent.userChoice)
+                    .then(function (choice) {
+                        if (choice && choice.outcome === 'accepted') btn.hidden = true;
+                    })
+                    .catch(function () {});
             });
         })();
     </script>
