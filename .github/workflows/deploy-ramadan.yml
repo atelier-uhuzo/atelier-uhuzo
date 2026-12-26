@@ -1,0 +1,34 @@
+name: Deployer apercu Ramadan temporaire
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-ramadan.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire le zip et copier le contenu a la racine
+        run: |
+          set -e
+          rm -rf /tmp/extract site-a-deployer
+          mkdir -p /tmp/extract
+          unzip -o atelier-uhuzo-site.zip -d /tmp/extract
+          ls -la /tmp/extract
+          SRC=$(find /tmp/extract -maxdepth 3 -type d -name site-a-deployer | head -n 1)
+          if [ -z "$SRC" ]; then SRC=/tmp/extract; fi
+          echo "Source: $SRC"
+          ls -la "$SRC"
+          cp -a "$SRC"/. .
+          rm -rf site-a-deployer atelier-uhuzo-site.zip .github/workflows/deploy-ramadan.yml
+      - name: Commiter le site deploye et le nettoyage
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Apercu temporaire Ramadan corrige : redeploiement du site" || echo "Aucun changement"
+          git push
