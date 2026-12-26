@@ -11,12 +11,11 @@ jobs:
           set -e
           rm -rf _extract && mkdir _extract
           unzip -o -q atelier-uhuzo-site.zip -d _extract
-          find _extract -maxdepth 3 | head -100
           if [ -d _extract/site-a-deployer ]; then SRC=_extract/site-a-deployer; elif [ -f _extract/index.html ]; then SRC=_extract; else SRC=$(dirname "$(find _extract -name index.html | head -1)"); fi
           echo "SRC=$SRC"
           cp -a "$SRC"/. .
           rm -rf _extract site-a-deployer atelier-uhuzo-site.zip .github/workflows/deploy-temp.yml
-          ls -l index.html boutique.html images/dirlo-modele.webp
+          ls -l *.html images/dirlo-modele.webp
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
