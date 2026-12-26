@@ -304,8 +304,42 @@
         .style-option-btn { min-height: 52px; }
         .style-result-card img { max-height: 96px; }
     </style>
+<!--
+  Atelier Uhuzo — Thème « La Rentrée » (septembre 2027)
+  EN ATTENTE : ne pas déployer avant septembre 2027, sur accord de Ha.
+  Activation : coller ce bloc dans index.html et ajouter class="theme-rentree" au <body>.
+  Sans cette classe, tout ce bloc reste invisible.
+-->
+<style>
+  .rentree-bandeau, .rentree-hero { display: none; }
+  body.theme-rentree .rentree-bandeau {
+    display: block; text-align: center; padding: .5rem 1rem;
+    background: #FFF7E0; color: #5B4326; font-weight: 600;
+    border-bottom: 2px dashed #D99B4E;
+  }
+  body.theme-rentree .rentree-hero {
+    display: block; background: #FBF6E9;
+    background-image: repeating-linear-gradient(#FBF6E9, #FBF6E9 31px, #E8DCC0 32px);
+    padding: 2rem 1rem; text-align: center;
+  }
+  body.theme-rentree .rentree-badge {
+    display: inline-block; background: #0B6B46; color: #fff;
+    border-radius: 999px; padding: .25rem .9rem; font-weight: 700;
+    letter-spacing: .04em; font-size: .85rem;
+  }
+  body.theme-rentree .rentree-hero h1 { color: #23405E; margin: 1rem 0 .5rem; }
+  body.theme-rentree .rentree-hero p { max-width: 36rem; margin: .5rem auto; color: #3A332A; }
+  body.theme-rentree .rentree-btn {
+    display: block; width: 100%; max-width: 26rem; margin: .6rem auto;
+    padding: .85rem 1rem; border: none; border-radius: 14px;
+    font-size: 1rem; font-weight: 700; cursor: pointer; color: #fff;
+  }
+  body.theme-rentree .rentree-btn-sankerbou { background: #C65D3B; }
+  body.theme-rentree .rentree-btn-boutique { background: #0B6B46; }
+  body.theme-rentree .rentree-btn-assistant { background: #D99B4E; color: #3A2A12; }
+</style>
 </head>
-<body class="antialiased selection:bg-sandgold/35 selection:text-ink">
+<body class="theme-rentree antialiased selection:bg-sandgold/35 selection:text-ink">
 
     <!-- ==================== BARRE D'ANNONCE ==================== -->
     <div class="bg-ink text-logo text-[11px] sm:text-xs py-2 px-4 text-center font-semibold border-b border-ink">
@@ -386,6 +420,19 @@
     </header>
 
     <main>
+<div class="rentree-bandeau">📚 Spécial Rentrée • Magoudjou, Moroni — Retrait gratuit &amp; livraison dès 30 000 KMF • Packs scolaires</div>
+
+<section class="rentree-hero">
+  <span class="rentree-badge">📚 SPÉCIAL RENTRÉE • GRANDE COMORE</span>
+  <h1>La rentrée de Dirlo au CE1 🖋️</h1>
+  <p>C'est le grand jour de la rentrée ! Aujourd'hui, Dirlo entre au cours élémentaire première année.</p>
+  <p>Ce matin, il s'est réveillé très tôt. Il a enfilé ses beaux habits neufs et a vérifié son cartable : sa trousse, ses cahiers et son livre de lecture sont bien rangés à l'intérieur. Le cœur battant, il marche vers l'école aux côtés de sa maman.</p>
+  <!-- TODO activation : lien « Les Cinq Fils de Sankerbou », illustration héros, assistant liste scolaire -->
+  <button class="rentree-btn rentree-btn-sankerbou" type="button">📚 Les Cinq Fils de Sankerbou</button>
+  <button class="rentree-btn rentree-btn-boutique" type="button" onclick="document.querySelector('#boutique')?.scrollIntoView({behavior:'smooth'})">Découvrir la boutique →</button>
+  <button class="rentree-btn rentree-btn-assistant" type="button">✨ Assistant liste scolaire</button>
+</section>
+
         <!-- ==================== SECTION HÉROÏQUE ==================== -->
         <section id="accueil" class="relative bg-sandgold-light/70 border-b-2 border-ink dot-grid overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
