@@ -903,7 +903,7 @@
   // Espace Pré-com : choix nourriture / vêtements.
   // Ajouter un produit nourriture = ajouter une ligne dans cette liste.
   var PRECOM_NOURRITURE = [
-    { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000 }
+    { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000, image: 'images/mkatre-wa-foutra.webp' }
   ];
   var precomQty = {};
   function ouvrirPrecom(vue, sansHistorique){
@@ -926,7 +926,9 @@
     if (!grid) return;
     grid.innerHTML = PRECOM_NOURRITURE.map(function(p){
       var q = precomQty[p.id] || 1;
-      return '<div class="uhuzo-card bg-white rounded-md p-6">'
+      return '<div class="uhuzo-card bg-white rounded-md overflow-hidden">'
+        + (p.image ? '<img src="' + p.image + '" alt="' + p.name + '" class="w-full aspect-[4/3] object-cover" loading="lazy">' : '')
+        + '<div class="p-6">'
         + '<p class="text-xl font-extrabold text-ink">' + p.name + '</p>'
         + '<p class="text-sm text-ink/70 mt-1">' + p.detail + '</p>'
         + '<p class="text-lg font-extrabold text-emeraldbrand mt-3">' + fmtPrecom(p.priceKMF) + ' <span class="text-sm font-bold text-ink/60">/ lot</span></p>'
@@ -936,7 +938,7 @@
         + '<button type="button" aria-label="Plus" onclick="precomQtyChange(\'' + p.id + '\',1)" class="w-10 h-10 rounded-md bg-white border-[1.5px] border-ink font-extrabold">+</button>'
         + '</div>'
         + '<button type="button" onclick="ajouterPrecomNourriture(\'' + p.id + '\')" class="uhuzo-btn w-full mt-4 py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm">Ajouter au panier — ' + fmtPrecom(p.priceKMF * q) + '</button>'
-        + '</div>';
+        + '</div></div>';
     }).join('');
   }
   function precomQtyChange(id, delta){
