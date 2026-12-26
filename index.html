@@ -783,7 +783,6 @@
                     </div>
                 </div>
                 <div id="precom-nourriture" class="hidden max-w-3xl mx-auto">
-                    <button type="button" onclick="ouvrirPrecom('choix')" class="uhuzo-btn px-4 py-2 rounded-md bg-white border-[1.5px] border-ink text-xs font-bold mb-6">← Pré-commande</button>
                     <div class="text-center mb-8">
                         <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">🍽️ Pré-commande nourriture</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos spécialités en pré-commande</h2>
@@ -792,7 +791,6 @@
                     <div id="precom-nourriture-grid" class="grid sm:grid-cols-2 gap-4"></div>
                 </div>
                 <div id="precom-vetements" class="hidden">
-                    <button type="button" onclick="ouvrirPrecom('choix')" class="uhuzo-btn px-4 py-2 rounded-md bg-white border-[1.5px] border-ink text-xs font-bold mb-6">← Pré-commande</button>
 
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">
@@ -908,12 +906,15 @@
     { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000 }
   ];
   var precomQty = {};
-  function ouvrirPrecom(vue){
+  function ouvrirPrecom(vue, sansHistorique){
     ['choix','nourriture','vetements'].forEach(function(v){
       var el = document.getElementById('precom-' + v);
       if (el) el.classList.toggle('hidden', v !== vue);
     });
     if (vue === 'nourriture') renderPrecomNourriture();
+    if (!sansHistorique && vue !== 'choix') {
+      history.pushState({uhuzo:true, view:'section', section:'precommande', precom:vue, depth:2}, '', '#precommande-' + vue);
+    }
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function fmtPrecom(kmf){
@@ -3643,6 +3644,8 @@
         function navParseHash(hash) {
             const h = String(hash || '').replace(/^#/, '');
             if (NAV_SECTIONS.includes(h)) return { view: 'section', section: h };
+            if (h === 'precommande-nourriture' || h === 'precommande-vetements')
+                return { view: 'section', section: 'precommande', precom: h.replace('precommande-', '') };
             const m = h.match(/^produit-(.+)$/);
             if (m) return { view: 'produit', productId: m[1] };
             if (h === 'panier') return { view: 'panier' };
@@ -3684,6 +3687,8 @@
                     // la section visée reste masquée et le bouton ne mène nulle part.
                     document.body.classList.toggle('espace-aid', state.section === 'aid');
                     document.body.classList.toggle('espace-precom', state.section === 'precommande');
+                    if (state.section === 'precommande' && typeof ouvrirPrecom === 'function')
+                        ouvrirPrecom(state.precom || 'choix', true);
                     hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     navLockBody(false);
                     const el = document.getElementById(state.section);
