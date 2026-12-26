@@ -955,7 +955,7 @@
         + '</div></div></div></article>';
     }).join('');
   }
-  function ouvrirDetailNourriture(id){
+  function ouvrirDetailNourriture(id, sansHistorique){
     var p = PRECOM_NOURRITURE.find(function(x){ return x.id === id; });
     if (!p) return;
     fermerDetailNourriture(true);
@@ -985,15 +985,20 @@
     overlay.addEventListener('click', function(e){ if (e.target === overlay) fermerDetailNourriture(); });
     document.body.appendChild(overlay);
     document.body.style.overflow = 'hidden';
+    if (!sansHistorique) {
+      history.pushState({uhuzo:true, view:'section', section:'precommande', precom:'nourriture', detailNourriture:id, depth:3}, '', '#precommande-nourriture-detail');
+    }
   }
   function fermerDetailNourriture(sansHistorique){
     var overlay = document.getElementById('detail-nourriture');
-    if (overlay) overlay.remove();
+    if (!overlay) return;
+    if (!sansHistorique && history.state && history.state.detailNourriture) { history.back(); return; }
+    overlay.remove();
     document.body.style.overflow = '';
   }
   function precomQtyChange(id, delta, dansDetail){
     precomQty[id] = Math.max(1, (precomQty[id] || 1) + delta);
-    if (dansDetail) ouvrirDetailNourriture(id); else renderPrecomNourriture();
+    if (dansDetail) ouvrirDetailNourriture(id, true); else renderPrecomNourriture();
   }
   function ajouterPrecomNourriture(id, qteForcee){
     var p = PRECOM_NOURRITURE.find(function(x){ return x.id === id; });
@@ -3696,6 +3701,8 @@
         function navParseHash(hash) {
             const h = String(hash || '').replace(/^#/, '');
             if (NAV_SECTIONS.includes(h)) return { view: 'section', section: h };
+            if (h === 'precommande-nourriture-detail')
+                return { view: 'section', section: 'precommande', precom: 'nourriture', detailNourriture: 'mkatre-wa-foutra' };
             if (h === 'precommande-nourriture' || h === 'precommande-vetements')
                 return { view: 'section', section: 'precommande', precom: h.replace('precommande-', '') };
             const m = h.match(/^produit-(.+)$/);
@@ -3741,6 +3748,10 @@
                     document.body.classList.toggle('espace-precom', state.section === 'precommande');
                     if (state.section === 'precommande' && typeof ouvrirPrecom === 'function')
                         ouvrirPrecom(state.precom || 'choix', true);
+                    if (typeof fermerDetailNourriture === 'function') {
+                        if (state.detailNourriture) ouvrirDetailNourriture(state.detailNourriture, true);
+                        else fermerDetailNourriture(true);
+                    }
                     hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     navLockBody(false);
                     const el = document.getElementById(state.section);
