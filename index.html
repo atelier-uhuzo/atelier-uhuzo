@@ -487,8 +487,11 @@
   var aidScrollAvant = 0;
   function ouvrirEspaceAid(){
     aidScrollAvant = window.scrollY || 0;
-    document.body.classList.add('espace-aid');
-    if(location.hash !== '#aid') history.pushState({uhuzo:true,view:'section',section:'aid',depth:1},'','#aid');
+    if (window.navGoSection) { window.navGoSection('aid'); }
+    else {
+      document.body.classList.add('espace-aid');
+      if(location.hash !== '#aid') history.pushState({uhuzo:true,view:'section',section:'aid',depth:1},'','#aid');
+    }
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function retourPagePrecedente(){
@@ -496,6 +499,7 @@
     else { fermerEspaceAid(); }
   }
   function fermerEspaceAid(){
+    if (window.navGoSection) { window.navGoSection('accueil'); return; }
     document.body.classList.remove('espace-aid');
     if(location.hash === '#aid') history.pushState({uhuzo:true,view:'section',section:'accueil',depth:1},'','#accueil');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -2918,7 +2922,7 @@
             document.getElementById('drawer-count').textContent = `(${totalQty})`;
             // En €, le total est la somme des prix unitaires € affichés,
             // pour que 25 € + 30 € fasse bien 55 € (et non 56 €).
-            const eurSubtotal = cart.reduce((sum, i) => sum + Math.round(i.price / EUR_RATE) * i.qty, 0);
+            const eurSubtotal = cart.reduce((sum, i) => sum + Math.round(i.priceKMF / EUR_RATE) * i.qty, 0);
             const eurTotal = eurSubtotal + (shipping === 0 ? 0 : Math.round(shipping / EUR_RATE));
             const fmtSubtotal = currentCurrency === 'EUR' ? eurSubtotal + ' €' : formatPrice(subtotal);
             const fmtTotal = currentCurrency === 'EUR' ? eurTotal + ' €' : formatPrice(total);
@@ -3660,6 +3664,14 @@
                 navCurrent = { view: 'section', section: parsedHash.section,
                                depth: navCurrent.depth || 0, scrollY: window.scrollY || 0 };
             }
+            if (document.body.classList.contains('espace-aid')
+                && state.view === 'section' && state.section !== 'aid') {
+                document.body.classList.remove('espace-aid');
+                if (navCurrent && navCurrent.view === 'section' && navCurrent.section === state.section) {
+                    navApply({ ...state, depth: navCurrent.depth || 0 }, { smooth: false });
+                    return;
+                }
+            }
             const next = { ...state };
             if (navCurrent && navKey(navCurrent) === navKey(next) && !opts.replace) {
                 if (next.view === 'section') {
@@ -3723,6 +3735,7 @@
         function goToSection(section) {
             if (NAV_SECTIONS.includes(section)) navNavigate({ view: 'section', section });
         }
+        window.navGoSection = goToSection;
 
         // Retour / Suivant du navigateur ou du téléphone
         window.addEventListener('popstate', (e) => {
