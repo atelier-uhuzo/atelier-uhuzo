@@ -488,7 +488,7 @@
   function ouvrirEspaceAid(){
     aidScrollAvant = window.scrollY || 0;
     document.body.classList.add('espace-aid');
-    if(location.hash !== '#aid') history.pushState(null,'','#aid');
+    if(location.hash !== '#aid') history.pushState({uhuzo:true,view:'section',section:'aid',depth:1},'','#aid');
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function retourPagePrecedente(){
@@ -497,7 +497,7 @@
   }
   function fermerEspaceAid(){
     document.body.classList.remove('espace-aid');
-    if(location.hash === '#aid') history.pushState(null,'','#accueil');
+    if(location.hash === '#aid') history.pushState({uhuzo:true,view:'section',section:'accueil',depth:1},'','#accueil');
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function majPrixAid(){
@@ -3511,7 +3511,7 @@
         // Retour sort normalement. Fermer via ✕ / fond / Échap équivaut
         // à Retour, pour ne pas laisser d'entrées fantômes.
         // NAV-START
-        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact'];
+        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact', 'aid'];
         let navCurrent = null;   // {view, section, productId, depth, scrollY}
         let navApplying = false; // vrai pendant l'application d'un état (anti-boucle)
         let navScrollSavedAt = 0;
