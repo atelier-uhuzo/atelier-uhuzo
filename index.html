@@ -2916,17 +2916,23 @@
             }
             updateFloatingCartVisibility(totalQty);
             document.getElementById('drawer-count').textContent = `(${totalQty})`;
-            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            // En €, le total est la somme des prix unitaires € affichés,
+            // pour que 25 € + 30 € fasse bien 55 € (et non 56 €).
+            const eurSubtotal = cart.reduce((sum, i) => sum + Math.round(i.price / EUR_RATE) * i.qty, 0);
+            const eurTotal = eurSubtotal + (shipping === 0 ? 0 : Math.round(shipping / EUR_RATE));
+            const fmtSubtotal = currentCurrency === 'EUR' ? eurSubtotal + ' €' : formatPrice(subtotal);
+            const fmtTotal = currentCurrency === 'EUR' ? eurTotal + ' €' : formatPrice(total);
+            document.getElementById('cart-subtotal').textContent = fmtSubtotal;
             document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Gratuit' : formatPrice(shipping);
-            document.getElementById('cart-total').textContent = formatPrice(total);
-            document.getElementById('co-total-display').textContent = formatPrice(total);
+            document.getElementById('cart-total').textContent = fmtTotal;
+            document.getElementById('co-total-display').textContent = fmtTotal;
             document.getElementById('btn-open-checkout').disabled = cart.length === 0;
 
             const activePaymentInput = document.querySelector('input[name="paymentMethod"]:checked');
             const checkoutModal = document.getElementById('checkout-modal');
             if (activePaymentInput && checkoutModal && !checkoutModal.classList.contains('hidden')) {
                 const amountEl = document.getElementById('payment-exact-amount');
-                if (amountEl) amountEl.textContent = formatPrice(total);
+                if (amountEl) amountEl.textContent = fmtTotal;
             }
 
             const container = document.getElementById('cart-items');
@@ -3641,8 +3647,18 @@
             // sans ça, l'entrée d'historique #aid était écrasée par
             // l'ancienne section et le retour ramenait à l'accueil.
             if (document.body.classList.contains('espace-aid')
-                && (!navCurrent || navCurrent.view !== 'section' || navCurrent.section !== 'aid')) {
+                && (!navCurrent || (navCurrent.view === 'section' && navCurrent.section !== 'aid'))) {
                 navCurrent = { view: 'section', section: 'aid', depth: 1, scrollY: 0 };
+            }
+            // Chaque espace est indépendant : si l'adresse dit une autre
+            // section que celle mémorisée (ex. retour à l'accueil après
+            // l'espace Aïd), l'écran courant est celui de l'adresse,
+            // sinon le retour depuis une fiche rouvrait l'espace Aïd.
+            const parsedHash = navParseHash(location.hash);
+            if (parsedHash.view === 'section' && navCurrent && navCurrent.view === 'section'
+                && navCurrent.section !== parsedHash.section) {
+                navCurrent = { view: 'section', section: parsedHash.section,
+                               depth: navCurrent.depth || 0, scrollY: window.scrollY || 0 };
             }
             const next = { ...state };
             if (navCurrent && navKey(navCurrent) === navKey(next) && !opts.replace) {
