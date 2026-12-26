@@ -3637,6 +3637,13 @@
         // Navigation demandée par l'utilisateur (clic) : pousse une entrée,
         // sauf si on est déjà sur cet écran (pas de doublon).
         function navNavigate(state, opts = {}) {
+            // Depuis l'espace Aïd, l'écran courant EST l'espace Aïd :
+            // sans ça, l'entrée d'historique #aid était écrasée par
+            // l'ancienne section et le retour ramenait à l'accueil.
+            if (document.body.classList.contains('espace-aid')
+                && (!navCurrent || navCurrent.view !== 'section' || navCurrent.section !== 'aid')) {
+                navCurrent = { view: 'section', section: 'aid', depth: 1, scrollY: 0 };
+            }
             const next = { ...state };
             if (navCurrent && navKey(navCurrent) === navKey(next) && !opts.replace) {
                 if (next.view === 'section') {
