@@ -484,10 +484,16 @@
                     <a href="#atelier" class="hover:text-emeraldbrand transition">Notre Atelier</a>
                 </nav>
 <script>
+  var aidScrollAvant = 0;
   function ouvrirEspaceAid(){
+    aidScrollAvant = window.scrollY || 0;
     document.body.classList.add('espace-aid');
     if(location.hash !== '#aid') history.pushState(null,'','#aid');
     window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function retourPagePrecedente(){
+    if (history.length > 1 && location.hash === '#aid') { history.back(); }
+    else { fermerEspaceAid(); }
   }
   function fermerEspaceAid(){
     document.body.classList.remove('espace-aid');
@@ -503,7 +509,11 @@
     });
   }
   window.addEventListener('popstate', function(){
+    var etaitAid = document.body.classList.contains('espace-aid');
     document.body.classList.toggle('espace-aid', location.hash === '#aid');
+    if (etaitAid && location.hash !== '#aid') {
+      setTimeout(function(){ window.scrollTo(0, aidScrollAvant); }, 50);
+    }
   });
   if(location.hash === '#aid') document.body.classList.add('espace-aid');
 </script>
@@ -569,6 +579,7 @@
   </div>
 </section>
 <section class="ramadan-collections" id="collections-ramadan">
+  <button class="aid-retour" type="button" onclick="retourPagePrecedente()">← Retour</button>
   <h2>🕌 NOS COLLECTIONS RAMADAN</h2>
   <div id="aid-products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6" style="max-width:56rem;margin:0 auto;text-align:left"></div>
 </section>
