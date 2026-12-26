@@ -334,7 +334,7 @@
   body.theme-ramadan .ramadan-decor .deco-droite { position:absolute; top:0; right:-7%; }
 
   /* Espace Aïd séparé de l'accueil (demande Ha 2026-12-26) */
-  body.theme-ramadan .ramadan-collections { display:none; }
+  body.theme-ramadan:not(.espace-aid) .ramadan-collections { display:none !important; }
   body.theme-ramadan.espace-aid .ramadan-collections { display:block; }
   body.theme-ramadan.espace-aid .ramadan-hero,
   body.theme-ramadan.espace-aid main { display:none !important; }
