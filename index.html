@@ -764,6 +764,35 @@
         <!-- ==================== SECTION PRÉ-COMMANDE SUR-MESURE (PANTALONS UNIQUEMENT) ==================== -->
         <section id="precommande" class="bg-sandgold-light/85 border-t-2 border-ink dot-grid py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="precom-choix" class="max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">Pré-commande</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Que souhaitez-vous pré-commander ?</h2>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <button type="button" onclick="ouvrirPrecom('nourriture')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-white p-6 flex items-center justify-between gap-4">
+                            <span><span class="block text-xl font-extrabold text-ink">🍽️ Pré-commande nourriture</span>
+                            <span class="block text-sm text-ink/70 mt-1">Mkatre wa foutra et spécialités à venir</span></span>
+                            <span class="text-2xl font-extrabold text-emeraldbrand">→</span>
+                        </button>
+                        <button type="button" onclick="ouvrirPrecom('vetements')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-white p-6 flex items-center justify-between gap-4">
+                            <span><span class="block text-xl font-extrabold text-ink">👖 Pré-commande vêtements</span>
+                            <span class="block text-sm text-ink/70 mt-1">Pantalon traditionnel sur-mesure</span></span>
+                            <span class="text-2xl font-extrabold text-emeraldbrand">→</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="precom-nourriture" class="hidden max-w-3xl mx-auto">
+                    <button type="button" onclick="ouvrirPrecom('choix')" class="uhuzo-btn px-4 py-2 rounded-md bg-white border-[1.5px] border-ink text-xs font-bold mb-6">← Pré-commande</button>
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">🍽️ Pré-commande nourriture</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos spécialités en pré-commande</h2>
+                    </div>
+                    <div id="precom-nourriture-grid" class="grid sm:grid-cols-2 gap-4"></div>
+                </div>
+                <div id="precom-vetements" class="hidden">
+                    <button type="button" onclick="ouvrirPrecom('choix')" class="uhuzo-btn px-4 py-2 rounded-md bg-white border-[1.5px] border-ink text-xs font-bold mb-6">← Pré-commande</button>
+
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">
                         ✂️ Confection sur-mesure • <span id="po-header-price">Adulte : 10 000 KMF (≈ 20 €) • Enfant : 7 500 KMF (≈ 15 €)</span>
@@ -867,9 +896,62 @@
                         </div>
                     </form>
                 </div>
+                </div>
             </div>
         </section>
 
+<script>
+  // Espace Pré-com : choix nourriture / vêtements.
+  // Ajouter un produit nourriture = ajouter une ligne dans cette liste.
+  var PRECOM_NOURRITURE = [
+    { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000 }
+  ];
+  var precomQty = {};
+  function ouvrirPrecom(vue){
+    ['choix','nourriture','vetements'].forEach(function(v){
+      var el = document.getElementById('precom-' + v);
+      if (el) el.classList.toggle('hidden', v !== vue);
+    });
+    if (vue === 'nourriture') renderPrecomNourriture();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function fmtPrecom(kmf){
+    return (typeof formatPrice === 'function') ? formatPrice(kmf)
+      : kmf.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' KMF';
+  }
+  function renderPrecomNourriture(){
+    var grid = document.getElementById('precom-nourriture-grid');
+    if (!grid) return;
+    grid.innerHTML = PRECOM_NOURRITURE.map(function(p){
+      var q = precomQty[p.id] || 1;
+      return '<div class="uhuzo-card bg-white rounded-md p-6">'
+        + '<p class="text-xl font-extrabold text-ink">' + p.name + '</p>'
+        + '<p class="text-sm text-ink/70 mt-1">' + p.detail + '</p>'
+        + '<p class="text-lg font-extrabold text-emeraldbrand mt-3">' + fmtPrecom(p.priceKMF) + ' <span class="text-sm font-bold text-ink/60">/ lot</span></p>'
+        + '<div class="flex items-center gap-3 mt-4">'
+        + '<button type="button" aria-label="Moins" onclick="precomQtyChange(\'' + p.id + '\',-1)" class="w-10 h-10 rounded-md bg-white border-[1.5px] border-ink font-extrabold">−</button>'
+        + '<strong class="min-w-[2rem] text-center">' + q + ' lot' + (q > 1 ? 's' : '') + '</strong>'
+        + '<button type="button" aria-label="Plus" onclick="precomQtyChange(\'' + p.id + '\',1)" class="w-10 h-10 rounded-md bg-white border-[1.5px] border-ink font-extrabold">+</button>'
+        + '</div>'
+        + '<button type="button" onclick="ajouterPrecomNourriture(\'' + p.id + '\')" class="uhuzo-btn w-full mt-4 py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm">Ajouter au panier — ' + fmtPrecom(p.priceKMF * q) + '</button>'
+        + '</div>';
+    }).join('');
+  }
+  function precomQtyChange(id, delta){
+    precomQty[id] = Math.max(1, (precomQty[id] || 1) + delta);
+    renderPrecomNourriture();
+  }
+  function ajouterPrecomNourriture(id){
+    var p = PRECOM_NOURRITURE.find(function(x){ return x.id === id; });
+    if (!p || typeof cart === 'undefined') return;
+    var q = precomQty[id] || 1;
+    cart.push({ id: 'PO-NOURRITURE-' + Date.now(), name: 'Pré-commande ' + p.name + ' (' + p.detail + ')',
+                priceKMF: p.priceKMF, size: p.detail, color: '', note: '', isPreorder: true, qty: q });
+    if (typeof updateCartUI === 'function') updateCartUI();
+    if (typeof showToast === 'function') showToast(p.name + ' ajouté au panier !');
+    if (typeof toggleCart === 'function') toggleCart(true);
+  }
+</script>
         <!-- ==================== SECTION NOTRE ATELIER ==================== -->
         <section id="atelier" class="bg-emeraldbrand text-cream border-y-2 border-ink dot-grid-light py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
@@ -2523,6 +2605,7 @@
                 kmfBtn.className = 'px-2.5 py-1 rounded-md text-ink/70 hover:text-ink transition';
             }
             document.getElementById('hero-price').textContent = formatPrice(7500);
+            if (typeof renderPrecomNourriture === 'function') renderPrecomNourriture();
             document.getElementById('po-header-price').textContent = curr === 'EUR'
                 ? 'Adulte : 20 € • Enfant : 15 €'
                 : 'Adulte : 10 000 KMF (≈ 20 €) • Enfant : 7 500 KMF (≈ 15 €)';
