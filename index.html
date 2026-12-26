@@ -327,6 +327,11 @@
   /* Décoration Ramadan : image lanternes/croissant de Ha (2026-12-26) */
   body.theme-ramadan .ramadan-decor img { width:100%; display:block; }
   body.theme-ramadan .ramadan-hero > *:not(.ramadan-decor) { position:relative; z-index:1; }
+
+  /* Lanternes collées en haut et écartées vers les bords (demande Ha 2026-12-26) */
+  body.theme-ramadan .ramadan-decor img { width:54%; max-width:none; }
+  body.theme-ramadan .ramadan-decor .deco-gauche { position:absolute; top:0; left:-6%; }
+  body.theme-ramadan .ramadan-decor .deco-droite { position:absolute; top:0; right:-6%; }
 </style>
 
 <style>
@@ -495,7 +500,7 @@
 
 <div class="ramadan-bandeau">🌙 RAMADAN MOUBARAK • Magoudjou, Moroni<small>Retrait gratuit • Livraison Moroni &amp; France • Commandes Aïd</small></div>
 <section class="ramadan-hero">
-  <div class="ramadan-decor" aria-hidden="true"><img src="images/deco-ramadan-lanternes.webp" alt=""></div>
+  <div class="ramadan-decor" aria-hidden="true"><img class="deco-gauche" src="images/deco-ramadan-gauche.webp" alt=""><img class="deco-droite" src="images/deco-ramadan-droite.webp" alt=""></div>
   <span class="ramadan-badge">🌙 SPÉCIAL RAMADAN &amp; AÏD • MORONI</span>
   <h1>L'élégance du <span class="ramadan-vert">Ramadan</span> &amp; <span class="ramadan-souligne">de l'Aïd</span></h1>
   <p>Préparez vos tenues pour la prière et l'Aïd avec Atelier Uhuzo. Des coupes amples, des broderies soignées et des tissus respirants pour la Grande Comore. Payez par Holo ou Espèces.</p>
