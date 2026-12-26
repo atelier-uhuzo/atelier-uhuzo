@@ -176,6 +176,17 @@
             #products-grid .product-badge, #aid-products-grid .product-badge { top: 0.35rem; padding: 0.12rem 0.35rem; font-size: 8px; }
             #products-grid .product-badge-left, #aid-products-grid .product-badge-left { left: 0.35rem; }
             #products-grid .product-badge-right, #aid-products-grid .product-badge-right { right: 0.35rem; }
+            #precom-nourriture-grid { gap: 0.65rem; }
+            #precom-nourriture-grid article { box-shadow: 2px 2px 0 #161616; }
+            #precom-nourriture-grid article > div:first-child { padding: 0.45rem; }
+            #precom-nourriture-grid article > div:last-child { padding: 0.6rem; gap: 0.45rem; }
+            #precom-nourriture-grid .product-category { display: none; }
+            #precom-nourriture-grid .product-desc { font-size: 11px; line-height: 1.35; }
+            #precom-nourriture-grid h3 { font-size: 13px; line-height: 1.25; }
+            #precom-nourriture-grid .product-price { font-size: 15px; }
+            #precom-nourriture-grid .product-badge { top: 0.35rem; padding: 0.12rem 0.35rem; font-size: 8px; }
+            #precom-nourriture-grid .product-badge-left { left: 0.35rem; }
+            #precom-nourriture-grid .product-badge-right { right: 0.35rem; }
             #products-grid button, #aid-products-grid button { min-height: 40px; font-size: 11px; padding-top: 0.35rem; padding-bottom: 0.35rem; }
             .cat-btn { font-size: 13px; }
             /* Champs : 16px pour éviter le zoom automatique iOS, hauteur confortable */
@@ -788,7 +799,7 @@
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos spécialités en pré-commande</h2>
                         <p class="text-sm font-bold text-emeraldbrand mt-2">⚠️ Limite : 10 commandes nourriture par jour</p>
                     </div>
-                    <div id="precom-nourriture-grid" class="grid sm:grid-cols-2 gap-4"></div>
+                    <div id="precom-nourriture-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
                 </div>
                 <div id="precom-vetements" class="hidden">
 
@@ -926,20 +937,27 @@
     if (!grid) return;
     grid.innerHTML = PRECOM_NOURRITURE.map(function(p){
       var q = precomQty[p.id] || 1;
-      return '<div class="uhuzo-card bg-white rounded-md overflow-hidden">'
-        + (p.image ? '<img src="' + p.image + '" alt="' + p.name + '" class="w-full aspect-[4/3] object-cover" loading="lazy">' : '')
-        + '<div class="p-6">'
-        + '<p class="text-xl font-extrabold text-ink">' + p.name + '</p>'
-        + '<p class="text-sm text-ink/70 mt-1">' + p.detail + '</p>'
-        + (p.description ? '<p class="text-sm text-ink/70 mt-2 leading-relaxed">' + p.description + '</p>' : '')
-        + '<p class="text-lg font-extrabold text-emeraldbrand mt-3">' + fmtPrecom(p.priceKMF) + ' <span class="text-sm font-bold text-ink/60">/ lot</span></p>'
-        + '<div class="flex items-center gap-3 mt-4">'
-        + '<button type="button" aria-label="Moins" onclick="precomQtyChange(\'' + p.id + '\',-1)" class="w-10 h-10 rounded-md bg-white border-[1.5px] border-ink font-extrabold">−</button>'
-        + '<strong class="min-w-[2rem] text-center">' + q + ' lot' + (q > 1 ? 's' : '') + '</strong>'
-        + '<button type="button" aria-label="Plus" onclick="precomQtyChange(\'' + p.id + '\',1)" class="w-10 h-10 rounded-md bg-white border-[1.5px] border-ink font-extrabold">+</button>'
+      return '<article class="uhuzo-card uhuzo-card-hover bg-white rounded-md overflow-hidden flex flex-col">'
+        + '<div class="relative p-4 bg-cream border-b-[1.5px] border-ink">'
+        + '<span class="product-badge product-badge-left absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink bg-sandgold-light text-ink">Pré-commande</span>'
+        + '<span class="product-badge product-badge-right absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink bg-emeraldbrand text-logo">Nourriture</span>'
+        + '<div class="aspect-[4/4.2] flex items-center justify-center">'
+        + (p.image ? '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy" class="w-full h-full object-contain rounded-sm">' : '')
+        + '</div></div>'
+        + '<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>'
+        + '<p class="product-category text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">Nourriture · ' + p.detail + '</p>'
+        + '<h3 class="font-extrabold text-sm sm:text-base text-ink leading-snug mt-0.5">' + p.name + '</h3>'
+        + (p.description ? '<p class="product-desc text-xs text-ink/70 mt-1">' + p.description + '</p>' : '')
         + '</div>'
-        + '<button type="button" onclick="ajouterPrecomNourriture(\'' + p.id + '\')" class="uhuzo-btn w-full mt-4 py-3.5 rounded-md bg-emeraldbrand text-logo font-bold text-sm">Ajouter au panier — ' + fmtPrecom(p.priceKMF * q) + '</button>'
-        + '</div></div>';
+        + '<div class="space-y-2.5 pt-2 border-t border-ink/10">'
+        + '<p class="product-price font-logo text-lg font-bold text-emeraldbrand">' + fmtPrecom(p.priceKMF) + ' <span class="text-[11px] font-bold text-ink/60">/ lot</span></p>'
+        + '<div class="flex items-center justify-between">'
+        + '<button type="button" aria-label="Moins" onclick="precomQtyChange(\'' + p.id + '\',-1)" class="w-8 h-8 rounded-md bg-white border-[1.5px] border-ink font-extrabold">−</button>'
+        + '<strong class="text-xs text-center">' + q + ' lot' + (q > 1 ? 's' : '') + '</strong>'
+        + '<button type="button" aria-label="Plus" onclick="precomQtyChange(\'' + p.id + '\',1)" class="w-8 h-8 rounded-md bg-white border-[1.5px] border-ink font-extrabold">+</button>'
+        + '</div>'
+        + '<button type="button" onclick="ajouterPrecomNourriture(\'' + p.id + '\')" class="uhuzo-btn w-full py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter — ' + fmtPrecom(p.priceKMF * q) + '</button>'
+        + '</div></div></article>';
     }).join('');
   }
   function precomQtyChange(id, delta){
