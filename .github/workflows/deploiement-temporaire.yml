@@ -1,0 +1,38 @@
+name: Deploiement temporaire du site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire le zip et copier le contenu a la racine
+        run: |
+          set -e
+          test -f atelier-uhuzo-site.zip
+          rm -rf /tmp/site-a-deployer-extrait
+          mkdir -p /tmp/site-a-deployer-extrait
+          unzip -o atelier-uhuzo-site.zip -d /tmp/site-a-deployer-extrait
+          find /tmp/site-a-deployer-extrait -maxdepth 2 | sort
+          SRC=/tmp/site-a-deployer-extrait/site-a-deployer
+          test -f "$SRC/index.html"
+          echo "Occurrences Ce matin : $(grep -c 'Ce matin' "$SRC/index.html" || true)"
+          echo "Occurrences sa maman : $(grep -c 'sa maman' "$SRC/index.html" || true)"
+          grep -o 'grand jour de la rentr[^<]*' "$SRC/index.html" | head -5 || true
+          cp -a "$SRC"/. ./
+          rm -f atelier-uhuzo-site.zip
+          rm -rf site-a-deployer
+          rm -f .github/workflows/deploiement-temporaire.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploiement du site Atelier Uhuzo - mode La Rentree rectifie"
+          git push
