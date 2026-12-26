@@ -951,7 +951,7 @@
     if (!p || typeof cart === 'undefined') return;
     var q = precomQty[id] || 1;
     cart.push({ id: 'PO-NOURRITURE-' + Date.now(), name: 'Pré-commande ' + p.name + ' (' + p.detail + ')',
-                priceKMF: p.priceKMF, size: p.detail, color: '', note: '', isPreorder: true, isFoodPreorder: true, foodId: p.id, qty: q });
+                priceKMF: p.priceKMF, size: p.detail, color: '', note: '', isPreorder: true, isFoodPreorder: true, foodId: p.id, imageUrl: p.image || '', qty: q });
     if (typeof updateCartUI === 'function') updateCartUI();
     if (typeof showToast === 'function') showToast(p.name + ' ajouté au panier !');
     if (typeof toggleCart === 'function') toggleCart(true);
