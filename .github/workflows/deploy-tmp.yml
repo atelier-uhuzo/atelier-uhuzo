@@ -1,0 +1,25 @@
+name: deploy-tmp
+on:
+  push:
+    paths: ['.github/workflows/deploy-tmp.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o atelier-uhuzo-site.zip -d _tmp
+          ls -la _tmp
+          if [ -d "_tmp/site-a-deployer" ]; then SRC="_tmp/site-a-deployer"; else SRC=$(find _tmp -type d -name site-a-deployer | head -1); fi
+          echo "SRC=$SRC"
+          test -n "$SRC"
+          cp -a "$SRC"/. .
+          rm -rf _tmp site-a-deployer atelier-uhuzo-site.zip .github/workflows/deploy-tmp.yml
+          git config user.name "atelier-uhuzo"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Deploy site Ramadan decoration lanternes" || echo nothing
+          git push
