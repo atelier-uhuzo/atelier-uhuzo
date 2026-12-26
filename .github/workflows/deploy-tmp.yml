@@ -1,0 +1,28 @@
+name: deploy-tmp
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-tmp.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire le zip et copier le site a la racine
+        run: |
+          set -e
+          unzip -o atelier-uhuzo-site.zip
+          ls -la
+          test -d site-a-deployer
+          cp -a site-a-deployer/. .
+          rm -rf site-a-deployer atelier-uhuzo-site.zip .github/workflows/deploy-tmp.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "atelier-uhuzo"
+          git config user.email "atelier-uhuzo@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deployer le site Ramadan, badge sans Moroni et retour corrige" || echo "Rien a valider"
+          git push
