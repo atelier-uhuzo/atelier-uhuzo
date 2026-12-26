@@ -903,7 +903,7 @@
   // Espace Pré-com : choix nourriture / vêtements.
   // Ajouter un produit nourriture = ajouter une ligne dans cette liste.
   var PRECOM_NOURRITURE = [
-    { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000, image: 'images/mkatre-wa-foutra.webp' }
+    { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000, image: 'images/mkatre-wa-foutra.webp', description: 'Pain traditionnel comorien au lait de coco et graines de sésame. Moelleux à cœur et légèrement doré, parfait pour accompagner vos viandes en sauce ou à déguster nature.' }
   ];
   var precomQty = {};
   function ouvrirPrecom(vue, sansHistorique){
@@ -931,6 +931,7 @@
         + '<div class="p-6">'
         + '<p class="text-xl font-extrabold text-ink">' + p.name + '</p>'
         + '<p class="text-sm text-ink/70 mt-1">' + p.detail + '</p>'
+        + (p.description ? '<p class="text-sm text-ink/70 mt-2 leading-relaxed">' + p.description + '</p>' : '')
         + '<p class="text-lg font-extrabold text-emeraldbrand mt-3">' + fmtPrecom(p.priceKMF) + ' <span class="text-sm font-bold text-ink/60">/ lot</span></p>'
         + '<div class="flex items-center gap-3 mt-4">'
         + '<button type="button" aria-label="Moins" onclick="precomQtyChange(\'' + p.id + '\',-1)" class="w-10 h-10 rounded-md bg-white border-[1.5px] border-ink font-extrabold">−</button>'
