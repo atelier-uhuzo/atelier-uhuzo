@@ -356,6 +356,16 @@
     border:2px solid #161616; border-radius:12px; font-weight:800; cursor:pointer;
     box-shadow:3px 3px 0 #161616;
   }
+
+  /* Espace Aïd : produits plus petits, sans bouton retour (demande Ha 2026-12-26) */
+  body.theme-ramadan .ramadan-cards { max-width:32rem; gap:.6rem; }
+  body.theme-ramadan .ramadan-card img { aspect-ratio:1/.82; }
+  body.theme-ramadan .ramadan-card h3 { font-size:.92rem; margin:.55rem .4rem .2rem; }
+  body.theme-ramadan .ramadan-card .prix { font-size:.88rem; margin:.15rem 0 .45rem; }
+  body.theme-ramadan .ramadan-card .caracteristiques { font-size:.74rem; line-height:1.45; margin:.15rem .55rem .45rem; }
+  body.theme-ramadan .ramadan-card label.taille { font-size:.76rem; margin:.3rem .55rem .55rem; }
+  body.theme-ramadan .ramadan-card select { padding:.42rem .5rem; }
+  body.theme-ramadan .ramadan-card button { width:calc(100% - 1.1rem); padding:.55rem .4rem; margin-bottom:.6rem; font-size:.85rem; }
 </style>
 
 <style>
@@ -559,7 +569,6 @@
   </div>
 </section>
 <section class="ramadan-collections" id="collections-ramadan">
-  <button class="aid-retour" type="button" onclick="fermerEspaceAid()">← Retour à l'accueil</button>
   <h2>🕌 NOS COLLECTIONS RAMADAN</h2>
   <div class="ramadan-cards">
     <article class="ramadan-card">
