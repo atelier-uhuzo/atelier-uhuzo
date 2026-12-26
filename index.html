@@ -3572,6 +3572,10 @@
             navCurrent = { ...state };
             try {
                 if (state.view === 'section') {
+                    // Quitter l'espace Aïd dès qu'on navigue vers une autre
+                    // section (Pré-commande, Enfants, Boutique...), sinon
+                    // la section visée reste masquée et le bouton ne mène nulle part.
+                    document.body.classList.toggle('espace-aid', state.section === 'aid');
                     hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     navLockBody(false);
                     const el = document.getElementById(state.section);
