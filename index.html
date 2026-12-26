@@ -364,6 +364,30 @@
   body.theme-rentree .rentree-btn-boutique{background:#0B6B46}
   body.theme-rentree .rentree-btn-assistant{background:#E8B04B;color:#161616}
   @media (min-width:900px){body.theme-rentree .rentree-grid{gap:2rem}body.theme-rentree .rentree-btn{max-width:64rem}}
+
+  body.theme-rentree .rentree-hero{position:relative;overflow:hidden}
+  body.theme-rentree .rentree-wrap{position:relative;z-index:1}
+  body.theme-rentree .rentree-souligne{text-decoration:underline;text-decoration-color:#D97757;text-decoration-thickness:.14em;text-underline-offset:.12em;text-decoration-skip-ink:none}
+  body.theme-rentree .rentree-decor{position:absolute;inset:0;z-index:0;pointer-events:none}
+  body.theme-rentree .rentree-decor svg{position:absolute;filter:drop-shadow(2px 2px 0 rgba(22,22,22,.18))}
+  body.theme-rentree .rentree-decor .d1{top:-8px;left:2%;width:26px;color:#D64541;transform:rotate(-35deg)}
+  body.theme-rentree .rentree-decor .d2{top:-6px;right:3%;width:26px;color:#2E6FD8;transform:rotate(38deg)}
+  body.theme-rentree .rentree-decor .d3{top:20%;left:-14px;width:58px;color:#E8862E;transform:rotate(-12deg)}
+  body.theme-rentree .rentree-decor .d4{top:29%;right:-12px;width:54px;color:#0E9594;transform:rotate(16deg)}
+  body.theme-rentree .rentree-decor .d5{top:50%;left:0;width:24px;color:#2E9E5B;transform:rotate(55deg)}
+  body.theme-rentree .rentree-decor .d6{top:57%;right:5%;width:24px;color:#E8B04B;transform:rotate(-48deg)}
+  body.theme-rentree .rentree-decor .d7{bottom:4px;left:4%;width:52px;color:#2E6FD8;transform:rotate(10deg)}
+  body.theme-rentree .rentree-decor .d8{bottom:0;right:3%;width:50px;color:#D64541;transform:rotate(-18deg)}
+  body.theme-rentree .rentree-decor .d9{top:43%;left:44%;width:20px;color:#7C4DBD;transform:rotate(70deg)}
+  @media (min-width:900px){
+    body.theme-rentree .rentree-decor .d1,body.theme-rentree .rentree-decor .d2{width:38px}
+    body.theme-rentree .rentree-decor .d3{width:86px;left:2%}
+    body.theme-rentree .rentree-decor .d4{width:80px;right:2%}
+    body.theme-rentree .rentree-decor .d5,body.theme-rentree .rentree-decor .d6{width:34px}
+    body.theme-rentree .rentree-decor .d7{width:78px}
+    body.theme-rentree .rentree-decor .d8{width:74px}
+    body.theme-rentree .rentree-decor .d9{width:28px}
+  }
 </style>
 </head>
 <body class="theme-rentree antialiased selection:bg-sandgold/35 selection:text-ink">
@@ -454,7 +478,7 @@
   <span class="rentree-badge">📚 SPÉCIAL RENTRÉE • GRANDE COMORE</span>
   <div class="rentree-grid">
     <div>
-      <h1>La rentrée de Dirlo au CE1 🪶</h1>
+      <h1><span class="rentree-souligne">La rentrée</span> de Dirlo au CE1 🪶</h1>
       <p>C'est le grand jour de la rentrée ! Aujourd'hui, Dirlo entre au cours élémentaire première année.</p>
       <button class="rentree-btn rentree-btn-sankerbou" type="button">📚 Les Cinq Fils de Sankerbou</button>
     </div>
@@ -462,7 +486,46 @@
   </div>
   <button class="rentree-btn rentree-btn-boutique" type="button" onclick="document.querySelector('#boutique')?.scrollIntoView({behavior:'smooth'})">Découvrir la boutique →</button>
   <button class="rentree-btn rentree-btn-assistant" type="button">✨ Assistant liste scolaire</button>
-</div></section>
+</div>
+<div class="rentree-decor" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="rentree-crayon" viewBox="0 0 24 96">
+      <polygon points="8,24 16,24 12,5" fill="#F2D5A0" stroke="#161616" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="10.4,14.5 13.6,14.5 12,5" fill="currentColor"/>
+      <rect x="8" y="24" width="8" height="56" fill="currentColor" stroke="#161616" stroke-width="1.4"/>
+      <rect x="8" y="80" width="8" height="4" fill="#C9CDD2" stroke="#161616" stroke-width="1.2"/>
+      <rect x="8" y="84" width="8" height="8" rx="2" fill="#F4A7B9" stroke="#161616" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="rentree-compas" viewBox="0 0 80 96">
+      <path d="M40 20 L15 88" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 20 L65 88" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 20 L15 88 M40 20 L65 88" stroke="#161616" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M23 56 Q40 69 57 56" stroke="#161616" stroke-width="2.4" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="15" r="8" fill="currentColor" stroke="#161616" stroke-width="2"/>
+      <circle cx="40" cy="15" r="2.6" fill="#FFF9EA"/>
+      <polygon points="11,84 19,84 15,95" fill="#161616"/>
+      <polygon points="61,84 69,84 65,95" fill="#161616"/>
+    </symbol>
+    <symbol id="rentree-ciseaux" viewBox="0 0 80 96">
+      <polygon points="37,46 15,5 28,3 44,42" fill="#D9DEE3" stroke="#161616" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="43,46 65,5 52,3 36,42" fill="#EDF1F4" stroke="#161616" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M38 48 L27 62 M42 48 L53 62" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="25" cy="76" rx="11" ry="15" transform="rotate(-16 25 76)" fill="none" stroke="currentColor" stroke-width="7"/>
+      <ellipse cx="55" cy="76" rx="11" ry="15" transform="rotate(16 55 76)" fill="none" stroke="currentColor" stroke-width="7"/>
+      <circle cx="40" cy="45" r="4.5" fill="currentColor" stroke="#161616" stroke-width="1.6"/>
+    </symbol>
+  </defs></svg>
+  <svg class="d1" viewBox="0 0 24 96"><use href="#rentree-crayon"/></svg>
+  <svg class="d2" viewBox="0 0 24 96"><use href="#rentree-crayon"/></svg>
+  <svg class="d3" viewBox="0 0 80 96"><use href="#rentree-compas"/></svg>
+  <svg class="d4" viewBox="0 0 80 96"><use href="#rentree-ciseaux"/></svg>
+  <svg class="d5" viewBox="0 0 24 96"><use href="#rentree-crayon"/></svg>
+  <svg class="d6" viewBox="0 0 24 96"><use href="#rentree-crayon"/></svg>
+  <svg class="d7" viewBox="0 0 80 96"><use href="#rentree-compas"/></svg>
+  <svg class="d8" viewBox="0 0 80 96"><use href="#rentree-ciseaux"/></svg>
+  <svg class="d9" viewBox="0 0 24 96"><use href="#rentree-crayon"/></svg>
+</div>
+</section>
 <script>if(document.body.classList.contains('theme-rentree')){var l=document.querySelector('header img');if(l){l.src='images/logo-rentree.webp';}}</script>
 
 
