@@ -1,0 +1,26 @@
+name: fix2-temp
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Adjust hero background size
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html')
+          s=p.read_text()
+          s=s.replace("background-size:cover!important;background-position:center right!important", "background-size:auto 100%!important;background-position:center right!important;background-color:#fffdf7!important")
+          s=s.replace("background-position:72% center!important", "background-position:center right!important")
+          p.write_text(s)
+          print('auto 100%' in p.read_text())
+          PY
+          rm -f .github/workflows/fix2-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ajuste fond Dirlo pleine hauteur droite" || echo "no changes"
+          git push
