@@ -1,0 +1,35 @@
+name: Deploy temp
+on:
+  push:
+    paths:
+      - 'atelier-uhuzo-site.zip'
+      - '.github/workflows/deploy-temp.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deployer le zip a la racine
+        run: |
+          set -e
+          rm -rf _deploy_tmp
+          mkdir _deploy_tmp
+          unzip -o atelier-uhuzo-site.zip -d _deploy_tmp
+          SRC=_deploy_tmp
+          if [ -d _deploy_tmp/site-a-deployer ]; then SRC=_deploy_tmp/site-a-deployer; fi
+          ls -la "$SRC"
+          test -f "$SRC/index.html"
+          test -f "$SRC/images/rentree-dirlo.webp"
+          for f in favicon-v2.png icon-192-v2.png icon-512-v2.png; do if [ ! -e "$SRC/$f" ]; then rm -f "$f"; fi; done
+          cp -a "$SRC"/. .
+          rm -rf _deploy_tmp site-a-deployer __MACOSX .github/workflows/deploy-temp.yml atelier-uhuzo-site.zip
+          find . -path ./.git -prune -o -name .DS_Store -print -delete || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Redeploiement Atelier Uhuzo theme Rentree sans bandeau du haut" || echo "Rien a valider"
+          git push
