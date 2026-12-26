@@ -303,7 +303,16 @@
         }
         .style-option-btn { min-height: 52px; }
         .style-result-card img { max-height: 96px; }
-    </style>
+    
+  body.theme-rentree .rentree-bandeau{display:none!important}
+  body.theme-rentree>div:first-of-type{display:none!important}
+  body.theme-rentree #accueil{display:none!important}
+  body.theme-rentree header{background:#FBF3DF!important}
+  body.theme-rentree .rentree-hero{padding-top:1rem}
+  body.theme-rentree .rentree-btn-boutique{background:linear-gradient(180deg,#2E8B62,#0B6B46)}
+  body.theme-rentree .rentree-btn-assistant{background:linear-gradient(180deg,#F2C063,#E8B04B)}
+  body.theme-rentree .rentree-btn-sankerbou{background:linear-gradient(180deg,#E08A67,#D97757)}
+</style>
 <style>
   .rentree-bandeau, .rentree-hero { display: none; }
   body.theme-rentree { background:#FBF6E9; }
@@ -334,7 +343,6 @@
 </style>
 </head>
 <body class="theme-rentree antialiased selection:bg-sandgold/35 selection:text-ink">
-<div class="rentree-bandeau">📚 Spécial Rentrée • Magoudjou, Moroni<br>Retrait gratuit &amp; livraison dès 30 000 KMF • Packs scolaires</div>
 
 
     <!-- ==================== BARRE D'ANNONCE ==================== -->
@@ -425,11 +433,13 @@
       <p>Ce matin, il s'est réveillé très tôt. Il a enfilé ses beaux habits neufs et a vérifié son cartable : sa trousse, ses cahiers et son livre de lecture sont bien rangés à l'intérieur. Le cœur battant, il marche vers l'école aux côtés de sa maman.</p>
       <button class="rentree-btn rentree-btn-sankerbou" type="button">📚 Les Cinq Fils de Sankerbou</button>
     </div>
-    <img class="rentree-img" src="images/rentree-aliou.webp" alt="Dirlo, petit écolier comorien avec son cartable, illustration aquarelle" width="800" height="1000" loading="eager">
+    <img class="rentree-img" src="images/rentree-dirlo.webp" alt="Dirlo, petit écolier comorien avec son cartable, illustration aquarelle" width="385" height="819" loading="eager">
   </div>
   <button class="rentree-btn rentree-btn-boutique" type="button" onclick="document.querySelector('#boutique')?.scrollIntoView({behavior:'smooth'})">Découvrir la boutique →</button>
   <button class="rentree-btn rentree-btn-assistant" type="button">✨ Assistant liste scolaire</button>
 </div></section>
+<script>if(document.body.classList.contains('theme-rentree')){var l=document.querySelector('header img');if(l){l.src='images/logo-rentree.webp';}}</script>
+
 
         <!-- ==================== SECTION HÉROÏQUE ==================== -->
         <section id="accueil" class="relative bg-sandgold-light/70 border-b-2 border-ink dot-grid overflow-hidden">
