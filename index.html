@@ -512,7 +512,11 @@
     var etaitAid = document.body.classList.contains('espace-aid');
     document.body.classList.toggle('espace-aid', location.hash === '#aid');
     if (etaitAid && location.hash !== '#aid') {
-      setTimeout(function(){ window.scrollTo(0, aidScrollAvant); }, 50);
+      [50, 250, 600, 1000].forEach(function(delai){
+        setTimeout(function(){
+          if (!document.body.classList.contains('espace-aid')) window.scrollTo(0, aidScrollAvant);
+        }, delai);
+      });
     }
   });
   if(location.hash === '#aid') document.body.classList.add('espace-aid');
