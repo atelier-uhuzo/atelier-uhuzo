@@ -303,7 +303,14 @@
         }
         .style-option-btn { min-height: 52px; }
         .style-result-card img { max-height: 96px; }
-    </style>
+    
+  /* Correctifs aperçu Ramadan 2026-12-26 : boutons flottants au-dessus de la barre du bas, photos cartes */
+  @media (max-width:899px){
+    body.theme-ramadan #style-assistant-btn { bottom:5.4rem !important; }
+    body.theme-ramadan #floating-cart-btn { bottom:5.4rem !important; }
+  }
+  body.theme-ramadan .ramadan-card img { aspect-ratio:4/5; object-position:center top; }
+</style>
 
 <style>
   /* Atelier Uhuzo — Mode Ramadan, design d'après la maquette de Ha (2026-12-26), mis de côté */
@@ -507,7 +514,9 @@
   <a href="https://wa.me/33758991808" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>WhatsApp</a>
 </nav>
 <script>
-  (function(){var b=document.getElementById('cart-badge'),c=document.getElementById('ramadan-cart-count');
+  (function(){var band=document.querySelector('.ramadan-bandeau');
+  if(band){document.body.insertBefore(band, document.body.firstChild);}
+  var b=document.getElementById('cart-badge'),c=document.getElementById('ramadan-cart-count');
   if(b&&c){var sync=function(){c.textContent=b.textContent;};sync();
   new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true});}})();
 </script>
