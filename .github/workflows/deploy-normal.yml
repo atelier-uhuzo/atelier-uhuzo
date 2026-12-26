@@ -1,0 +1,34 @@
+name: Deploy Normal
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-normal.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and copy
+        run: |
+          set -e
+          ls -la
+          rm -rf /tmp/extract site-a-deployer
+          mkdir -p /tmp/extract
+          unzip -o atelier-uhuzo-site.zip -d /tmp/extract
+          find /tmp/extract -maxdepth 3 | head -n 100
+          if [ -d /tmp/extract/site-a-deployer ]; then SRC=/tmp/extract/site-a-deployer; else SRC=$(find /tmp/extract -type d -name site-a-deployer | head -n 1); fi
+          echo "SRC=$SRC"
+          test -n "$SRC"
+          cp -a "$SRC"/. .
+          rm -f atelier-uhuzo-site.zip
+          rm -rf site-a-deployer
+          rm -f .github/workflows/deploy-normal.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Redeploiement site normal (retrait apercu rentree)" || echo "nothing to commit"
+          git push
