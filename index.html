@@ -787,6 +787,7 @@
                     <div class="text-center mb-8">
                         <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">🍽️ Pré-commande nourriture</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos spécialités en pré-commande</h2>
+                        <p class="text-sm font-bold text-emeraldbrand mt-2">⚠️ Limite : 10 commandes nourriture par jour</p>
                     </div>
                     <div id="precom-nourriture-grid" class="grid sm:grid-cols-2 gap-4"></div>
                 </div>
@@ -946,7 +947,7 @@
     if (!p || typeof cart === 'undefined') return;
     var q = precomQty[id] || 1;
     cart.push({ id: 'PO-NOURRITURE-' + Date.now(), name: 'Pré-commande ' + p.name + ' (' + p.detail + ')',
-                priceKMF: p.priceKMF, size: p.detail, color: '', note: '', isPreorder: true, qty: q });
+                priceKMF: p.priceKMF, size: p.detail, color: '', note: '', isPreorder: true, isFoodPreorder: true, foodId: p.id, qty: q });
     if (typeof updateCartUI === 'function') updateCartUI();
     if (typeof showToast === 'function') showToast(p.name + ' ajouté au panier !');
     if (typeof toggleCart === 'function') toggleCart(true);
@@ -3175,7 +3176,7 @@
             document.body.removeChild(tempInput);
         }
 
-        function submitOrder(e) {
+        async function submitOrder(e) {
             e.preventDefault();
             const name = document.getElementById('co-name').value.trim();
             const phone = document.getElementById('co-phone').value.trim();
@@ -3201,17 +3202,16 @@
             // Envoi automatique vers Google Sheets (Apps Script) si COMMANDES_SCRIPT_URL est renseigné
             if (COMMANDES_SCRIPT_URL && COMMANDES_SCRIPT_URL.trim()) {
                 try {
-                    fetch(COMMANDES_SCRIPT_URL.trim(), {
+                    const reponseCommande = await fetch(COMMANDES_SCRIPT_URL.trim(), {
                         method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             reference: orderNum,
                             client: name,
                             email: email,
                             telephone: phone,
                             articles: itemsText,
-                            items: cart.map(i => ({ id: i.id, qty: i.qty, size: i.size, color: i.color || '', desiredColor: i.desiredColor || '', isPreorder: !!i.isPreorder, audience: i.audience || '' })),
+                            items: cart.map(i => ({ id: i.id, qty: i.qty, size: i.size, color: i.color || '', desiredColor: i.desiredColor || '', isPreorder: !!i.isPreorder, isFoodPreorder: !!i.isFoodPreorder, foodId: i.foodId || '', audience: i.audience || '' })),
                             type: orderType,
                             dateSouhaitee: preorderDateNote.replace('Date souhaitée :', '').trim(),
                             reception: receptionMode === 'retrait' ? 'Retrait Atelier' : 'Livraison',
@@ -3219,7 +3219,13 @@
                             paiement: method,
                             notes: [note, method === 'Holo' ? 'Réf Holo: ' + refVal : ''].filter(Boolean).join(' | ')
                         })
-                    }).catch(err => console.warn('Erreur envoi commande Google Sheets:', err));
+                    });
+                    const resultatCommande = await reponseCommande.json().catch(() => null);
+                    if (resultatCommande && resultatCommande.ok === false && resultatCommande.error === 'limite_nourriture') {
+                        showToast('Limite atteinte : 10 commandes nourriture par jour. Réessayez demain.');
+                        alert('Limite atteinte : nous acceptons au maximum 10 commandes nourriture par jour. Veuillez réessayer demain.');
+                        return;
+                    }
                 } catch (err) {
                     console.warn('Erreur envoi commande Google Sheets:', err);
                 }
