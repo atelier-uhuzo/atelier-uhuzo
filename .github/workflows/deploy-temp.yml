@@ -1,0 +1,31 @@
+name: deploy-temp
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-temp.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire et copier
+        run: |
+          set -e
+          rm -rf /tmp/unzip && mkdir -p /tmp/unzip
+          unzip -o atelier-uhuzo-site.zip -d /tmp/unzip
+          if [ -d /tmp/unzip/site-a-deployer ]; then SRC=/tmp/unzip/site-a-deployer; else SRC=/tmp/unzip; fi
+          cp -a "$SRC"/. .
+          rm -rf site-a-deployer
+          rm -f atelier-uhuzo-site.zip
+          rm -f .github/workflows/deploy-temp.yml
+          ls -la
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploiement site Atelier Uhuzo Dirlo detoure" || echo rien
+          git push
