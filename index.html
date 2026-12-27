@@ -3911,6 +3911,7 @@
       cart.push({id:'PACK-'+p.id+'-'+Date.now(),name:p.name,priceKMF:p.priceKMF,size:p.detail,color:'',note:'',imageUrl:p.image,qty:q});
       updateCartUI(); showToast(p.name+' ajouté au panier !'); toggleCart(true);
     }
+var assistantNiveau = '';
     function ouvrirAssistantRentree(sansHistorique){
       fermerAssistantRentree(true);
       var overlay=document.createElement('div');
@@ -3919,24 +3920,61 @@
       overlay.innerHTML='<div class="uhuzo-card bg-cream rounded-t-2xl sm:rounded-md max-w-md w-full max-h-[92vh] overflow-y-auto relative p-6 space-y-4">'
       +'<button type="button" aria-label="Fermer" onclick="fermerAssistantRentree()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold">✕</button>'
       +'<h3 class="text-xl font-extrabold text-ink">✨ Assistant liste scolaire</h3>'
-      +'<p class="text-sm text-ink/80">Pour quelle classe préparez-vous la rentrée ?</p>'
-      +'<div class="grid grid-cols-2 gap-3">'
-      +'<button type="button" onclick="assistantRentreeChoix(\'pack-primaire\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">🎒 Primaire</button>'
-      +'<button type="button" onclick="assistantRentreeChoix(\'pack-college\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">📚 Collège</button></div>'
       +'<div id="assistant-rentree-resultat"></div></div>';
       overlay.addEventListener('click',function(e){if(e.target===overlay)fermerAssistantRentree();});
       document.body.appendChild(overlay); document.body.style.overflow='hidden';
+      assistantRentreeNiveaux();
       if(!sansHistorique) history.pushState({uhuzo:true,view:'section',section:'accueil',assistantRentree:true,depth:1},'','#assistant-rentree');
     }
-    function assistantRentreeChoix(id){
-      var p=PACKS_RENTREE.find(function(x){return x.id===id;}); if(!p) return;
+    function assistantRentreeNiveaux(){
       document.getElementById('assistant-rentree-resultat').innerHTML=
-        '<div class="bg-white border-[1.5px] border-ink rounded-md p-4 space-y-2">'
-        +'<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">Notre conseil</p>'
+        '<p class="text-sm text-ink/80">Pour quel niveau préparez-vous la rentrée ?</p>'
+        +'<div class="grid grid-cols-2 gap-3">'
+        +'<button type="button" onclick="assistantRentreeNiveau(\'Maternelle\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">🧸 Maternelle</button>'
+        +'<button type="button" onclick="assistantRentreeNiveau(\'Primaire\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">🎒 Primaire</button>'
+        +'<button type="button" onclick="assistantRentreeNiveau(\'Collège\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">📚 Collège</button>'
+        +'<button type="button" onclick="assistantRentreeNiveau(\'Lycée\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">🎓 Lycée</button></div>';
+    }
+    function assistantRentreeNiveau(niveau){
+      assistantNiveau=niveau;
+      document.getElementById('assistant-rentree-resultat').innerHTML=
+        '<p class="text-sm text-ink/80">Niveau <strong>'+niveau+'</strong> — que cherchez-vous ?</p>'
+        +'<div class="grid grid-cols-1 gap-3">'
+        +'<button type="button" onclick="assistantRentreeCategorie(\'fournitures\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">✏️ Espace fournitures</button>'
+        +'<button type="button" onclick="assistantRentreeCategorie(\'tenue\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">👕 Espace tenue scolaire</button>'
+        +'<button type="button" onclick="assistantRentreeCategorie(\'livre\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">📖 Espace livre &amp; fascicule</button>'
+        +'<button type="button" onclick="assistantRentreeNiveaux()" class="uhuzo-btn py-2.5 rounded-md bg-white text-ink text-sm font-bold">← Changer de niveau</button></div>';
+    }
+    function assistantRentreeCategorie(cat){
+      var niveau=assistantNiveau||'Primaire';
+      var zone=document.getElementById('assistant-rentree-resultat');
+      var retour='<button type="button" onclick="assistantRentreeNiveau(\''+niveau+'\')" class="uhuzo-btn w-full py-2.5 rounded-md bg-white text-ink text-sm font-bold">← Retour aux espaces '+niveau+'</button>';
+      if(cat==='tenue'){
+        var id=(niveau==='Maternelle'||niveau==='Primaire')?'pack-primaire':'pack-college';
+        var p=PACKS_RENTREE.find(function(x){return x.id===id;});
+        zone.innerHTML='<div class="bg-white border-[1.5px] border-ink rounded-md p-4 space-y-2">'
+        +'<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">👕 Tenue scolaire — '+niveau+'</p>'
         +'<p class="font-extrabold text-ink">'+p.name+' — '+fmtPack(p.priceKMF)+'</p>'
         +'<p class="text-sm text-ink/80 leading-relaxed">'+p.description+'</p>'
         +'<button type="button" onclick="ajouterPackRentree(\''+p.id+'\',1)" class="uhuzo-btn w-full py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">Ajouter ce pack au panier</button>'
-        +'<button type="button" onclick="fermerAssistantRentree(true);ouvrirEspaceRentree();" class="uhuzo-btn w-full py-2.5 rounded-md bg-white text-ink text-sm font-bold">Voir tous les packs</button></div>';
+        +'<button type="button" onclick="fermerAssistantRentree(true);ouvrirEspaceRentree();" class="uhuzo-btn w-full py-2.5 rounded-md bg-white text-ink text-sm font-bold">Voir tous les packs</button>'
+        +retour+'</div>';
+      } else if(cat==='fournitures'){
+        var wa='https://wa.me/33758991808?text='+encodeURIComponent('Bonjour Atelier Uhuzo, je cherche des fournitures scolaires pour le niveau '+niveau+'.');
+        zone.innerHTML='<div class="bg-white border-[1.5px] border-ink rounded-md p-4 space-y-2">'
+        +'<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">✏️ Fournitures — '+niveau+'</p>'
+        +'<p class="text-sm text-ink/80 leading-relaxed">Cahiers, stylos, crayons, règles, gommes… Dites-nous la liste de l\'école sur WhatsApp, on vous prépare les fournitures du niveau '+niveau+'.</p>'
+        +'<a href="'+wa+'" target="_blank" rel="noopener" class="uhuzo-btn block text-center w-full py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">💬 Demander sur WhatsApp</a>'
+        +retour+'</div>';
+      } else {
+        var wa2='https://wa.me/33758991808?text='+encodeURIComponent('Bonjour Atelier Uhuzo, je cherche un livre ou un fascicule pour le niveau '+niveau+'.');
+        zone.innerHTML='<div class="bg-white border-[1.5px] border-ink rounded-md p-4 space-y-2">'
+        +'<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">📖 Livre &amp; fascicule — '+niveau+'</p>'
+        +'<p class="text-sm text-ink/80 leading-relaxed">Découvrez « Les Cinq Fils de Sankerbou », ou demandez-nous le livre ou le fascicule qu\'il vous faut pour le niveau '+niveau+'.</p>'
+        +'<a href="https://clubcedeao.com/les-cinq-fils-de-sankerbou/" target="_blank" rel="noopener" class="uhuzo-btn block text-center w-full py-3 rounded-md bg-sandgold text-ink text-sm font-bold">📚 Les Cinq Fils de Sankerbou</a>'
+        +'<a href="'+wa2+'" target="_blank" rel="noopener" class="uhuzo-btn block text-center w-full py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">💬 Demander sur WhatsApp</a>'
+        +retour+'</div>';
+      }
     }
     function fermerAssistantRentree(sansHistorique){
       var o=document.getElementById('assistant-rentree'); if(!o) return;
