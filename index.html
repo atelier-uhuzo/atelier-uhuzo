@@ -166,17 +166,27 @@
             button, .cat-btn { min-height: 44px; }
             #cart-items button { min-width: 44px; min-height: 44px; }
             /* Boutique mobile petit format (option 3) : 2 colonnes de petites cartes */
-            #products-grid { gap: 0.65rem; }
-            #products-grid article { box-shadow: 2px 2px 0 #161616; }
-            #products-grid article > div:first-child { padding: 0.45rem; }
-            #products-grid article > div:last-child { padding: 0.6rem; gap: 0.45rem; }
-            #products-grid .product-category, #products-grid .product-desc { display: none; }
-            #products-grid h3 { font-size: 13px; line-height: 1.25; }
-            #products-grid .product-price { font-size: 15px; }
-            #products-grid .product-badge { top: 0.35rem; padding: 0.12rem 0.35rem; font-size: 8px; }
-            #products-grid .product-badge-left { left: 0.35rem; }
-            #products-grid .product-badge-right { right: 0.35rem; }
-            #products-grid button { min-height: 40px; font-size: 11px; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+            #products-grid, #aid-products-grid { gap: 0.65rem; }
+            #products-grid article, #aid-products-grid article { box-shadow: 2px 2px 0 #161616; }
+            #products-grid article > div:first-child, #aid-products-grid article > div:first-child { padding: 0.45rem; }
+            #products-grid article > div:last-child, #aid-products-grid article > div:last-child { padding: 0.6rem; gap: 0.45rem; }
+            #products-grid .product-category, #products-grid .product-desc, #aid-products-grid .product-category, #aid-products-grid .product-desc { display: none; }
+            #products-grid h3, #aid-products-grid h3 { font-size: 13px; line-height: 1.25; }
+            #products-grid .product-price, #aid-products-grid .product-price { font-size: 15px; }
+            #products-grid .product-badge, #aid-products-grid .product-badge { top: 0.35rem; padding: 0.12rem 0.35rem; font-size: 8px; }
+            #products-grid .product-badge-left, #aid-products-grid .product-badge-left { left: 0.35rem; }
+            #products-grid .product-badge-right, #aid-products-grid .product-badge-right { right: 0.35rem; }
+            #precom-nourriture-grid { gap: 0.65rem; }
+            #precom-nourriture-grid article { box-shadow: 2px 2px 0 #161616; }
+            #precom-nourriture-grid article > div:first-child { padding: 0.45rem; }
+            #precom-nourriture-grid article > div:last-child { padding: 0.6rem; gap: 0.45rem; }
+            #precom-nourriture-grid .product-category { display: none; }
+            #precom-nourriture-grid h3 { font-size: 13px; line-height: 1.25; }
+            #precom-nourriture-grid .product-price { font-size: 15px; }
+            #precom-nourriture-grid .product-badge { top: 0.35rem; padding: 0.12rem 0.35rem; font-size: 8px; }
+            #precom-nourriture-grid .product-badge-left { left: 0.35rem; }
+            #precom-nourriture-grid .product-badge-right { right: 0.35rem; }
+            #products-grid button, #aid-products-grid button { min-height: 40px; font-size: 11px; padding-top: 0.35rem; padding-bottom: 0.35rem; }
             .cat-btn { font-size: 13px; }
             /* Champs : 16px pour éviter le zoom automatique iOS, hauteur confortable */
             input, select, textarea { font-size: 16px !important; min-height: 48px; }
@@ -303,12 +313,162 @@
         }
         .style-option-btn { min-height: 52px; }
         .style-result-card img { max-height: 96px; }
-    </style>
+    
+  /* Correctifs aperçu Ramadan 2026-12-26 : boutons flottants au-dessus de la barre du bas, photos cartes */
+  @media (max-width:899px){
+    body.theme-ramadan #style-assistant-btn { bottom:5.4rem !important; }
+    body.theme-ramadan #floating-cart-btn { bottom:5.4rem !important; }
+  }
+  body.theme-ramadan .ramadan-card img { aspect-ratio:4/5; object-position:center top; }
+
+  /* Ajustements Ha 2026-12-26 : pas de panier flottant en Ramadan, bandeau réduit */
+  body.theme-ramadan #floating-cart-btn { display:none !important; }
+  body.theme-ramadan .ramadan-bandeau { padding:.42rem .8rem; font-size:.92rem; line-height:1.35; }
+  body.theme-ramadan .ramadan-bandeau small { font-size:.8rem; }
+
+  /* Croissant doré sur le logo en mode Ramadan (demande Ha 2026-12-26) */
+  .ramadan-logo-croissant { display:none; }
+  body.theme-ramadan header a[aria-label="Atelier Uhuzo Accueil"] { position:relative; }
+  body.theme-ramadan .ramadan-logo-croissant {
+    display:block; position:absolute; left:81%; top:-4px; width:22px; height:22px;
+    margin:0; color:#D99B4E; pointer-events:none;
+  }
+
+  /* Décoration Ramadan : image lanternes/croissant de Ha (2026-12-26) */
+  body.theme-ramadan .ramadan-decor img { width:100%; display:block; }
+  body.theme-ramadan .ramadan-hero > *:not(.ramadan-decor) { position:relative; z-index:1; }
+
+  /* Lanternes collées en haut et écartées vers les bords (demande Ha 2026-12-26) */
+  body.theme-ramadan .ramadan-decor img { width:37%; max-width:none; }
+  body.theme-ramadan .ramadan-decor .deco-gauche { position:absolute; top:0; left:-7%; }
+  body.theme-ramadan .ramadan-decor .deco-droite { position:absolute; top:0; right:-7%; }
+
+  /* Espace Aïd séparé de l'accueil (demande Ha 2026-12-26) */
+  body.theme-ramadan:not(.espace-aid) .ramadan-collections { display:none !important; }
+  body.theme-ramadan.espace-aid .ramadan-collections { display:block; }
+  body.theme-ramadan.espace-aid .ramadan-hero,
+  body.theme-ramadan.espace-aid main { display:none !important; }
+  body.theme-ramadan:not(.espace-precom) #precommande { display:none !important; }
+  body.theme-ramadan.espace-precom .ramadan-hero,
+  body.theme-ramadan.espace-precom .ramadan-collections,
+  body.theme-ramadan.espace-precom main > section:not(#precommande) { display:none !important; }
+  body.theme-ramadan .ramadan-card .caracteristiques {
+    font-size:.85rem; line-height:1.5; color:#444; margin:.2rem .7rem .6rem; text-align:left;
+  }
+  body.theme-ramadan .ramadan-card label.taille {
+    display:block; font-size:.82rem; font-weight:700; margin:.4rem .7rem .8rem; text-align:left;
+  }
+  body.theme-ramadan .ramadan-card select {
+    display:block; width:100%; margin-top:.3rem; padding:.55rem .6rem;
+    border:2px solid #161616; border-radius:10px; background:#fff; font-weight:700;
+  }
+  body.theme-ramadan .ramadan-card .voir-details {
+    background:#fff; color:#161616; margin-bottom:.6rem;
+  }
+  body.theme-ramadan .aid-retour {
+    display:block; margin:0 auto 1.1rem; padding:.7rem 1.2rem; background:#fff;
+    border:2px solid #161616; border-radius:12px; font-weight:800; cursor:pointer;
+    box-shadow:3px 3px 0 #161616;
+  }
+
+  /* Espace Aïd : produits plus petits, sans bouton retour (demande Ha 2026-12-26) */
+  body.theme-ramadan .ramadan-cards { max-width:32rem; gap:.6rem; }
+  body.theme-ramadan .ramadan-card img { aspect-ratio:1/.82; }
+  body.theme-ramadan .ramadan-card h3 { font-size:.92rem; margin:.55rem .4rem .2rem; }
+  body.theme-ramadan .ramadan-card .prix { font-size:.88rem; margin:.15rem 0 .45rem; }
+  body.theme-ramadan .ramadan-card .caracteristiques { font-size:.74rem; line-height:1.45; margin:.15rem .55rem .45rem; }
+  body.theme-ramadan .ramadan-card label.taille { font-size:.76rem; margin:.3rem .55rem .55rem; }
+  body.theme-ramadan .ramadan-card select { padding:.42rem .5rem; }
+  body.theme-ramadan .ramadan-card button { width:calc(100% - 1.1rem); padding:.55rem .4rem; margin-bottom:.6rem; font-size:.85rem; }
+</style>
+
+<style>
+  /* Atelier Uhuzo — Mode Ramadan, design d'après la maquette de Ha (2026-12-26), mis de côté */
+  .ramadan-bandeau, .ramadan-hero, .ramadan-collections, .ramadan-bottomnav { display:none; }
+  body.theme-ramadan { background:#FBF6E9; padding-bottom:4.6rem; }
+  body.theme-ramadan .barre-annonce-normale { display:none !important; }
+  body.theme-ramadan #accueil { display:none !important; }
+  body.theme-ramadan header { background:#FFF9EA !important; }
+  body.theme-ramadan .ramadan-bandeau {
+    display:block; text-align:center; padding:.65rem 1rem; background:#111; color:#FFF9EA;
+    font-weight:700; line-height:1.45;
+  }
+  body.theme-ramadan .ramadan-bandeau small { display:block; font-weight:500; color:#E8DCC0; }
+  body.theme-ramadan .ramadan-hero {
+    display:block; position:relative; overflow:hidden; text-align:center; color:#161616;
+    background:#FBF6E9 radial-gradient(#EFE3C8 1.6px, transparent 1.7px);
+    background-size:auto, 26px 26px;
+    padding:2.6rem 1rem 1.8rem; border-bottom:2px solid #161616;
+  }
+  body.theme-ramadan .ramadan-badge {
+    display:inline-block; background:#FFF9EA; border:2px solid #161616; border-radius:12px;
+    padding:.55rem 1rem; font-weight:800; letter-spacing:.02em;
+    box-shadow:3px 3px 0 #E8B04B; font-size:clamp(.82rem,3.4vw,1.05rem);
+  }
+  body.theme-ramadan .ramadan-hero h1 {
+    font-size:clamp(2rem,8.6vw,3.8rem); line-height:1.12; margin:1.1rem auto .8rem; font-weight:900; max-width:16ch;
+  }
+  body.theme-ramadan .ramadan-vert { color:#0B6B46; }
+  body.theme-ramadan .ramadan-souligne {
+    text-decoration:underline; text-decoration-color:#E8B04B; text-decoration-thickness:.11em;
+    text-underline-offset:.16em; text-decoration-skip-ink:none;
+  }
+  body.theme-ramadan .ramadan-hero p {
+    font-size:clamp(.98rem,3.8vw,1.18rem); line-height:1.55; max-width:38rem; margin:.6rem auto;
+  }
+  body.theme-ramadan .ramadan-actions { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; max-width:42rem; margin:1.2rem auto 0; }
+  body.theme-ramadan .ramadan-btn {
+    padding:.95rem .6rem; border:2px solid #161616; border-radius:14px;
+    font-size:clamp(.88rem,3.6vw,1.1rem); font-weight:800; cursor:pointer;
+    box-shadow:3px 3px 0 #161616; text-align:center; text-decoration:none;
+  }
+  body.theme-ramadan .ramadan-btn-boutique { background:#0B6B46; color:#fff; }
+  body.theme-ramadan .ramadan-btn-packs { background:#E8B04B; color:#161616; }
+  body.theme-ramadan .ramadan-decor { position:absolute; inset:0; pointer-events:none; }
+  body.theme-ramadan .ramadan-decor svg { position:absolute; color:#D99B4E; }
+  body.theme-ramadan .ramadan-decor .r1 { top:.4rem; left:4%; width:44px; }
+  body.theme-ramadan .ramadan-decor .r2 { top:.2rem; right:4%; width:40px; }
+  body.theme-ramadan .ramadan-collections {
+    display:block; background:#FBF6E9; padding:1.6rem 1rem 2rem; border-bottom:2px solid #161616;
+  }
+  body.theme-ramadan .ramadan-collections h2 {
+    text-align:center; font-size:clamp(1rem,4.2vw,1.4rem); font-weight:900; letter-spacing:.02em;
+    margin:0 auto 1.2rem; background:#FFF9EA; border:2px solid #161616; border-radius:12px;
+    box-shadow:3px 3px 0 #E8B04B; padding:.6rem 1rem; width:fit-content; max-width:92%;
+  }
+  body.theme-ramadan .ramadan-cards { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; max-width:56rem; margin:0 auto; }
+  body.theme-ramadan .ramadan-card {
+    background:#FFF9EA; border:2px solid #161616; border-radius:18px; overflow:hidden;
+    box-shadow:4px 4px 0 #E8B04B; text-align:center;
+  }
+  body.theme-ramadan .ramadan-card img { width:100%; aspect-ratio:1/1.05; object-fit:cover; display:block; }
+  body.theme-ramadan .ramadan-card h3 { font-size:clamp(.95rem,3.8vw,1.2rem); font-weight:800; margin:.8rem .5rem .3rem; line-height:1.3; }
+  body.theme-ramadan .ramadan-card .prix { font-weight:700; margin:.2rem 0 .8rem; }
+  body.theme-ramadan .ramadan-card button {
+    display:block; width:calc(100% - 1.4rem); margin:0 auto 1rem; padding:.8rem .5rem;
+    background:#0B6B46; color:#fff; border:2px solid #161616; border-radius:12px;
+    font-weight:800; cursor:pointer; box-shadow:3px 3px 0 #161616;
+  }
+  body.theme-ramadan .ramadan-bottomnav {
+    display:grid; grid-template-columns:repeat(4,1fr); position:fixed; left:0; right:0; bottom:0; z-index:45;
+    background:#FFF9EA; border-top:2px solid #161616; padding:.45rem .2rem calc(.45rem + env(safe-area-inset-bottom));
+  }
+  body.theme-ramadan .ramadan-bottomnav button, body.theme-ramadan .ramadan-bottomnav a {
+    background:none; border:none; color:#0B6B46; font-weight:700; font-size:.78rem;
+    display:flex; flex-direction:column; align-items:center; gap:.15rem; cursor:pointer; text-decoration:none;
+  }
+  body.theme-ramadan .ramadan-bottomnav svg { width:24px; height:24px; }
+  @media (min-width:900px){
+    body.theme-ramadan { padding-bottom:0; }
+    body.theme-ramadan .ramadan-bottomnav { display:none; }
+    body.theme-ramadan .ramadan-hero { padding:3.4rem 2rem 2.6rem; }
+  }
+</style>
 </head>
-<body class="antialiased selection:bg-sandgold/35 selection:text-ink">
+<body class="theme-ramadan antialiased selection:bg-sandgold/35 selection:text-ink">
 
     <!-- ==================== BARRE D'ANNONCE ==================== -->
-    <div class="bg-ink text-logo text-[11px] sm:text-xs py-2 px-4 text-center font-semibold border-b border-ink">
+    <div class="barre-annonce-normale bg-ink text-logo text-[11px] sm:text-xs py-2 px-4 text-center font-semibold border-b border-ink">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span>📍 <strong>Magoudjou, Rue Travaux publics (8724+F3M), Moroni</strong></span>
             <span class="hidden sm:inline opacity-40">|</span>
@@ -324,7 +484,7 @@
             <div class="flex items-center justify-between h-[72px] sm:h-20 gap-3">
                 <!-- Logo officiel Atelier Uhuzo -->
                 <a href="#accueil" class="shrink-0 flex items-center py-1" aria-label="Atelier Uhuzo Accueil">
-                    <img src="logo-atelier-uhuzo-transparent.png" alt="Logo Atelier Uhuzo" class="h-11 sm:h-12 w-auto" width="577" height="252">
+                    <img src="logo-atelier-uhuzo-transparent.png" alt="Logo Atelier Uhuzo" class="h-11 sm:h-12 w-auto" width="577" height="252"><svg class="ramadan-logo-croissant" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z"/></svg>
                 </a>
 
                 <!-- Navigation Desktop -->
@@ -337,6 +497,53 @@
                     <a href="#precommande" class="px-2.5 py-1 rounded-md bg-sandgold-light border border-ink hover:bg-sandgold transition">Pré-commande</a>
                     <a href="#atelier" class="hover:text-emeraldbrand transition">Notre Atelier</a>
                 </nav>
+<script>
+  var aidScrollAvant = 0;
+  function ouvrirEspaceAid(){
+    aidScrollAvant = window.scrollY || 0;
+    if (window.navGoSection) { window.navGoSection('aid'); }
+    else {
+      document.body.classList.add('espace-aid');
+      if(location.hash !== '#aid') history.pushState({uhuzo:true,view:'section',section:'aid',depth:1},'','#aid');
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function retourPagePrecedente(){
+    if (history.length > 1 && location.hash === '#aid') { history.back(); }
+    else { fermerEspaceAid(); }
+  }
+  function ouvrirEspacePrecom(){
+    if (window.navGoSection) { window.navGoSection('precommande'); }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function fermerEspaceAid(){
+    if (window.navGoSection) { window.navGoSection('accueil'); return; }
+    document.body.classList.remove('espace-aid');
+    if(location.hash === '#aid') history.pushState({uhuzo:true,view:'section',section:'accueil',depth:1},'','#accueil');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function majPrixAid(){
+    document.querySelectorAll('[data-prix-kmf]').forEach(function(el){
+      var kmf = parseInt(el.getAttribute('data-prix-kmf'),10);
+      el.textContent = 'Prix : ' + (typeof formatPrice === 'function'
+        ? formatPrice(kmf)
+        : kmf.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' KMF');
+    });
+  }
+  window.addEventListener('popstate', function(){
+    var etaitAid = document.body.classList.contains('espace-aid');
+    document.body.classList.toggle('espace-aid', location.hash === '#aid');
+    if (etaitAid && location.hash !== '#aid') {
+      [50, 250, 600, 1000].forEach(function(delai){
+        setTimeout(function(){
+          if (!document.body.classList.contains('espace-aid')) window.scrollTo(0, aidScrollAvant);
+        }, delai);
+      });
+    }
+  });
+  if(location.hash === '#aid') document.body.classList.add('espace-aid');
+</script>
+
 
                 <!-- Actions droite -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
@@ -384,6 +591,36 @@
             </div>
         </div>
     </header>
+
+
+<div class="ramadan-bandeau">🌙 RAMADAN MOUBARAK • Magoudjou, Moroni<small>Retrait gratuit • Livraison Moroni • Commandes Aïd</small></div>
+<section class="ramadan-hero">
+  <div class="ramadan-decor" aria-hidden="true"><img class="deco-gauche" src="images/deco-ramadan-gauche.webp" alt=""><img class="deco-droite" src="images/deco-ramadan-droite.webp" alt=""></div>
+  <span class="ramadan-badge">RAMADAN KAREEM 🌙</span>
+  <h1>L'élégance du <span class="ramadan-vert">Ramadan</span> &amp; <span class="ramadan-souligne">de l'Aïd</span></h1>
+  <p>Préparez vos tenues pour la prière et l'Aïd avec Atelier Uhuzo. Des coupes amples, des broderies soignées et des tissus respirants pour la Grande Comore. Payez par Holo ou Espèces.</p>
+  <div class="ramadan-actions">
+    <button class="ramadan-btn ramadan-btn-boutique" type="button" onclick="document.querySelector('#boutique')?.scrollIntoView({behavior:'smooth'})">Découvrir la boutique →</button>
+    <button class="ramadan-btn ramadan-btn-packs" type="button" onclick="ouvrirEspaceAid()">✨ Voir les packs Aïd</button>
+  </div>
+</section>
+<section class="ramadan-collections" id="collections-ramadan">
+  <h2>🕌 NOS COLLECTIONS RAMADAN</h2>
+  <div id="aid-products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6" style="max-width:56rem;margin:0 auto;text-align:left"></div>
+</section>
+<nav class="ramadan-bottomnav" aria-label="Navigation Ramadan">
+  <button type="button" onclick="fermerEspaceAid()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Accueil</button>
+  <button type="button" onclick="ouvrirEspaceAid()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z"/></svg>Aïd</button>
+  <button type="button" onclick="toggleCart(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Panier (<span id="ramadan-cart-count">0</span>)</span></button>
+  <button type="button" onclick="ouvrirEspacePrecom()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pré-com</button>
+</nav>
+<script>
+  (function(){var band=document.querySelector('.ramadan-bandeau');
+  if(band){document.body.insertBefore(band, document.body.firstChild);}
+  var b=document.getElementById('cart-badge'),c=document.getElementById('ramadan-cart-count');
+  if(b&&c){var sync=function(){c.textContent=b.textContent;};sync();
+  new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true});}})();
+</script>
 
     <main>
         <!-- ==================== SECTION HÉROÏQUE ==================== -->
@@ -537,6 +774,34 @@
         <!-- ==================== SECTION PRÉ-COMMANDE SUR-MESURE (PANTALONS UNIQUEMENT) ==================== -->
         <section id="precommande" class="bg-sandgold-light/85 border-t-2 border-ink dot-grid py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="precom-choix" class="max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">Pré-commande</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Que souhaitez-vous pré-commander ?</h2>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <button type="button" onclick="ouvrirPrecom('nourriture')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-white p-6 flex items-center justify-between gap-4">
+                            <span><span class="block text-xl font-extrabold text-ink">🍽️ Pré-commande nourriture</span>
+                            <span class="block text-sm text-ink/70 mt-1">Mkatre wa foutra et spécialités à venir</span></span>
+                            <span class="text-2xl font-extrabold text-emeraldbrand">→</span>
+                        </button>
+                        <button type="button" onclick="ouvrirPrecom('vetements')" class="uhuzo-card uhuzo-card-hover text-left rounded-md bg-white p-6 flex items-center justify-between gap-4">
+                            <span><span class="block text-xl font-extrabold text-ink">👖 Pré-commande vêtements</span>
+                            <span class="block text-sm text-ink/70 mt-1">Pantalon traditionnel sur-mesure</span></span>
+                            <span class="text-2xl font-extrabold text-emeraldbrand">→</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="precom-nourriture" class="hidden max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">🍽️ Pré-commande nourriture</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos spécialités en pré-commande</h2>
+                        <p class="text-sm font-bold text-emeraldbrand mt-2">⚠️ Limite : 10 commandes nourriture par jour</p>
+                    </div>
+                    <div id="precom-nourriture-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+                </div>
+                <div id="precom-vetements" class="hidden">
+
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="inline-block px-3.5 py-1 rounded-md bg-white border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#161616] text-emeraldbrand mb-2">
                         ✂️ Confection sur-mesure • <span id="po-header-price">Adulte : 10 000 KMF (≈ 20 €) • Enfant : 7 500 KMF (≈ 15 €)</span>
@@ -640,9 +905,118 @@
                         </div>
                     </form>
                 </div>
+                </div>
             </div>
         </section>
 
+<script>
+  // Espace Pré-com : choix nourriture / vêtements.
+  // Ajouter un produit nourriture = ajouter une ligne dans cette liste.
+  var PRECOM_NOURRITURE = [
+    { id: 'mkatre-wa-foutra', name: 'Mkatre wa foutra', detail: 'Lot de 6', priceKMF: 1000, image: 'images/mkatre-wa-foutra.webp', description: 'Pain traditionnel comorien au lait de coco et graines de sésame. Moelleux à cœur et légèrement doré, parfait pour accompagner vos viandes en sauce ou à déguster nature.' }
+  ];
+  var precomQty = {};
+  function ouvrirPrecom(vue, sansHistorique){
+    ['choix','nourriture','vetements'].forEach(function(v){
+      var el = document.getElementById('precom-' + v);
+      if (el) el.classList.toggle('hidden', v !== vue);
+    });
+    if (vue === 'nourriture') renderPrecomNourriture();
+    if (!sansHistorique && vue !== 'choix') {
+      history.pushState({uhuzo:true, view:'section', section:'precommande', precom:vue, depth:2}, '', '#precommande-' + vue);
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function fmtPrecom(kmf){
+    return (typeof formatPrice === 'function') ? formatPrice(kmf)
+      : kmf.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' KMF';
+  }
+  function renderPrecomNourriture(){
+    var grid = document.getElementById('precom-nourriture-grid');
+    if (!grid) return;
+    grid.innerHTML = PRECOM_NOURRITURE.map(function(p){
+      return '<article class="uhuzo-card uhuzo-card-hover bg-white rounded-md overflow-hidden flex flex-col">'
+        + '<div class="relative p-4 bg-cream border-b-[1.5px] border-ink cursor-pointer" onclick="ouvrirDetailNourriture(\'' + p.id + '\')">'
+        + '<span class="product-badge product-badge-left absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink bg-sandgold-light text-ink">Pré-commande</span>'
+        + '<span class="product-badge product-badge-right absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink bg-emeraldbrand text-logo">Nourriture</span>'
+        + '<div class="aspect-[4/4.2] flex items-center justify-center">'
+        + (p.image ? '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy" class="w-full h-full object-contain rounded-sm">' : '')
+        + '</div></div>'
+        + '<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>'
+        + '<p class="product-category text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">Nourriture</p>'
+        + '<h3 onclick="ouvrirDetailNourriture(\'' + p.id + '\')" class="font-extrabold text-sm sm:text-base text-ink leading-snug mt-0.5 cursor-pointer hover:text-emeraldbrand transition">' + p.name + '</h3>'
+        + '<p class="product-desc text-xs text-ink/70 mt-1">' + p.detail + '</p>'
+        + '</div>'
+        + '<div class="space-y-2.5 pt-2 border-t border-ink/10">'
+        + '<p class="product-price font-logo text-lg font-bold text-emeraldbrand">' + fmtPrecom(p.priceKMF) + '</p>'
+        + '<div class="grid grid-cols-2 gap-2">'
+        + '<button type="button" onclick="ouvrirDetailNourriture(\'' + p.id + '\')" class="uhuzo-btn py-2 rounded-md bg-white text-ink text-[11px] font-bold hover:bg-sandgold-light">Détails</button>'
+        + '<button type="button" onclick="ajouterPrecomNourriture(\'' + p.id + '\', 1)" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter</button>'
+        + '</div></div></div></article>';
+    }).join('');
+  }
+  function ouvrirDetailNourriture(id, sansHistorique){
+    var p = PRECOM_NOURRITURE.find(function(x){ return x.id === id; });
+    if (!p) return;
+    fermerDetailNourriture(true);
+    var q = precomQty[p.id] || 1;
+    var overlay = document.createElement('div');
+    overlay.id = 'detail-nourriture';
+    overlay.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-xs';
+    overlay.innerHTML = '<div class="uhuzo-card bg-cream rounded-md max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">'
+      + '<button type="button" aria-label="Fermer" onclick="fermerDetailNourriture()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold hover:bg-sandgold transition">✕</button>'
+      + '<div class="grid md:grid-cols-2">'
+      + '<div class="bg-white p-8 flex items-center justify-center min-h-[260px] border-b-2 md:border-b-0 md:border-r-2 border-ink">'
+      + (p.image ? '<img src="' + p.image + '" alt="' + p.name + '" class="w-full max-w-[240px] h-auto object-contain rounded-sm">' : '')
+      + '</div>'
+      + '<div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">'
+      + '<div class="space-y-2">'
+      + '<span class="inline-block px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sandgold border border-ink text-ink">Pré-commande</span>'
+      + '<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">Nourriture</p>'
+      + '<h3 class="text-2xl font-extrabold text-ink leading-snug">' + p.name + '</h3>'
+      + '<p class="font-logo text-2xl font-bold text-emeraldbrand">' + fmtPrecom(p.priceKMF) + '</p>'
+      + (p.description ? '<p class="text-xs sm:text-sm text-ink/80 leading-relaxed pt-1">' + p.description + '</p>' : '')
+      + '</div>'
+      + '<div class="space-y-4">'
+      + '<div><span class="block text-xs font-bold text-ink mb-2">Choisir le format</span>'
+      + '<div class="flex flex-wrap gap-2"><button type="button" class="min-w-[44px] h-9 px-3 rounded-md text-xs font-bold border-[1.5px] border-ink transition bg-emeraldbrand text-logo shadow-[2px_2px_0_#161616]">' + p.detail + '</button></div></div>'
+      + '<div class="flex items-center gap-3">'
+      + '<div class="flex items-center bg-white border-[1.5px] border-ink rounded-md p-1">'
+      + '<button type="button" onclick="precomQtyChange(\'' + p.id + '\',-1,true)" aria-label="Diminuer la quantité" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">-</button>'
+      + '<span class="w-8 text-center text-sm font-bold">' + q + '</span>'
+      + '<button type="button" onclick="precomQtyChange(\'' + p.id + '\',1,true)" aria-label="Augmenter la quantité" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">+</button>'
+      + '</div>'
+      + '<button type="button" onclick="ajouterPrecomNourriture(\'' + p.id + '\')" class="uhuzo-btn flex-1 py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">Ajouter au panier — ' + fmtPrecom(p.priceKMF * q) + '</button>'
+      + '</div></div></div></div></div>';
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) fermerDetailNourriture(); });
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+    if (!sansHistorique) {
+      history.pushState({uhuzo:true, view:'section', section:'precommande', precom:'nourriture', detailNourriture:id, depth:3}, '', '#precommande-nourriture-detail');
+    }
+  }
+  function fermerDetailNourriture(sansHistorique){
+    var overlay = document.getElementById('detail-nourriture');
+    if (!overlay) return;
+    if (!sansHistorique && history.state && history.state.detailNourriture) { history.back(); return; }
+    overlay.remove();
+    document.body.style.overflow = '';
+  }
+  function precomQtyChange(id, delta, dansDetail){
+    precomQty[id] = Math.max(1, (precomQty[id] || 1) + delta);
+    if (dansDetail) ouvrirDetailNourriture(id, true); else renderPrecomNourriture();
+  }
+  function ajouterPrecomNourriture(id, qteForcee){
+    var p = PRECOM_NOURRITURE.find(function(x){ return x.id === id; });
+    if (!p || typeof cart === 'undefined') return;
+    var q = precomQty[id] || 1;
+    cart.push({ id: 'PO-NOURRITURE-' + Date.now(), name: 'Pré-commande ' + p.name + ' (' + p.detail + ')',
+                priceKMF: p.priceKMF, size: p.detail, color: '', note: '', isPreorder: true, isFoodPreorder: true, foodId: p.id, imageUrl: p.image || '', qty: q });
+    if (typeof updateCartUI === 'function') updateCartUI();
+    if (typeof showToast === 'function') showToast(p.name + ' ajouté au panier !');
+    if (typeof toggleCart === 'function') toggleCart(true);
+  }
+</script>
         <!-- ==================== SECTION NOTRE ATELIER ==================== -->
         <section id="atelier" class="bg-emeraldbrand text-cream border-y-2 border-ink dot-grid-light py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
@@ -2296,10 +2670,12 @@
                 kmfBtn.className = 'px-2.5 py-1 rounded-md text-ink/70 hover:text-ink transition';
             }
             document.getElementById('hero-price').textContent = formatPrice(7500);
+            if (typeof renderPrecomNourriture === 'function') renderPrecomNourriture();
             document.getElementById('po-header-price').textContent = curr === 'EUR'
                 ? 'Adulte : 20 € • Enfant : 15 €'
                 : 'Adulte : 10 000 KMF (≈ 20 €) • Enfant : 7 500 KMF (≈ 15 €)';
             renderProducts();
+            if (typeof majPrixAid === 'function') majPrixAid();
             updatePreorderUI();
             updateCartUI();
             if (qvProductId) {
@@ -2345,6 +2721,54 @@
             setFilter('Tout');
         }
 
+        // Carte produit unique, utilisée par la boutique ET l'espace Aïd
+        // (même présentation demandée par Ha le 2026-12-26).
+        function carteProduitHTML(p) {
+                const badgeClass = p.audience === 'enfant'
+                    ? 'bg-emeraldbrand text-logo'
+                    : p.audience === 'femme'
+                        ? 'bg-[#8B264E] text-logo'
+                        : 'bg-ink text-logo';
+                const badgeLabel = p.audience === 'enfant' ? 'ENFANT' : p.audience === 'femme' ? 'FEMME' : 'ADULTE';
+                const defaultSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
+                const variedColor = isVariedColorProduct(p);
+                return `
+                <article class="uhuzo-card uhuzo-card-hover bg-white rounded-md overflow-hidden flex flex-col">
+                    <div class="relative p-4 bg-cream border-b-[1.5px] border-ink cursor-pointer" onclick="openQuickView('${p.id}')">
+                        <span class="product-badge product-badge-left absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink ${p.badge === 'Populaire' ? 'bg-sandgold text-ink' : 'bg-sandgold-light text-ink'}">${p.badge}</span>
+                        <span class="product-badge product-badge-right absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink ${badgeClass}">${badgeLabel}</span>
+                        <div class="aspect-[4/4.2] flex items-center justify-center">
+                            ${getProductVisualHTML(p)}
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <p class="product-category text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">${p.category}</p>
+                            <h3 onclick="openQuickView('${p.id}')" class="font-extrabold text-sm sm:text-base text-ink leading-snug mt-0.5 cursor-pointer hover:text-emeraldbrand transition">${p.name}</h3>
+                            <p class="product-desc text-xs text-ink/70 mt-1">${p.shortDesc}</p>
+                        </div>
+                        <div class="space-y-2.5 pt-2 border-t border-ink/10">
+                            <p class="product-price font-logo text-lg font-bold text-emeraldbrand">${formatPrice(p.priceKMF)}</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-white text-ink text-[11px] font-bold hover:bg-sandgold-light">Détails</button>
+                                ${variedColor
+                                    ? `<button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Choisir couleur</button>`
+                                    : `<button type="button" onclick="addToCart('${p.id}', '${defaultSize}', 1)" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter</button>`}
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+        }
+
+        function renderAidProducts() {
+            const grid = document.getElementById('aid-products-grid');
+            if (!grid) return;
+            grid.innerHTML = [40, 26]
+                .map(id => products.find(x => String(x.id) === String(id)))
+                .filter(Boolean)
+                .map(p => carteProduitHTML(p)).join('');
+        }
+
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const empty = document.getElementById('no-results');
@@ -2383,42 +2807,8 @@
             }
             empty.classList.add('hidden');
 
-            grid.innerHTML = filtered.map(p => {
-                const badgeClass = p.audience === 'enfant'
-                    ? 'bg-emeraldbrand text-logo'
-                    : p.audience === 'femme'
-                        ? 'bg-[#8B264E] text-logo'
-                        : 'bg-ink text-logo';
-                const badgeLabel = p.audience === 'enfant' ? 'ENFANT' : p.audience === 'femme' ? 'FEMME' : 'ADULTE';
-                const defaultSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
-                const variedColor = isVariedColorProduct(p);
-                return `
-                <article class="uhuzo-card uhuzo-card-hover bg-white rounded-md overflow-hidden flex flex-col">
-                    <div class="relative p-4 bg-cream border-b-[1.5px] border-ink cursor-pointer" onclick="openQuickView('${p.id}')">
-                        <span class="product-badge product-badge-left absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink ${p.badge === 'Populaire' ? 'bg-sandgold text-ink' : 'bg-sandgold-light text-ink'}">${p.badge}</span>
-                        <span class="product-badge product-badge-right absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink ${badgeClass}">${badgeLabel}</span>
-                        <div class="aspect-[4/4.2] flex items-center justify-center">
-                            ${getProductVisualHTML(p)}
-                        </div>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-                        <div>
-                            <p class="product-category text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">${p.category}</p>
-                            <h3 onclick="openQuickView('${p.id}')" class="font-extrabold text-sm sm:text-base text-ink leading-snug mt-0.5 cursor-pointer hover:text-emeraldbrand transition">${p.name}</h3>
-                            <p class="product-desc text-xs text-ink/70 mt-1">${p.shortDesc}</p>
-                        </div>
-                        <div class="space-y-2.5 pt-2 border-t border-ink/10">
-                            <p class="product-price font-logo text-lg font-bold text-emeraldbrand">${formatPrice(p.priceKMF)}</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-white text-ink text-[11px] font-bold hover:bg-sandgold-light">Détails</button>
-                                ${variedColor
-                                    ? `<button type="button" onclick="openQuickView('${p.id}')" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Choisir couleur</button>`
-                                    : `<button type="button" onclick="addToCart('${p.id}', '${defaultSize}', 1)" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter</button>`}
-                            </div>
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
+            grid.innerHTML = filtered.map(p => carteProduitHTML(p)).join('');
+            renderAidProducts();
         }
 
         // ==================== PRÉ-COMMANDE SUR-MESURE ====================
@@ -2686,6 +3076,8 @@
             }
             updateFloatingCartVisibility(totalQty);
             document.getElementById('drawer-count').textContent = `(${totalQty})`;
+            // En €, le total est la somme des prix unitaires € affichés,
+            // pour que 25 € + 30 € fasse bien 55 € (et non 56 €).
             const eurSubtotal = cart.reduce((sum, i) => sum + Math.round(i.priceKMF / EUR_RATE) * i.qty, 0);
             const eurTotal = eurSubtotal + (shipping === 0 ? 0 : Math.round(shipping / EUR_RATE));
             const fmtSubtotal = currentCurrency === 'EUR' ? eurSubtotal + ' €' : formatPrice(subtotal);
@@ -2848,7 +3240,7 @@
             document.body.removeChild(tempInput);
         }
 
-        function submitOrder(e) {
+        async function submitOrder(e) {
             e.preventDefault();
             const name = document.getElementById('co-name').value.trim();
             const phone = document.getElementById('co-phone').value.trim();
@@ -2874,17 +3266,16 @@
             // Envoi automatique vers Google Sheets (Apps Script) si COMMANDES_SCRIPT_URL est renseigné
             if (COMMANDES_SCRIPT_URL && COMMANDES_SCRIPT_URL.trim()) {
                 try {
-                    fetch(COMMANDES_SCRIPT_URL.trim(), {
+                    const reponseCommande = await fetch(COMMANDES_SCRIPT_URL.trim(), {
                         method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             reference: orderNum,
                             client: name,
                             email: email,
                             telephone: phone,
                             articles: itemsText,
-                            items: cart.map(i => ({ id: i.id, qty: i.qty, size: i.size, color: i.color || '', desiredColor: i.desiredColor || '', isPreorder: !!i.isPreorder, audience: i.audience || '' })),
+                            items: cart.map(i => ({ id: i.id, qty: i.qty, size: i.size, color: i.color || '', desiredColor: i.desiredColor || '', isPreorder: !!i.isPreorder, isFoodPreorder: !!i.isFoodPreorder, foodId: i.foodId || '', audience: i.audience || '' })),
                             type: orderType,
                             dateSouhaitee: preorderDateNote.replace('Date souhaitée :', '').trim(),
                             reception: receptionMode === 'retrait' ? 'Retrait Atelier' : 'Livraison',
@@ -2892,7 +3283,13 @@
                             paiement: method,
                             notes: [note, method === 'Holo' ? 'Réf Holo: ' + refVal : ''].filter(Boolean).join(' | ')
                         })
-                    }).catch(err => console.warn('Erreur envoi commande Google Sheets:', err));
+                    });
+                    const resultatCommande = await reponseCommande.json().catch(() => null);
+                    if (resultatCommande && resultatCommande.ok === false && resultatCommande.error === 'limite_nourriture') {
+                        showToast('Limite atteinte : 10 commandes nourriture par jour. Réessayez demain.');
+                        alert('Limite atteinte : nous acceptons au maximum 10 commandes nourriture par jour. Veuillez réessayer demain.');
+                        return;
+                    }
                 } catch (err) {
                     console.warn('Erreur envoi commande Google Sheets:', err);
                 }
@@ -3285,7 +3682,7 @@
         // Retour sort normalement. Fermer via ✕ / fond / Échap équivaut
         // à Retour, pour ne pas laisser d'entrées fantômes.
         // NAV-START
-        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact'];
+        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact', 'aid'];
         let navCurrent = null;   // {view, section, productId, depth, scrollY}
         let navApplying = false; // vrai pendant l'application d'un état (anti-boucle)
         let navScrollSavedAt = 0;
@@ -3310,6 +3707,10 @@
         function navParseHash(hash) {
             const h = String(hash || '').replace(/^#/, '');
             if (NAV_SECTIONS.includes(h)) return { view: 'section', section: h };
+            if (h === 'precommande-nourriture-detail')
+                return { view: 'section', section: 'precommande', precom: 'nourriture', detailNourriture: 'mkatre-wa-foutra' };
+            if (h === 'precommande-nourriture' || h === 'precommande-vetements')
+                return { view: 'section', section: 'precommande', precom: h.replace('precommande-', '') };
             const m = h.match(/^produit-(.+)$/);
             if (m) return { view: 'produit', productId: m[1] };
             if (h === 'panier') return { view: 'panier' };
@@ -3346,6 +3747,17 @@
             navCurrent = { ...state };
             try {
                 if (state.view === 'section') {
+                    // Quitter l'espace Aïd dès qu'on navigue vers une autre
+                    // section (Pré-commande, Enfants, Boutique...), sinon
+                    // la section visée reste masquée et le bouton ne mène nulle part.
+                    document.body.classList.toggle('espace-aid', state.section === 'aid');
+                    document.body.classList.toggle('espace-precom', state.section === 'precommande');
+                    if (state.section === 'precommande' && typeof ouvrirPrecom === 'function')
+                        ouvrirPrecom(state.precom || 'choix', true);
+                    if (typeof fermerDetailNourriture === 'function') {
+                        if (state.detailNourriture) ouvrirDetailNourriture(state.detailNourriture, true);
+                        else fermerDetailNourriture(true);
+                    }
                     hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
                     navLockBody(false);
                     const el = document.getElementById(state.section);
@@ -3407,6 +3819,31 @@
         // Navigation demandée par l'utilisateur (clic) : pousse une entrée,
         // sauf si on est déjà sur cet écran (pas de doublon).
         function navNavigate(state, opts = {}) {
+            // Depuis l'espace Aïd, l'écran courant EST l'espace Aïd :
+            // sans ça, l'entrée d'historique #aid était écrasée par
+            // l'ancienne section et le retour ramenait à l'accueil.
+            if (document.body.classList.contains('espace-aid')
+                && (!navCurrent || (navCurrent.view === 'section' && navCurrent.section !== 'aid'))) {
+                navCurrent = { view: 'section', section: 'aid', depth: 1, scrollY: 0 };
+            }
+            // Chaque espace est indépendant : si l'adresse dit une autre
+            // section que celle mémorisée (ex. retour à l'accueil après
+            // l'espace Aïd), l'écran courant est celui de l'adresse,
+            // sinon le retour depuis une fiche rouvrait l'espace Aïd.
+            const parsedHash = navParseHash(location.hash);
+            if (parsedHash.view === 'section' && navCurrent && navCurrent.view === 'section'
+                && navCurrent.section !== parsedHash.section) {
+                navCurrent = { view: 'section', section: parsedHash.section,
+                               depth: navCurrent.depth || 0, scrollY: window.scrollY || 0 };
+            }
+            if (document.body.classList.contains('espace-aid')
+                && state.view === 'section' && state.section !== 'aid') {
+                document.body.classList.remove('espace-aid');
+                if (navCurrent && navCurrent.view === 'section' && navCurrent.section === state.section) {
+                    navApply({ ...state, depth: navCurrent.depth || 0 }, { smooth: false });
+                    return;
+                }
+            }
             const next = { ...state };
             if (navCurrent && navKey(navCurrent) === navKey(next) && !opts.replace) {
                 if (next.view === 'section') {
@@ -3470,6 +3907,7 @@
         function goToSection(section) {
             if (NAV_SECTIONS.includes(section)) navNavigate({ view: 'section', section });
         }
+        window.navGoSection = goToSection;
 
         // Retour / Suivant du navigateur ou du téléphone
         window.addEventListener('popstate', (e) => {
