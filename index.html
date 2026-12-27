@@ -3580,6 +3580,7 @@
 
         // Navigation demandée par l'utilisateur (clic) : pousse une entrée,
         // sauf si on est déjà sur cet écran (pas de doublon).
+        window.navGoSection = function(section) { navNavigate({ view: 'section', section }); };
         function navNavigate(state, opts = {}) {
             const next = { ...state };
             if (navCurrent && navKey(navCurrent) === navKey(next) && !opts.replace) {
