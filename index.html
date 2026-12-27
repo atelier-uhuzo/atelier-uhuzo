@@ -336,6 +336,20 @@
   body.theme-rentree .rentree-grid{grid-template-columns:1.05fr .95fr;align-items:start}
   body.theme-rentree .rentree-grid>div{max-width:none}
   body.theme-rentree .rentree-img{display:block;width:100%;height:auto;mix-blend-mode:multiply;border:none;box-shadow:none}
+  body.espace-rentree .rentree-hero, body.espace-rentree #accueil, body.espace-rentree #boutique, body.espace-rentree #precommande, body.espace-rentree #atelier, body.espace-rentree #contact { display:none !important; }
+  body:not(.espace-rentree) #rentree { display:none !important; }
+  @media (max-width:640px){
+    #rentree-packs-grid { gap:0.65rem; }
+    #rentree-packs-grid article { box-shadow:2px 2px 0 #161616; }
+    #rentree-packs-grid article > div:first-child { padding:0.45rem; }
+    #rentree-packs-grid article > div:last-child { padding:0.6rem; gap:0.45rem; }
+    #rentree-packs-grid .product-category, #rentree-packs-grid .product-desc { display:none; }
+    #rentree-packs-grid h3 { font-size:13px; line-height:1.25; }
+    #rentree-packs-grid .product-price { font-size:15px; }
+    #rentree-packs-grid .product-badge { top:0.35rem; padding:0.12rem 0.35rem; font-size:8px; }
+    #rentree-packs-grid .product-badge-left { left:0.35rem; }
+    #rentree-packs-grid .product-badge-right { right:0.35rem; }
+  }
 </style>
 <style>
   .rentree-bandeau, .rentree-hero { display: none; }
@@ -481,12 +495,12 @@
     <div>
       <h1><span class="rentree-souligne">La rentrée</span></h1>
       <p>C'est le grand jour de la rentrée ! Aujourd'hui, Aliou entre au cours élémentaire première année.</p>
-      <button class="rentree-btn rentree-btn-sankerbou" type="button">📚 Les Cinq Fils de Sankerbou</button>
+      <a class="rentree-btn rentree-btn-sankerbou" href="https://clubcedeao.com/les-cinq-fils-de-sankerbou/" target="_blank" rel="noopener">📚 Les Cinq Fils de Sankerbou</a>
     </div>
     <img class="rentree-img" src="images/dirlo-sans-fond.webp" alt="Aliou, petit écolier comorien avec son cartable, illustration aquarelle détourée sans fond" width="595" height="1169" loading="eager">
   </div>
-  <button class="rentree-btn rentree-btn-boutique" type="button" onclick="document.querySelector('#boutique')?.scrollIntoView({behavior:'smooth'})">Découvrir la boutique →</button>
-  <button class="rentree-btn rentree-btn-assistant" type="button">✨ Assistant liste scolaire</button>
+  <button class="rentree-btn rentree-btn-boutique" type="button" onclick="ouvrirEspaceRentree()">🎒 Voir les packs scolaires →</button>
+  <button class="rentree-btn rentree-btn-assistant" type="button" onclick="ouvrirAssistantRentree()">✨ Assistant liste scolaire</button>
 </div>
 <div class="rentree-decor" aria-hidden="true">
   <svg width="0" height="0" style="position:absolute"><defs>
@@ -605,6 +619,17 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+
+        <!-- ==================== ESPACE RENTRÉE : PACKS SCOLAIRES ==================== -->
+        <section id="rentree" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-block px-3 py-1 rounded-md bg-sandgold-light border-[1.5px] border-ink text-[11px] font-bold uppercase tracking-widest mb-2">📚 Espace Rentrée</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Nos packs scolaires</h2>
+                <p class="text-sm text-ink/75 mt-2">Des packs prêts pour la rentrée, au prix de leurs articles. Cliquez sur Détails pour voir le contenu de chaque pack.</p>
+            </div>
+            <div id="rentree-packs-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
         </section>
 
         <!-- ==================== SECTION CATALOGUE (41 PRODUITS) ==================== -->
@@ -3425,7 +3450,7 @@
         // Retour sort normalement. Fermer via ✕ / fond / Échap équivaut
         // à Retour, pour ne pas laisser d'entrées fantômes.
         // NAV-START
-        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact'];
+        const NAV_SECTIONS = ['accueil', 'boutique', 'precommande', 'atelier', 'contact', 'rentree'];
         let navCurrent = null;   // {view, section, productId, depth, scrollY}
         let navApplying = false; // vrai pendant l'application d'un état (anti-boucle)
         let navScrollSavedAt = 0;
@@ -3449,6 +3474,8 @@
 
         function navParseHash(hash) {
             const h = String(hash || '').replace(/^#/, '');
+            if (h === 'rentree-detail') return { view: 'section', section: 'rentree', detailPack: 'pack-primaire' };
+            if (h === 'assistant-rentree') return { view: 'section', section: 'accueil', assistantRentree: true };
             if (NAV_SECTIONS.includes(h)) return { view: 'section', section: h };
             const m = h.match(/^produit-(.+)$/);
             if (m) return { view: 'produit', productId: m[1] };
@@ -3487,6 +3514,13 @@
             try {
                 if (state.view === 'section') {
                     hideQuickView(); hideSizeGuide(); hideCheckout(); hideStyleAssistant(); setCartVisible(false);
+                    document.body.classList.toggle('espace-rentree', state.section === 'rentree');
+                    if (typeof fermerDetailPack === 'function') {
+                        if (state.detailPack) ouvrirDetailPack(state.detailPack, true); else fermerDetailPack(true);
+                    }
+                    if (typeof fermerAssistantRentree === 'function') {
+                        if (state.assistantRentree) ouvrirAssistantRentree(true); else fermerAssistantRentree(true);
+                    }
                     navLockBody(false);
                     const el = document.getElementById(state.section);
                     if (opts.restoreScroll && typeof state.scrollY === 'number') {
@@ -3802,6 +3836,113 @@
                     .catch(function () {});
             });
         })();
+    </script>
+
+    <script>
+    // Espace Rentrée : packs scolaires + assistant liste scolaire
+    var PACKS_RENTREE = [
+      { id:'pack-primaire', name:'Pack Rentrée Primaire', detail:'Primaire', priceKMF:9000, image:'images/yikoyi-petits.webp',
+        description:'Le pack des petits écoliers : 1 pantalon Yikoyi petits (5 000 KMF), 1 bonnet simple (1 500 KMF) et 1 Mharuma & Akala enfant (2 500 KMF). Prêt pour le premier jour de classe.' },
+      { id:'pack-college', name:'Pack Rentrée Collège', detail:'Collège', priceKMF:11000, image:'images/yikoyi-grandes.webp',
+        description:'Le pack des grands : 1 pantalon Yikoyi grandes (7 500 KMF), 1 bonnet simple (1 500 KMF) et 1 tricot sans manches (2 000 KMF). Élégant et confortable pour toute l\'année.' }
+    ];
+    var packQty = {};
+    function fmtPack(kmf){ return (typeof formatPrice==='function') ? formatPrice(kmf) : kmf+' KMF'; }
+    function renderPacksRentree(){
+      var grid=document.getElementById('rentree-packs-grid'); if(!grid) return;
+      grid.innerHTML=PACKS_RENTREE.map(function(p){
+        return '<article class="uhuzo-card uhuzo-card-hover bg-white rounded-md overflow-hidden flex flex-col">'
+        +'<div class="relative p-4 bg-cream border-b-[1.5px] border-ink cursor-pointer" onclick="ouvrirDetailPack(\''+p.id+'\')">'
+        +'<span class="product-badge product-badge-left absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink bg-sandgold-light text-ink">Pack scolaire</span>'
+        +'<span class="product-badge product-badge-right absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase border border-ink bg-emeraldbrand text-logo">'+p.detail+'</span>'
+        +'<div class="aspect-[4/4.2] flex items-center justify-center"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy" class="w-full h-full object-contain rounded-sm"></div></div>'
+        +'<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>'
+        +'<p class="product-category text-[10px] font-bold uppercase tracking-widest text-emeraldbrand">Rentrée</p>'
+        +'<h3 onclick="ouvrirDetailPack(\''+p.id+'\')" class="font-extrabold text-sm sm:text-base text-ink leading-snug mt-0.5 cursor-pointer hover:text-emeraldbrand transition">'+p.name+'</h3>'
+        +'<p class="product-desc text-xs text-ink/70 mt-1">'+p.detail+'</p></div>'
+        +'<div class="space-y-2.5 pt-2 border-t border-ink/10">'
+        +'<p class="product-price font-logo text-lg font-bold text-emeraldbrand">'+fmtPack(p.priceKMF)+'</p>'
+        +'<div class="grid grid-cols-2 gap-2">'
+        +'<button type="button" onclick="ouvrirDetailPack(\''+p.id+'\')" class="uhuzo-btn py-2 rounded-md bg-white text-ink text-[11px] font-bold hover:bg-sandgold-light">Détails</button>'
+        +'<button type="button" onclick="ajouterPackRentree(\''+p.id+'\',1)" class="uhuzo-btn py-2 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">Ajouter</button>'
+        +'</div></div></div></article>';
+      }).join('');
+    }
+    function ouvrirEspaceRentree(){ if(window.navGoSection) navGoSection('rentree'); }
+    function ouvrirDetailPack(id, sansHistorique){
+      var p=PACKS_RENTREE.find(function(x){return x.id===id;}); if(!p) return;
+      fermerDetailPack(true);
+      var q=packQty[p.id]||1;
+      var overlay=document.createElement('div');
+      overlay.id='detail-pack';
+      overlay.className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-xs';
+      overlay.innerHTML='<div class="uhuzo-card bg-cream rounded-md max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">'
+      +'<button type="button" aria-label="Fermer" onclick="fermerDetailPack()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold hover:bg-sandgold transition">✕</button>'
+      +'<div class="grid md:grid-cols-2">'
+      +'<div class="bg-white p-8 flex items-center justify-center min-h-[260px] border-b-2 md:border-b-0 md:border-r-2 border-ink"><img src="'+p.image+'" alt="'+p.name+'" class="w-full max-w-[240px] h-auto object-contain rounded-sm"></div>'
+      +'<div class="p-6 sm:p-8 flex flex-col justify-between space-y-5"><div class="space-y-2">'
+      +'<span class="inline-block px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sandgold border border-ink text-ink">Pack scolaire</span>'
+      +'<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">Rentrée · '+p.detail+'</p>'
+      +'<h3 class="text-2xl font-extrabold text-ink leading-snug">'+p.name+'</h3>'
+      +'<p class="font-logo text-2xl font-bold text-emeraldbrand">'+fmtPack(p.priceKMF)+'</p>'
+      +'<p class="text-xs sm:text-sm text-ink/80 leading-relaxed pt-1">'+p.description+'</p></div>'
+      +'<div class="space-y-4"><div class="flex items-center gap-3">'
+      +'<div class="flex items-center bg-white border-[1.5px] border-ink rounded-md p-1">'
+      +'<button type="button" onclick="packQtyChange(\''+p.id+'\',-1)" aria-label="Diminuer la quantité" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">-</button>'
+      +'<span class="w-8 text-center text-sm font-bold">'+q+'</span>'
+      +'<button type="button" onclick="packQtyChange(\''+p.id+'\',1)" aria-label="Augmenter la quantité" class="w-8 h-8 rounded-md hover:bg-sandgold-light font-bold">+</button></div>'
+      +'<button type="button" onclick="ajouterPackRentree(\''+p.id+'\')" class="uhuzo-btn flex-1 py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">Ajouter au panier — '+fmtPack(p.priceKMF*q)+'</button>'
+      +'</div></div></div></div></div>';
+      overlay.addEventListener('click',function(e){if(e.target===overlay)fermerDetailPack();});
+      document.body.appendChild(overlay); document.body.style.overflow='hidden';
+      if(!sansHistorique) history.pushState({uhuzo:true,view:'section',section:'rentree',detailPack:id,depth:2},'','#rentree-detail');
+    }
+    function fermerDetailPack(sansHistorique){
+      var o=document.getElementById('detail-pack'); if(!o) return;
+      if(!sansHistorique && history.state && history.state.detailPack){history.back();return;}
+      o.remove(); document.body.style.overflow='';
+    }
+    function packQtyChange(id,delta){ packQty[id]=Math.max(1,(packQty[id]||1)+delta); ouvrirDetailPack(id,true); }
+    function ajouterPackRentree(id,qteForcee){
+      var p=PACKS_RENTREE.find(function(x){return x.id===id;}); if(!p) return;
+      var q=qteForcee||packQty[p.id]||1;
+      fermerDetailPack(true); fermerAssistantRentree(true);
+      cart.push({id:'PACK-'+p.id+'-'+Date.now(),name:p.name,priceKMF:p.priceKMF,size:p.detail,color:'',note:'',imageUrl:p.image,qty:q});
+      updateCartUI(); showToast(p.name+' ajouté au panier !'); toggleCart(true);
+    }
+    function ouvrirAssistantRentree(sansHistorique){
+      fermerAssistantRentree(true);
+      var overlay=document.createElement('div');
+      overlay.id='assistant-rentree';
+      overlay.className='fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/60 backdrop-blur-xs';
+      overlay.innerHTML='<div class="uhuzo-card bg-cream rounded-t-2xl sm:rounded-md max-w-md w-full max-h-[92vh] overflow-y-auto relative p-6 space-y-4">'
+      +'<button type="button" aria-label="Fermer" onclick="fermerAssistantRentree()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-md bg-white border-[1.5px] border-ink shadow-[2px_2px_0_#161616] flex items-center justify-center font-bold">✕</button>'
+      +'<h3 class="text-xl font-extrabold text-ink">✨ Assistant liste scolaire</h3>'
+      +'<p class="text-sm text-ink/80">Pour quelle classe préparez-vous la rentrée ?</p>'
+      +'<div class="grid grid-cols-2 gap-3">'
+      +'<button type="button" onclick="assistantRentreeChoix(\'pack-primaire\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">🎒 Primaire</button>'
+      +'<button type="button" onclick="assistantRentreeChoix(\'pack-college\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">📚 Collège</button></div>'
+      +'<div id="assistant-rentree-resultat"></div></div>';
+      overlay.addEventListener('click',function(e){if(e.target===overlay)fermerAssistantRentree();});
+      document.body.appendChild(overlay); document.body.style.overflow='hidden';
+      if(!sansHistorique) history.pushState({uhuzo:true,view:'section',section:'accueil',assistantRentree:true,depth:1},'','#assistant-rentree');
+    }
+    function assistantRentreeChoix(id){
+      var p=PACKS_RENTREE.find(function(x){return x.id===id;}); if(!p) return;
+      document.getElementById('assistant-rentree-resultat').innerHTML=
+        '<div class="bg-white border-[1.5px] border-ink rounded-md p-4 space-y-2">'
+        +'<p class="text-[11px] font-bold uppercase tracking-widest text-emeraldbrand">Notre conseil</p>'
+        +'<p class="font-extrabold text-ink">'+p.name+' — '+fmtPack(p.priceKMF)+'</p>'
+        +'<p class="text-sm text-ink/80 leading-relaxed">'+p.description+'</p>'
+        +'<button type="button" onclick="ajouterPackRentree(\''+p.id+'\',1)" class="uhuzo-btn w-full py-3 rounded-md bg-emeraldbrand text-logo text-sm font-bold">Ajouter ce pack au panier</button>'
+        +'<button type="button" onclick="fermerAssistantRentree(true);ouvrirEspaceRentree();" class="uhuzo-btn w-full py-2.5 rounded-md bg-white text-ink text-sm font-bold">Voir tous les packs</button></div>';
+    }
+    function fermerAssistantRentree(sansHistorique){
+      var o=document.getElementById('assistant-rentree'); if(!o) return;
+      if(!sansHistorique && history.state && history.state.assistantRentree){history.back();return;}
+      o.remove(); document.body.style.overflow='';
+    }
+    document.addEventListener('DOMContentLoaded', renderPacksRentree);
     </script>
 </body>
 </html>
