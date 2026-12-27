@@ -3955,7 +3955,7 @@ var assistantNiveau = '';
         +'<button type="button" onclick="assistantRentreeCategorie(\'fournitures\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">✏️ Espace fournitures</button>'
         +'<button type="button" onclick="assistantRentreeCategorie(\'tenue\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">👕 Espace tenue scolaire</button>'
         +'<button type="button" onclick="assistantRentreeCategorie(\'livre\')" class="uhuzo-btn py-3 rounded-md bg-white text-ink text-sm font-bold">📖 Espace livre &amp; fascicule</button>'
-        +'<button type="button" onclick="history.back()" class="uhuzo-btn py-2.5 rounded-md bg-white text-ink text-sm font-bold">← Changer de niveau</button></div>';
+        +'</div>';
       if(!sansHistorique) history.pushState({uhuzo:true,view:'section',section:'accueil',assistantRentree:true,assistantStep:'espaces',assistantNiveau:niveau,depth:2},'','#assistant-rentree-'+niveau.toLowerCase());
     }
     function assistantRentreeCategorie(cat, sansHistorique){
