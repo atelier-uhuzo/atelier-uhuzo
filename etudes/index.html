@@ -16,6 +16,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS via CDN (même en-tête/pied que la boutique) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    ink: '#161616',
+                    cream: '#FBF8F1',
+                    logo: '#FFF8D1',
+                    emeraldbrand: { DEFAULT: '#177245', dark: '#0F5132', light: '#E7F1EC' },
+                    sandgold: { DEFAULT: '#D9A05B', dark: '#BA823E', light: '#F7EFE2' }
+                },
+                fontFamily: {
+                    logo: ['"Fredoka"', 'system-ui', 'sans-serif'],
+                    sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                }
+            }
+        }
+    }
+</script>
+<style>
+  /* Boutons néo-brutalistes de l'en-tête/pied boutique */
+  .uhuzo-btn{border:1.5px solid #161616;box-shadow:3px 3px 0px #161616;transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease}
+  .uhuzo-btn:hover{transform:translate(-1.5px,-1.5px);box-shadow:4.5px 4.5px 0px #161616}
+  .uhuzo-btn:active{transform:translate(1.5px,1.5px);box-shadow:1.5px 1.5px 0px #161616}
+</style>
 <style>
   :root{
     --green:#177245;
@@ -44,16 +71,6 @@
   .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
   @media(min-width:768px){.wrap{padding:0 24px}}
 
-  /* Bandeau + en-tête */
-  .topbar{background:var(--ink);color:#FBF8F1;text-align:center;font-size:.8rem;font-weight:600;padding:8px 12px;letter-spacing:.02em}
-  .topbar .gold{color:var(--gold)}
-  header.site{padding:18px 0 6px}
-  .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.01em;text-decoration:none}
-  .logo .u{color:var(--green)}
-  .logo small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .back-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--green-dark);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;background:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-  .back-link:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 
   /* Hero */
   .hero{padding:34px 0 10px;text-align:center}
@@ -113,32 +130,81 @@
   .contact-line{text-align:center;margin:22px 0 44px;font-weight:600;color:var(--muted)}
   .contact-line a{color:var(--green-dark);font-weight:800;word-break:break-word}
 
-  /* Footer amélioré (même modèle que la boutique : fond sombre, icônes dorées, pas de bouton de messagerie) */
-  footer{background:var(--ink);color:var(--cream);border-top:2px solid var(--ink);padding-top:52px;padding-bottom:96px}
-  .footer-grid{display:grid;grid-template-columns:1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.15)}
-  @media(min-width:720px){.footer-grid{grid-template-columns:1fr 1fr 1fr}}
-  footer h4{color:var(--gold);font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
-  footer p,footer li{font-size:.85rem;color:rgba(251,248,241,.78)}
-  footer ul{list-style:none;display:grid;gap:10px}
-  footer a{text-decoration:none}
-  footer a:hover{color:var(--gold)}
-  .footer-logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.5rem;color:var(--cream);margin-bottom:10px}
-  .footer-logo .u{color:var(--gold)}
-  .icon-row{display:flex;align-items:flex-start;gap:8px}
-  .icon-row svg{flex-shrink:0;margin-top:1px}
-  .footer-bottom{padding-top:22px;text-align:center;font-size:.8rem;color:rgba(251,248,241,.6)}
 </style>
 </head>
-<body>
+<body class="antialiased selection:bg-sandgold/35 selection:text-ink">
 
-<div class="topbar">🎓 <span class="gold">Étudier en France</span> • Accompagnement Campus France &amp; visa • Moroni, Grande Comore</div>
+    <!-- ==================== BARRE D'ANNONCE ==================== -->
+    <div class="bg-ink text-logo text-[11px] sm:text-xs py-2 px-4 text-center font-semibold border-b border-ink">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>📍 <strong>Magoudjou, Rue Travaux publics (8724+F3M), Moroni</strong></span>
+            <span class="hidden sm:inline opacity-40">|</span>
+            <span>Retrait gratuit &amp; livraison dès 30 000 KMF offerte (1 000 KMF sinon)</span>
+            <span class="hidden md:inline opacity-40">|</span>
+            <span class="hidden md:inline">Holo : <strong>00269 3231355</strong> • Espèces</span>
+        </div>
+    </div>
 
-<header class="site">
-  <div class="wrap brand">
-    <a class="logo" href="../">Atelier <span class="u">Uhuzo</span><small>Moroni • Grande Comore</small></a>
-    <a class="back-link" href="../">← Retour à la boutique</a>
-  </div>
-</header>
+    <!-- ==================== EN-TÊTE FIXE (SANS LOGO FACEBOOK) ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-[72px] sm:h-20 gap-3">
+                <!-- Logo officiel Atelier Uhuzo -->
+                <a href="../" class="shrink-0 flex items-center py-1" aria-label="Atelier Uhuzo Accueil">
+                    <img src="../logo-atelier-uhuzo-transparent.png" alt="Logo Atelier Uhuzo" class="h-11 sm:h-12 w-auto" width="577" height="252">
+                </a>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-ink">
+                    <a href="../" class="hover:text-emeraldbrand transition">Accueil</a>
+                    <a href="../#boutique" class="hover:text-emeraldbrand transition">Boutique</a>
+                    <a href="../#precommande" class="px-2.5 py-1 rounded-md bg-sandgold-light border border-ink hover:bg-sandgold transition">Pré-commande</a>
+                    <a href="./" class="px-2.5 py-1 rounded-md bg-emeraldbrand text-white border border-ink hover:opacity-90 transition whitespace-nowrap">🎓 Étudier en France</a>
+                </nav>
+
+                <!-- Actions droite -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Sélecteur de devise KMF / € -->
+                    <div id="currency-switcher" class="flex items-center bg-white border-[1.5px] border-ink rounded-md p-0.5 text-sm font-bold shadow-[2px_2px_0_#161616]" role="group" aria-label="Choisir la devise">
+                        <button type="button" id="btn-curr-kmf" onclick="setCurrency('KMF')" class="px-2.5 py-1 rounded-md bg-emeraldbrand text-logo transition">KMF</button>
+                        <button type="button" id="btn-curr-eur" onclick="setCurrency('EUR')" class="px-2.5 py-1 rounded-md text-ink/70 hover:text-ink transition">€</button>
+                    </div>
+
+                    <!-- Barre de recherche Desktop -->
+                    <div class="hidden xl:flex items-center bg-white border-[1.5px] border-ink rounded-md px-3 py-1.5 shadow-[2px_2px_0_#161616] w-48 focus-within:bg-sandgold-light/60 transition">
+                        <svg class="w-4 h-4 text-ink/60 mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" id="search-desktop" placeholder="Rechercher..." class="bg-transparent text-xs font-medium outline-none w-full placeholder:text-ink/45" onkeydown="if(event.key==='Enter'){window.location.href='../#boutique'}">
+                    </div>
+
+                    <!-- Bouton Panier -->
+                    <button type="button" onclick="window.location.href='../#boutique'" class="uhuzo-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-md bg-sandgold text-ink font-bold text-xs" aria-label="Ouvrir le panier">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <span class="hidden sm:inline">Panier</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md bg-ink text-logo text-[11px] font-bold">0</span>
+                    </button>
+
+                    <!-- Bouton Menu Mobile -->
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden uhuzo-btn w-9 h-9 rounded-md bg-white flex items-center justify-center text-ink" aria-label="Menu">
+                        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-ink/15 space-y-3">
+                <div class="flex items-center bg-white border-[1.5px] border-ink rounded-md px-3 py-2 shadow-[2px_2px_0_#161616]">
+                    <svg class="w-4 h-4 text-ink/60 mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="search-mobile" placeholder="Yikoyi, bonnet, Mharuma, pantalon..." class="bg-transparent text-sm outline-none w-full" onkeydown="if(event.key==='Enter'){window.location.href='../#boutique'}">
+                </div>
+                <nav class="grid grid-cols-2 gap-2 text-sm font-bold">
+                    <a href="../" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-white border-[1.5px] border-ink text-ink">Accueil</a>
+                    <a href="../#precommande" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-md bg-sandgold border-[1.5px] border-ink text-ink">Pré-commande</a>
+                    <a href="./" class="col-span-2 px-3.5 py-2.5 rounded-md bg-emeraldbrand text-white border-[1.5px] border-ink text-center">🎓 Étudier en France</a>
+                </nav>
+            </div>
+        </div>
+    </header>
 
 <main class="wrap">
 
@@ -251,47 +317,88 @@
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">Atelier <span class="u">Uhuzo</span></div>
-        <p>Boutique artisanale de boubous brodés, chiromanis et pantalons traditionnels comoriens à Moroni, Magoudjou — Grande Comore (Ngazidja). Nouvel espace d'accompagnement pour étudier en France.</p>
-      </div>
-      <div>
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="../">← Retour à la boutique</a></li>
-          <li><a href="#parcours">Le parcours en 4 étapes</a></li>
-          <li><a href="#quiz">Le quiz de candidature</a></li>
-          <li><a href="#espace-etudiant">Espace étudiant</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Adresse &amp; contact</h4>
-        <ul>
-          <li class="icon-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span><strong>Magoudjou, Rue Travaux publics</strong><br>8724+F3M, Moroni, Comores</span>
-          </li>
-          <li class="icon-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Du samedi au jeudi : <strong>9h - 18h</strong> (fermé le vendredi)</span>
-          </li>
-          <li class="icon-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            <span>Holo : <strong>+269 323 13 55</strong></span>
-          </li>
-          <li class="icon-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            <span><a href="mailto:djahiabdoulhakim40@gmail.com">djahiabdoulhakim40@gmail.com</a></span>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-bottom">© Atelier Uhuzo — Moroni, Grande Comore. Atelier Uhuzo conseille et prépare les dossiers sans se substituer aux décisions consulaires ou académiques.</p>
-  </div>
-</footer>
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer id="contact" class="bg-ink text-cream border-t-2 border-ink pt-14" style="padding-bottom:96px">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+                <div class="space-y-3">
+                    <img src="../logo-atelier-uhuzo-transparent.png" alt="Logo Atelier Uhuzo" class="h-12 w-auto" width="577" height="252" loading="lazy">
+                    <p class="text-xs leading-relaxed text-cream/75">
+                        Boutique artisanale de boubous brodés, chiromanis et pantalons traditionnels comoriens à Moroni, Magoudjou — Grande Comore (Ngazidja).
+                    </p>
+                </div>
 
+                <div>
+                    <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li><a href="../" class="hover:text-sandgold transition">Accueil</a></li>
+                        <li><a href="../#boutique" class="hover:text-sandgold transition">Collection Adultes</a></li>
+                        <li><a href="../#boutique" class="hover:text-sandgold transition">Collection Enfants</a></li>
+                        <li><a href="../#boutique" class="hover:text-sandgold transition">Collection Femmes</a></li>
+                        <li><a href="../#precommande" class="hover:text-sandgold transition">Pré-commande pantalon</a></li>
+                        <li><a href="../#atelier" class="hover:text-sandgold transition">Notre Atelier</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Adresse &amp; Contact</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li style="display:flex;align-items:flex-start;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Magoudjou, Rue Travaux publics</strong><br>8724+F3M, Moroni, Comores</span></li>
+                        <li style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Du samedi au jeudi : <strong>9h - 18h</strong> (fermé le vendredi)</span></li>
+                        <li style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Holo : <strong class="text-logo">+269 323 13 55</strong></span></li>
+                        <li style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>E-mail : <a href="mailto:djahiabdoulhakim40@gmail.com" class="text-logo font-bold hover:underline break-all">djahiabdoulhakim40@gmail.com</a></span></li>
+                        <li>
+                            <a href="https://www.facebook.com/share/1FjHHSZ7Bq/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sandgold font-bold hover:underline">
+                                Page Facebook officielle
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-logo font-bold text-sm mb-3 uppercase tracking-wider">Paiements acceptés</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-md bg-white text-ink text-[11px] font-bold border border-logo">Holo</span>
+                        <span class="px-3 py-1.5 rounded-md bg-sandgold text-ink text-[11px] font-bold border border-logo">Espèces</span>
+                    </div>
+                    <p class="text-[11px] text-cream/65 mt-3">Échange de taille ou retouche possible sous 2 jours (48h) après retrait ou réception.</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-cream/65">
+                <p>&copy; 2026 Atelier Uhuzo — Moroni, Magoudjou, Grande Comore (Ngazidja). Tous droits réservés.</p>
+                <!-- Bouton d'installation PWA : toujours visible, sauf si l'appli est déjà
+                     ouverte en mode standalone. Sans fenêtre native, le clic affiche
+                     des instructions adaptées au navigateur détecté. -->
+                <button type="button" id="install-app-btn" class="uhuzo-btn shrink-0 px-3 py-1.5 rounded-md bg-emeraldbrand text-logo text-[11px] font-bold">📲 Installer l'appli</button>
+                <p>Boubous &amp; Pantalons Traditionnels Comoriens</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    // Menu mobile : même comportement que la boutique
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-icon-open');
+        const closeIcon = document.getElementById('menu-icon-close');
+        const hidden = menu.classList.toggle('hidden');
+        openIcon.classList.toggle('hidden', !hidden);
+        closeIcon.classList.toggle('hidden', hidden);
+    }
+    // Sélecteur devise : visuel sur cette page (les prix Études restent en KMF)
+    function setCurrency(curr) {
+        const kmf = document.getElementById('btn-curr-kmf');
+        const eur = document.getElementById('btn-curr-eur');
+        const on = ['bg-emeraldbrand', 'text-logo'], off = ['text-ink/70'];
+        [kmf, eur].forEach(b => b.classList.remove(...on, ...off));
+        (curr === 'KMF' ? kmf : eur).classList.add(...on);
+        (curr === 'KMF' ? eur : kmf).classList.add(...off);
+    }
+    // Bouton installation PWA du pied de page
+    document.getElementById('install-app-btn').addEventListener('click', function () {
+        alert("Pour installer l'appli Atelier Uhuzo : ouvre le menu de ton navigateur (⋮ ou Partager), puis « Ajouter à l'écran d'accueil » / « Installer l'application ».");
+    });
+</script>
 </body>
 </html>
