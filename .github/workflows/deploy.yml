@@ -1,0 +1,33 @@
+name: Deploy zip
+on:
+  push:
+    paths:
+      - 'atelier-uhuzo-etudes.zip'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and deploy
+        run: |
+          set -e
+          unzip -o atelier-uhuzo-etudes.zip
+          ls -la
+          test -d site-a-deployer
+          cp -a site-a-deployer/. .
+          rm -f atelier-uhuzo-etudes.zip
+          rm -rf site-a-deployer
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github/workflows/deploy.yml'
+          git status --short
+          git commit -m "Deploy site etudes paiement Holo" || echo "No changes"
+          git push
+          rm -f .github/workflows/deploy.yml
+          git add -A
+          git commit -m "Remove temporary deploy workflow" || echo "No workflow removal"
+          git push || echo "Workflow deletion to do via UI"
