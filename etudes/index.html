@@ -218,8 +218,8 @@
       <h2>Le concept <span class="cle">« clé en main »</span></h2>
       <p>« L'étudiant décrit son projet, nous cherchons les écoles, sélectionnons les formations, rédigeons sa lettre de motivation et montons son dossier Campus France. Il ne lui reste plus qu'à le déposer à l'ambassade. On s'occupe de tout. »</p>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <span class="badge" style="font-size:1.05rem;padding:10px 18px">Formule Complète : 25 000 KMF</span>
-        <span class="badge" style="font-size:1.05rem;padding:10px 18px;background:#D99B4E;color:#1a1a1a">Formule Premium : 50 000 KMF</span>
+        <span class="badge" style="font-size:1.05rem;padding:10px 18px">Formule Complète : <span data-price-kmf="25000" data-price-eur="50">25 000 KMF</span></span>
+        <span class="badge" style="font-size:1.05rem;padding:10px 18px;background:#D99B4E;color:#1a1a1a">Formule Premium : <span data-price-kmf="50000" data-price-eur="100">50 000 KMF</span></span>
       </div>
       <p style="margin-top:10px">La <strong>Formule Premium</strong> inclut en plus une aide à la recherche d'un logement, etc.</p>
       <div class="back-row">
@@ -386,14 +386,26 @@
         openIcon.classList.toggle('hidden', !hidden);
         closeIcon.classList.toggle('hidden', hidden);
     }
-    // Sélecteur devise : visuel sur cette page (les prix Études restent en KMF)
+    // Sélecteur devise : même taux et même format que la boutique
+    const EUR_RATE = 492; // 1 € ≈ 492 KMF
+    let currentCurrency = 'KMF';
+    function formatPrice(amountKMF) {
+        if (currentCurrency === 'EUR') {
+            return Math.round(amountKMF / EUR_RATE) + ' €';
+        }
+        return amountKMF.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' KMF';
+    }
     function setCurrency(curr) {
+        currentCurrency = curr;
         const kmf = document.getElementById('btn-curr-kmf');
         const eur = document.getElementById('btn-curr-eur');
         const on = ['bg-emeraldbrand', 'text-logo'], off = ['text-ink/70'];
         [kmf, eur].forEach(b => b.classList.remove(...on, ...off));
         (curr === 'KMF' ? kmf : eur).classList.add(...on);
         (curr === 'KMF' ? eur : kmf).classList.add(...off);
+        document.querySelectorAll('[data-price-kmf]').forEach(el => {
+            el.textContent = (currentCurrency === 'EUR' && el.dataset.priceEur) ? el.dataset.priceEur + ' €' : formatPrice(parseInt(el.dataset.priceKmf, 10));
+        });
     }
     // Bouton installation PWA du pied de page
     document.getElementById('install-app-btn').addEventListener('click', function () {
