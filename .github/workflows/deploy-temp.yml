@@ -1,0 +1,30 @@
+name: Deploy temp
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-temp.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire et copier le site a la racine
+        run: |
+          set -e
+          unzip -o atelier-uhuzo-etudes.zip
+          ls -la
+          if [ -d site-a-deployer ]; then
+            cp -a site-a-deployer/. ./
+            rm -rf site-a-deployer
+          fi
+          rm -f atelier-uhuzo-etudes.zip
+          rm -f .github/workflows/deploy-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':(exclude).github/workflows/deploy-temp.yml'
+          git status --short
+          if git diff --cached --quiet; then echo "Rien a commiter"; exit 0; fi
+          git commit -m "Deploiement site Etudes 50/100 euros"
+          git push
